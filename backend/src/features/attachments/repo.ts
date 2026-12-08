@@ -273,11 +273,11 @@ export const AttachmentsRepo = {
             INSERT INTO recommendation_reactions (attachment_id, done, client_comment)
             VALUES (
                 ${attachmentId},
-                ${params.done ?? false},
+                COALESCE(${params.done ?? null}::boolean, false),
                 ${params.comment ?? null}
             )
             ON CONFLICT (attachment_id) DO UPDATE SET
-                done = COALESCE(EXCLUDED.done, recommendation_reactions.done),
+                done = COALESCE(${params.done ?? null}::boolean, recommendation_reactions.done),
                 client_comment = CASE
                     WHEN recommendation_reactions.client_comment IS NULL THEN EXCLUDED.client_comment
                     ELSE recommendation_reactions.client_comment
