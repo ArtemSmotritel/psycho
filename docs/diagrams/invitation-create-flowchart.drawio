@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Блок-схема" id="d1">
-    <mxGraphModel dx="1036" dy="584" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="512" dy="302" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -32,7 +32,7 @@
           <mxGeometry height="40" width="180" x="470" y="410" as="geometry" />
         </mxCell>
         <mxCell id="E" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;" value="Кінець" vertex="1">
-          <mxGeometry height="30" width="90" x="255" y="550" as="geometry" />
+          <mxGeometry height="30" width="90" x="255" y="585" as="geometry" />
         </mxCell>
         <mxCell id="e0" edge="1" parent="1" source="S" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;" target="I" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -56,7 +56,7 @@
         <mxCell id="e5" edge="1" parent="1" source="T" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;" target="O3" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" edge="1" parent="1" source="O3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;" target="E" value="">
+        <mxCell id="e6" edge="1" parent="1" source="O3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="NLI-7FtW-39yxKYW_XBO-1" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e7" edge="1" parent="1" source="D1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;" target="O1" value="Так">
@@ -69,16 +69,25 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e9" edge="1" parent="1" source="O1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="E" value="">
-          <mxGeometry relative="1" x="0.0013" as="geometry">
+        <mxCell id="e9" edge="1" parent="1" source="O1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;exitX=1;exitY=0.5;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="NLI-7FtW-39yxKYW_XBO-1" value="">
+          <mxGeometry relative="1" x="0.0182" as="geometry">
             <Array as="points">
               <mxPoint x="670" y="225" />
-              <mxPoint x="670" y="565" />
+              <mxPoint x="670" y="553" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e10" edge="1" parent="1" source="O2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;exitX=0.5;exitY=1;entryX=1;entryY=0.5;exitDx=0;exitDy=0;" target="E" value="">
+        <mxCell id="e10" edge="1" parent="1" source="O2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;exitX=0.5;exitY=1;entryX=1;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="NLI-7FtW-39yxKYW_XBO-1" value="">
           <mxGeometry relative="1" x="-0.1758" as="geometry" />
+        </mxCell>
+        <mxCell id="NLI-7FtW-39yxKYW_XBO-1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="290" y="543" as="geometry" />
+        </mxCell>
+        <mxCell id="NLI-7FtW-39yxKYW_XBO-2" edge="1" parent="1" source="NLI-7FtW-39yxKYW_XBO-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontFamily=Times New Roman;fontSize=13;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="E" value="">
+          <mxGeometry relative="1" x="-0.6308" as="geometry">
+            <mxPoint x="310" y="530" as="sourcePoint" />
+            <mxPoint x="310" y="553" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

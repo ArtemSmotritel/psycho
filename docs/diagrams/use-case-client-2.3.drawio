@@ -1,0 +1,208 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Клієнт" id="d1">
+    <mxGraphModel dx="2934" dy="2413" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=22;fontStyle=0;" value="Клієнт" vertex="1">
+          <mxGeometry height="120" width="60" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Синхронізація та відновлення стану дошки" vertex="1">
+          <mxGeometry height="65" width="440" x="250" y="-560" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Відстеження курсору психолога" vertex="1">
+          <mxGeometry height="65" width="299" x="754" y="-560" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Малювання лініями" vertex="1">
+          <mxGeometry height="65" width="299" x="754" y="-470" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Стирання елементів" vertex="1">
+          <mxGeometry height="65" width="280" x="773" y="-290" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Вставка тексту" vertex="1">
+          <mxGeometry height="65" width="280" x="773" y="-200" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Вставка прямокутників та еліпсів" vertex="1">
+          <mxGeometry height="65" width="330" x="723" y="-380" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Вставка зображень" vertex="1">
+          <mxGeometry height="65" width="260" x="450" y="-200" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Використання інтерактивної дошки" vertex="1">
+          <mxGeometry height="90" width="340" x="180" y="-420" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Участь у сесії" vertex="1">
+          <mxGeometry height="65" width="280" x="60" y="-197.5" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Прикріплення зображень та аудіо" vertex="1">
+          <mxGeometry height="65" width="370" x="640" y="-32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Залишення вражень про сесію" vertex="1">
+          <mxGeometry height="65" width="350" x="165" y="-32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Перегляд рекомендацій психолога" vertex="1">
+          <mxGeometry height="65" width="330" x="540" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Позначення рекомендації виконаною" vertex="1">
+          <mxGeometry height="65" width="330" x="660" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Залишення коментаря" vertex="1">
+          <mxGeometry height="65" width="290" x="640" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Реагування на рекомендацію" vertex="1">
+          <mxGeometry height="65" width="299" x="190.5" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Зворотний зв’язок з психологом" vertex="1">
+          <mxGeometry height="65" width="320" x="180" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Вхід через обліковий запис Google" vertex="1">
+          <mxGeometry height="65" width="350" x="-585" y="-560" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Вибір та перемикання ролі" vertex="1">
+          <mxGeometry height="65" width="330" x="-175" y="-560" as="geometry" />
+        </mxCell>
+        <mxCell id="n18" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Автентифікація та вибір ролі" vertex="1">
+          <mxGeometry height="65" width="310" x="-235" y="-436" as="geometry" />
+        </mxCell>
+        <mxCell id="n22" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Прийняття запрошення психолога" vertex="1">
+          <mxGeometry height="65" width="350" x="-660" y="-370" as="geometry" />
+        </mxCell>
+        <mxCell id="n23" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Керування контактними даними" vertex="1">
+          <mxGeometry height="65" width="320" x="-820" y="-305" as="geometry" />
+        </mxCell>
+        <mxCell id="n21" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Підключення до психолога" vertex="1">
+          <mxGeometry height="65" width="330" x="-410" y="-265" as="geometry" />
+        </mxCell>
+        <mxCell id="n25" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Перегляд майбутніх сесій" vertex="1">
+          <mxGeometry height="65" width="290" x="-475" y="-110" as="geometry" />
+        </mxCell>
+        <mxCell id="n26" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Перегляд кабінету з рекомендаціями" vertex="1">
+          <mxGeometry height="65" width="330" x="-827" y="-110" as="geometry" />
+        </mxCell>
+        <mxCell id="n27" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Перегляд хронології власного прогресу" vertex="1">
+          <mxGeometry height="65" width="299" x="-827" y="-20" as="geometry" />
+        </mxCell>
+        <mxCell id="n29" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Перегляд знімка дошки після сесії" vertex="1">
+          <mxGeometry height="65" width="299" x="-811.5" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="n28" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Перегляд деталей сесії" vertex="1">
+          <mxGeometry height="65" width="320" x="-822" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Перегляд кабінету та прогресу" vertex="1">
+          <mxGeometry height="65" width="310" x="-485" y="-20" as="geometry" />
+        </mxCell>
+        <mxCell id="n31" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Нагадування про сесію" vertex="1">
+          <mxGeometry height="65" width="299" x="-512.5" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="n32" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Нагадування про рекомендацію" vertex="1">
+          <mxGeometry height="65" width="310" x="-199.5" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="n30" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=22;fillColor=#ffffff;strokeColor=#000000;" value="Отримання нагадувань" vertex="1">
+          <mxGeometry height="65" width="310" x="-359.5" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="n3" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n4" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n3" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n5" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n6" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n3" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n7" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n3" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n8" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;exitX=0;exitY=0;exitDx=0;exitDy=0;endSize=12;startSize=12;" target="n3" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="n9" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n3" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="n10" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n3" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="n2" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n3" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="actor" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;endSize=12;startSize=12;" target="n2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="n13" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n12" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="n11" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=block;startFill=0;endSize=12;startSize=12;" target="n12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="n11" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=block;startFill=0;endSize=12;startSize=12;" target="n14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="n16" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n15" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="n17" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n15" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="actor" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;endSize=12;startSize=12;" target="n11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="n18" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n19" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="n18" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n20" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="actor" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;endSize=12;startSize=12;" target="n18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="n21" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n22" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="n23" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n21" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="actor" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;endSize=12;startSize=12;" target="n21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="n24" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=block;startFill=0;endSize=12;startSize=12;" target="n25" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="n24" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=block;startFill=0;endSize=12;startSize=12;" target="n26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="n24" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=block;startFill=0;endSize=12;startSize=12;" target="n27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="n29" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n28" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" edge="1" parent="1" source="n24" style="endArrow=none;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=block;startFill=0;endSize=12;startSize=12;" target="n28" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" edge="1" parent="1" source="actor" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;endSize=12;startSize=12;" target="n24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" edge="1" parent="1" source="n30" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n31" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" edge="1" parent="1" source="n32" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;" target="n30" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="1" source="actor" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=22;strokeColor=#000000;labelBackgroundColor=#ffffff;endSize=12;startSize=12;" target="n30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oQGruDhIRWIsUPNhTGBt-2" edge="1" parent="1" source="n12" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;entryX=0.702;entryY=0.973;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="n2" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="555" y="-189" as="sourcePoint" />
+            <mxPoint x="408" y="-322" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oQGruDhIRWIsUPNhTGBt-3" edge="1" parent="1" source="n15" style="endArrow=open;endFill=0;html=1;rounded=0;fontSize=18;strokeColor=#000000;labelBackgroundColor=#ffffff;dashed=1;endSize=12;startSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="n14" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="577" y="227" as="sourcePoint" />
+            <mxPoint x="461" y="239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

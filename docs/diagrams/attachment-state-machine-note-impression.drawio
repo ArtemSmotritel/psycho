@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Нотатка та враження" id="noteimp-sm">
+    <mxGraphModel dx="1736" dy="1026" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dot0" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="128" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="none" parent="1" style="fontSize=20;rounded=1;arcSize=30;whiteSpace=wrap;fillColor=#FDFDFD;strokeColor=#000000;strokeWidth=2;" value="Не створено" vertex="1">
+          <mxGeometry height="70" width="200" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="fontSize=20;swimlane;rounded=1;arcSize=4;whiteSpace=wrap;fillColor=#FDFDFD;strokeColor=#000000;strokeWidth=2;fontStyle=1;startSize=50;" value="Нотатка" vertex="1">
+          <mxGeometry height="160" width="560" x="620" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="edit" parent="note" style="fontSize=20;text;whiteSpace=wrap;align=left;verticalAlign=top;" value="редагувати(назва, текст, видалені файли)&#xa;[автор = психолог&#xa;статус сесії ≠ «майбутня»]" vertex="1">
+          <mxGeometry height="130" width="520" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="imp" parent="1" style="fontSize=20;rounded=1;arcSize=30;whiteSpace=wrap;fillColor=#FDFDFD;strokeColor=#000000;strokeWidth=2;" value="Враження" vertex="1">
+          <mxGeometry height="80" width="260" x="770" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="fin" parent="1" style="shape=endState;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1430" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="dot0" style="fontSize=20;endArrow=block;endFill=1;strokeWidth=2;labelBackgroundColor=#ffffff;" target="none" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="none" style="fontSize=20;endArrow=block;endFill=1;strokeWidth=2;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.595;entryDx=0;entryDy=0;" target="note" value="створити(нотатка)&#xa;[ініціатор = психолог&#xa;статус сесії ≠ «майбутня»&#xa;кількість нотаток у сесії &lt; 15]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="none" style="fontSize=20;endArrow=block;endFill=1;strokeWidth=2;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="imp" value="створити(враження)&#xa;[ініціатор = клієнт&#xa;статус сесії ≠ «майбутня»&#xa;кількість вражень у сесії &lt; 10]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="note" style="fontSize=20;endArrow=block;endFill=1;strokeWidth=2;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="fin" value="видалити()&#xa;[автор = психолог]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="imp" style="fontSize=20;endArrow=block;endFill=1;strokeWidth=2;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="fin" value="видалити()&#xa;[автор = клієнт]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

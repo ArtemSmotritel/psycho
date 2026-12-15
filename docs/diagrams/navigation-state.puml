@@ -1,0 +1,96 @@
+@startuml
+
+skinparam state {
+  BackgroundColor #FDFDFD
+  BorderColor black
+}
+skinparam defaultFontSize 13
+skinparam wrapWidth 160
+skinparam ArrowFontSize 11
+
+state "Режим психолога" as Psycho {
+  state "П1 Дашборд\n/psycho" as P1
+  state "П2 Клієнти\n/psycho/clients" as P2
+  state "П3 Профіль клієнта\n/psycho/clients/:clientId" as P3
+  state "П3а Прогрес клієнта\n.../progress" as P3a
+  state "П3б Сесії клієнта\n.../appointments" as P3b
+  state "П4 Деталі сесії\n.../appointments/:appointmentId" as P4
+  state "П5 Жива сесія\n.../:appointmentId/live" as P5
+  state "П6 Перегляд вкладення\n.../attachment/:attachmentId" as P6
+  state "П7 Запрошення\n/psycho/invitations" as P7
+  state "П8 Сесії - розклад\n/psycho/appointments" as P8
+  state "П9 Бібліотека асоціативних зображень\n/psycho/associative-images" as P9
+  state "Бокова панель" as PMenu <<choice>>
+
+  [*] --> P1
+
+  PMenu --> P1
+  PMenu --> P2
+  PMenu --> P7
+  PMenu --> P8
+  PMenu --> P9
+
+  P1 --> P5 : «Перейти до сесії»\n[сесія триває]
+  P1 --> P4 : «Переглянути»
+  P1 --> P3 : «Переглянути профіль»
+  P2 --> P3 : «рядок клієнта»
+  P3 --> P3a : «Прогрес»
+  P3 --> P3b : «Історія сесій»
+  P3a --> P4 : «Сесія N»
+  P3b --> P4 : «рядок сесії»
+  P4 --> P5 : «Розпочати сесію» [сесія майбутня]\nабо «Перейти до активної сесії» [сесія триває]
+  P4 --> P6 : «Відкрити» [сесія завершена або пропущена]
+  P5 --> P4 : «Завершити»
+  P6 --> P3 : «Відкрити профіль клієнта»
+  P6 --> P4 : «Відкрити сесію»
+  P8 --> P4 : «Деталі сесії»
+  P8 --> P3 : «Профіль клієнта»
+}
+
+Psycho --> PMenu : бокова панель
+Psycho --> [*] : «Вийти»
+
+@enduml
+
+@startuml
+
+skinparam state {
+  BackgroundColor #FDFDFD
+  BorderColor black
+}
+skinparam defaultFontSize 13
+skinparam wrapWidth 160
+skinparam ArrowFontSize 11
+
+state "Режим клієнта" as Client {
+  state "К1 Дашборд\n/client" as K1
+  state "К2 Мій профіль\n/me" as K2
+  state "К3 Сесії\n/client/appointments" as K3
+  state "К4 Деталі сесії\n/client/appointments/:appointmentId" as K4
+  state "К5 Жива сесія\n.../:appointmentId/live" as K5
+  state "К6 Перегляд вкладення\n.../attachment/:attachmentId" as K6
+  state "К7 Прогрес\n/client/progress" as K7
+  state "Бокова панель" as KMenu <<choice>>
+
+  [*] --> K1
+
+  KMenu --> K1
+  KMenu --> K2
+  KMenu --> K3
+  KMenu --> K7
+
+  K1 --> K5 : «Приєднатися»\n[сесія триває]
+  K1 --> K4 : «Переглянути сесію»
+  K1 --> K3 : «Усі сесії»
+  K3 --> K4 : «рядок сесії»
+  K4 --> K5 : [сесія триває]
+  K4 --> K6 : «Відкрити» [сесія завершена або пропущена]
+  K5 --> K4 : «Надіслати» або «Пропустити»
+  K6 --> K4 : «Відкрити сесію»
+  K7 --> K4 : «позначка рекомендації\nабо враження»
+}
+
+Client --> KMenu : бокова панель
+Client --> [*] : «Вийти»
+
+@enduml
