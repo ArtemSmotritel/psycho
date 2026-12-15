@@ -1,54 +1,16 @@
 import { google } from 'googleapis'
 import { db } from 'config/db'
 import { log } from 'utils/logger'
+import { auth } from 'utils/auth'
 
 // Module-level constant — reused across requests; auth is passed per-request
 const calendar = google.calendar('v3')
-
-type RefreshedCredentials = { accessToken: string; expiresAt: string }
-
-// Deduplicates concurrent token refreshes for the same user within this
-// process. Without this, two simultaneous Google API calls both detect
-// expiry, both hit refreshAccessToken(), and the second write may persist
-// a token Google already invalidated.
-const inflightRefreshes = new Map<string, Promise<RefreshedCredentials>>()
-
-async function refreshAndPersist(
-    psychoId: string,
-    oauth2Client: InstanceType<typeof google.auth.OAuth2>,
-): Promise<RefreshedCredentials> {
-    const existing = inflightRefreshes.get(psychoId)
-    if (existing) return existing
-
-    const promise = (async (): Promise<RefreshedCredentials> => {
-        const { credentials } = await oauth2Client.refreshAccessToken()
-        if (!credentials.access_token || !credentials.expiry_date) {
-            throw new Error('Google refresh returned incomplete credentials')
-        }
-        const expiresAt = new Date(credentials.expiry_date).toISOString()
-        await db`
-            UPDATE account
-            SET "accessToken" = ${credentials.access_token},
-                "accessTokenExpiresAt" = ${expiresAt}
-            WHERE "userId" = ${psychoId}
-              AND "providerId" = 'google'
-        `
-        return { accessToken: credentials.access_token, expiresAt }
-    })()
-
-    inflightRefreshes.set(psychoId, promise)
-    try {
-        return await promise
-    } finally {
-        inflightRefreshes.delete(psychoId)
-    }
-}
 
 async function getAuthenticatedOAuth2Client(
     psychoId: string,
 ): Promise<InstanceType<typeof google.auth.OAuth2> | null> {
     const [account] = await db`
-        SELECT "accessToken", "refreshToken", "accessTokenExpiresAt", "scope"
+        SELECT "scope"
         FROM account
         WHERE "userId" = ${psychoId}
           AND "providerId" = 'google'
@@ -63,35 +25,24 @@ async function getAuthenticatedOAuth2Client(
         return null
     }
 
+    // Better Auth decrypts the stored token and refreshes it when it is
+    // near expiry, writing the new token back in encrypted form.
+    let accessToken: string
+    try {
+        const tokens = await auth.api.getAccessToken({
+            body: { providerId: 'google', userId: psychoId },
+        })
+        accessToken = tokens.accessToken
+    } catch (err) {
+        log.warn('[GoogleMeet] Failed to get Google access token', { psychoId, err })
+        return null
+    }
+
     const oauth2Client = new google.auth.OAuth2(
         process.env.GOOGLE_CLIENT_ID,
         process.env.GOOGLE_CLIENT_SECRET,
     )
-
-    oauth2Client.setCredentials({
-        access_token: account.accessToken,
-        refresh_token: account.refreshToken,
-    })
-
-    // Refresh token proactively if within 60s of expiry
-    const isExpired =
-        account.accessTokenExpiresAt &&
-        new Date(account.accessTokenExpiresAt).getTime() - Date.now() < 60_000
-
-    if (isExpired && account.refreshToken) {
-        log.debug(`Trying to refresh google access token for user=${psychoId}`)
-        try {
-            const { accessToken } = await refreshAndPersist(psychoId, oauth2Client)
-            oauth2Client.setCredentials({
-                access_token: accessToken,
-                refresh_token: account.refreshToken,
-            })
-            log.debug(`Google access token is successfully refreshed for user=${psychoId}`)
-        } catch (err) {
-            log.warn('[GoogleMeet] Token refresh failed', { psychoId, err })
-            return null
-        }
-    }
+    oauth2Client.setCredentials({ access_token: accessToken })
 
     return oauth2Client
 }

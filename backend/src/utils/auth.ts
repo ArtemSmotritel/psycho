@@ -15,6 +15,9 @@ export const auth = betterAuth({
         connectionString: DB_URL,
     }),
     trustedOrigins: [process.env.FRONTEND_URL as string],
+    account: {
+        encryptOAuthTokens: true,
+    },
     socialProviders: {
         google: {
             prompt: 'consent',
