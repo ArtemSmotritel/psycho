@@ -8,9 +8,8 @@ import {
     ClipboardList,
     Image as ImageIcon,
 } from 'lucide-react'
-import { format } from 'date-fns'
 import { toast } from 'sonner'
-import { formatAppointmentTimeRange } from '~/utils/utils'
+import { formatAppointmentTimeRange, formatDate } from '~/utils/utils'
 import { routes } from '~/lib/routes'
 import '@excalidraw/excalidraw/index.css'
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
@@ -81,21 +80,21 @@ export default function LiveSession() {
     )
 
     if (isLoading) {
-        return <p>Loading appointment...</p>
+        return <p>Завантаження сесії...</p>
     }
 
     if (!appointment || appointment.status !== 'active') {
         return (
             <div className="space-y-4">
-                <p>No active appointment found.</p>
+                <p>Активної сесії не знайдено.</p>
                 <Link to={routes.psycho.appointment(clientId!, appointmentId!)}>
-                    <Button variant="default">Back to appointment</Button>
+                    <Button variant="default">Назад до сесії</Button>
                 </Link>
             </div>
         )
     }
 
-    const formattedDate = format(new Date(appointment.startTime), 'PPP')
+    const formattedDate = formatDate(appointment.startTime)
     const timeRange = formatAppointmentTimeRange(appointment)
 
     const endAppointment = async (snapshotDataUrl: string | null) => {
@@ -106,7 +105,7 @@ export default function LiveSession() {
                 appointmentId!,
                 snapshotDataUrl,
             )
-            toast.success('Appointment ended.')
+            toast.success('Сесію завершено.')
 
             const ended = data.appointment
             const hasUpcoming =
@@ -118,7 +117,7 @@ export default function LiveSession() {
                 navigate(routes.psycho.appointment(clientId!, appointmentId!))
             }
         } catch {
-            toast.error('Failed to end appointment. Please try again.')
+            toast.error('Не вдалося завершити сесію. Спробуйте ще раз.')
         } finally {
             setIsEnding(false)
         }
@@ -134,7 +133,7 @@ export default function LiveSession() {
         setIsEnding(true)
         const snapshotDataUrl = await createSnapshotDataUrl(excalidrawAPIInstance)
         if (snapshotDataUrl === null) {
-            toast.warning('The whiteboard snapshot could not be saved.')
+            toast.warning('Не вдалося зберегти знімок дошки.')
         }
         await endAppointment(snapshotDataUrl)
     }
@@ -161,7 +160,7 @@ export default function LiveSession() {
                         >
                             <Button variant="outline" size="sm" className="gap-1.5">
                                 <Video className="h-4 w-4" />
-                                Join Call
+                                Приєднатися до дзвінка
                             </Button>
                         </Link>
                     )}
@@ -180,12 +179,12 @@ export default function LiveSession() {
                                 disabled={isEnding}
                             >
                                 <StopCircle className="h-4 w-4" />
-                                End
+                                Завершити
                             </Button>
                         }
-                        title="End Appointment"
-                        description="Are you sure you want to end this appointment? It will be moved to past status."
-                        confirmText="End"
+                        title="Завершити сесію"
+                        description="Ви впевнені, що хочете завершити цю сесію? Вона отримає статус «минула»."
+                        confirmText="Завершити"
                         onConfirm={handleEndAppointment}
                     />
                     <Sheet>
@@ -196,24 +195,24 @@ export default function LiveSession() {
                         </SheetTrigger>
                         <SheetContent side="right" className="w-full sm:max-w-lg overflow-y-auto">
                             <SheetHeader>
-                                <SheetTitle>Session Tools</SheetTitle>
+                                <SheetTitle>Інструменти сесії</SheetTitle>
                                 <SheetDescription>
-                                    Notes, recommendations, and session actions.
+                                    Нотатки, рекомендації та дії сесії.
                                 </SheetDescription>
                             </SheetHeader>
                             <Tabs defaultValue="notes" className="px-4">
                                 <TabsList className="w-full">
                                     <TabsTrigger value="notes" className="gap-1.5">
                                         <StickyNote className="h-3.5 w-3.5" />
-                                        Notes
+                                        Нотатки
                                     </TabsTrigger>
                                     <TabsTrigger value="recommendations" className="gap-1.5">
                                         <ClipboardList className="h-3.5 w-3.5" />
-                                        Recommendations
+                                        Рекомендації
                                     </TabsTrigger>
                                     <TabsTrigger value="images" className="gap-1.5">
                                         <ImageIcon className="h-3.5 w-3.5" />
-                                        Images
+                                        Зображення
                                     </TabsTrigger>
                                 </TabsList>
                                 <TabsContent value="notes" className="mt-4">
@@ -250,6 +249,7 @@ export default function LiveSession() {
                         <Excalidraw
                             excalidrawAPI={handleExcalidrawAPI}
                             theme="light"
+                            langCode="uk-UA"
                             zenModeEnabled={true}
                             gridModeEnabled={true}
                             onChange={onWhiteboardChange}

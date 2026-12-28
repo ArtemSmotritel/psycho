@@ -22,15 +22,15 @@ export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) 
     useEffect(() => {
         if (isWrongRole && activeRole) {
             const expected = allowedRoles![0]
-            const expectedLabel = expected === 'psycho' ? 'psychologist' : 'client'
+            const expectedLabel = expected === 'psycho' ? 'психолога' : 'клієнта'
             toast.warning(
-                `This page is only accessible to ${expectedLabel}s. Change your role in the sidebar to access the page.`,
+                `Ця сторінка доступна лише в режимі ${expectedLabel}. Змініть режим на бічній панелі, щоб відкрити її.`,
             )
         }
     }, [isWrongRole, activeRole])
 
     if (isLoading) {
-        return <div>Loading...</div>
+        return <div>Завантаження...</div>
     }
 
     if (!isAuthenticated) {

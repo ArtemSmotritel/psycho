@@ -27,15 +27,15 @@ const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/web
 
 const formSchema = z.object({
     name: z.string().min(2, {
-        message: 'Image name must be at least 2 characters.',
+        message: 'Назва зображення має містити щонайменше 2 символи.',
     }),
     file: z
         .custom<FileList>()
-        .refine((files) => files?.length === 1, 'Image is required.')
-        .refine((files) => files?.[0]?.size <= MAX_FILE_SIZE, `Max file size is 5MB.`)
+        .refine((files) => files?.length === 1, 'Зображення обовʼязкове.')
+        .refine((files) => files?.[0]?.size <= MAX_FILE_SIZE, `Максимальний розмір файлу — 5 МБ.`)
         .refine(
             (files) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
-            'Only .jpg, .jpeg, .png and .webp formats are supported.',
+            'Підтримуються лише формати .jpg, .jpeg, .png і .webp.',
         ),
 })
 
@@ -80,12 +80,12 @@ export function AddImageDialog({ onAddImage }: AddImageDialogProps) {
             <DialogTrigger asChild>
                 <Button>
                     <ImageIcon className="mr-2 h-4 w-4" />
-                    Add Image
+                    Додати зображення
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                    <DialogTitle>Add New Image</DialogTitle>
+                    <DialogTitle>Нове зображення</DialogTitle>
                 </DialogHeader>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
@@ -94,9 +94,9 @@ export function AddImageDialog({ onAddImage }: AddImageDialogProps) {
                             name="name"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Image Name</FormLabel>
+                                    <FormLabel>Назва зображення</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="Enter image name" {...field} />
+                                        <Input placeholder="Введіть назву зображення" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -109,7 +109,7 @@ export function AddImageDialog({ onAddImage }: AddImageDialogProps) {
                                 field: { onChange: _onChange, value: _value, ...field },
                             }) => (
                                 <FormItem>
-                                    <FormLabel>Image File</FormLabel>
+                                    <FormLabel>Файл зображення</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="file"
@@ -127,7 +127,7 @@ export function AddImageDialog({ onAddImage }: AddImageDialogProps) {
                                 <div className="relative aspect-square w-full overflow-hidden rounded-lg border">
                                     <img
                                         src={preview}
-                                        alt="Preview"
+                                        alt="Попередній перегляд"
                                         className="h-full w-full object-cover"
                                     />
                                 </div>
@@ -139,9 +139,9 @@ export function AddImageDialog({ onAddImage }: AddImageDialogProps) {
                                 variant="outline"
                                 onClick={() => setIsOpen(false)}
                             >
-                                Cancel
+                                Скасувати
                             </Button>
-                            <Button type="submit">Add Image</Button>
+                            <Button type="submit">Додати зображення</Button>
                         </div>
                     </form>
                 </Form>

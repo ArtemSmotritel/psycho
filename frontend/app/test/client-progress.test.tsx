@@ -61,7 +61,7 @@ describe('ClientProgress route', () => {
 
         renderWithRouter()
 
-        expect(screen.getByText(/loading/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження/i)).toBeInTheDocument()
         resolve({ data: { impressions: [] } })
     })
 
@@ -71,7 +71,7 @@ describe('ClientProgress route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/failed to load/i)).toBeInTheDocument()
+            expect(screen.getByText(/не вдалося завантажити/i)).toBeInTheDocument()
         })
     })
 
@@ -81,7 +81,7 @@ describe('ClientProgress route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/no impressions yet/i)).toBeInTheDocument()
+            expect(screen.getByText(/вражень поки немає/i)).toBeInTheDocument()
         })
     })
 

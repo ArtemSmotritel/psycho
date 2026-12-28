@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { toast } from 'sonner'
 import { getAttachmentDetailCapabilities } from './attachment-detail-capabilities'
 import { attachmentService, getDeleteAttachmentErrorMessage } from '~/services/attachment.service'
-import { getAttachmentTypeLabel } from '~/utils/utils'
+import { getAttachmentTypeAccusative } from '~/utils/utils'
 import type { Attachment } from '~/models/attachment'
 import { ConfirmDeleteButton } from '../common/ConfirmDeleteButton'
 import { useUserRole } from '~/contexts/auth-context'
@@ -34,7 +34,7 @@ export function DeleteAttachmentButton({
         return null
     }
 
-    const typeLabel = getAttachmentTypeLabel(attachment.type)
+    const typeLabel = getAttachmentTypeAccusative(attachment.type)
 
     const handleConfirm = async () => {
         try {
@@ -43,7 +43,7 @@ export function DeleteAttachmentButton({
             } else {
                 await attachmentService.deleteForClient(appointmentId, attachment.id)
             }
-            toast.success(`${typeLabel} deleted.`)
+            toast.success(`${typeLabel.charAt(0).toUpperCase() + typeLabel.slice(1)} видалено.`)
             onSuccess()
         } catch (err) {
             toast.error(getDeleteAttachmentErrorMessage(err))

@@ -101,20 +101,20 @@ describe('ClientAppointmentDetail route', () => {
     it('shows loading state while data is pending', () => {
         mockUseCurrentClientAppointment = () => ({ appointment: null, isLoading: true })
         renderDetail()
-        expect(screen.getByText(/loading appointment/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження сесії/i)).toBeInTheDocument()
     })
 
     it('shows not-found state when appointment is null and not loading', () => {
         mockUseCurrentClientAppointment = () => ({ appointment: null, isLoading: false })
         renderDetail()
-        expect(screen.getByText(/appointment not found/i)).toBeInTheDocument()
+        expect(screen.getByText(/сесію не знайдено/i)).toBeInTheDocument()
     })
 
     it('renders past appointment detail view with impressions section', async () => {
         mockUseCurrentClientAppointment = () => ({ appointment: pastAppointment, isLoading: false })
         renderDetail()
         await waitFor(() => {
-            expect(screen.getByText(/my impressions/i)).toBeInTheDocument()
+            expect(screen.getByText(/мої враження/i)).toBeInTheDocument()
         })
     })
 
@@ -125,7 +125,7 @@ describe('ClientAppointmentDetail route', () => {
         })
         renderDetail()
         await waitFor(() => {
-            expect(screen.getByText(/my impressions/i)).toBeInTheDocument()
+            expect(screen.getByText(/мої враження/i)).toBeInTheDocument()
         })
     })
 
@@ -162,7 +162,7 @@ describe('ClientAppointmentDetail route', () => {
             isLoading: false,
         })
         renderDetail()
-        expect(screen.getByText(/april 1(st)?, 2026/i)).toBeInTheDocument()
+        expect(screen.getByText(/1 квітня 2026/i)).toBeInTheDocument()
     })
 
     it('renders time range for upcoming appointment', () => {
@@ -192,13 +192,13 @@ describe('ClientAppointmentDetail route', () => {
         expect(screen.getByText('https://meet.google.com/abc')).toBeInTheDocument()
     })
 
-    it('renders "No Google Meet link" text when googleMeetLink is null for upcoming appointment', () => {
+    it('renders "Посилання Google Meet немає" text when googleMeetLink is null for upcoming appointment', () => {
         mockUseCurrentClientAppointment = () => ({
             appointment: upcomingNoMeet,
             isLoading: false,
         })
         renderDetail()
-        expect(screen.getByText(/no google meet link/i)).toBeInTheDocument()
+        expect(screen.getByText(/посилання google meet немає/i)).toBeInTheDocument()
     })
 
     it('shows Join Call action when googleMeetLink is present for upcoming appointment', () => {
@@ -207,7 +207,7 @@ describe('ClientAppointmentDetail route', () => {
             isLoading: false,
         })
         renderDetail()
-        expect(screen.getByText(/join call/i)).toBeInTheDocument()
+        expect(screen.getByText(/приєднатися до дзвінка/i)).toBeInTheDocument()
     })
 
     it('does not show Join Call action when googleMeetLink is null for upcoming appointment', () => {
@@ -216,7 +216,7 @@ describe('ClientAppointmentDetail route', () => {
             isLoading: false,
         })
         renderDetail()
-        expect(screen.queryByText(/join call/i)).not.toBeInTheDocument()
+        expect(screen.queryByText(/приєднатися до дзвінка/i)).not.toBeInTheDocument()
     })
 
     it('renders whiteboard snapshot image when whiteboardSnapshotUrl is present', async () => {
@@ -226,7 +226,7 @@ describe('ClientAppointmentDetail route', () => {
         })
         renderDetail()
         await waitFor(() => {
-            expect(screen.getByRole('img', { name: /whiteboard snapshot/i })).toBeInTheDocument()
+            expect(screen.getByRole('img', { name: /знімок дошки/i })).toBeInTheDocument()
         })
     })
 
@@ -237,7 +237,7 @@ describe('ClientAppointmentDetail route', () => {
         })
         renderDetail()
         await waitFor(() => {
-            expect(screen.getByText(/no whiteboard snapshot available/i)).toBeInTheDocument()
+            expect(screen.getByText(/знімка дошки немає/i)).toBeInTheDocument()
         })
     })
 })

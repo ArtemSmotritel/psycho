@@ -188,7 +188,7 @@ describe('Session edit appointment flow', () => {
         })
 
         await waitFor(() => {
-            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Appointment updated.')
+            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Сесію оновлено.')
         })
     })
 
@@ -212,7 +212,7 @@ describe('Session edit appointment flow', () => {
 
         await waitFor(() => {
             expect(vi.mocked(toast.error)).toHaveBeenCalledWith(
-                'Failed to update appointment. Please try again.',
+                'Не вдалося оновити сесію. Спробуйте ще раз.',
             )
         })
     })

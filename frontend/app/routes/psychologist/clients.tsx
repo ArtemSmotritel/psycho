@@ -72,7 +72,7 @@ const columns: ColumnDef<ClientListItem>[] = [
                     variant="ghost"
                     onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
                 >
-                    Name
+                    Імʼя
                     <ArrowUpDown className="ml-2 h-4 w-4" />
                 </Button>
             )
@@ -86,7 +86,7 @@ const columns: ColumnDef<ClientListItem>[] = [
                     variant="ghost"
                     onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
                 >
-                    Email
+                    Електронна пошта
                     <ArrowUpDown className="ml-2 h-4 w-4" />
                 </Button>
             )
@@ -95,7 +95,7 @@ const columns: ColumnDef<ClientListItem>[] = [
     {
         id: 'nextAppointment',
         accessorFn: (client) => client.nextAppointment?.startTime ?? null,
-        header: 'Upcoming Appointment',
+        header: 'Майбутня сесія',
         cell: ({ row }) => {
             const client = row.original
             return <AppointmentLinkCell clientId={client.id} appointment={client.nextAppointment} />
@@ -104,7 +104,7 @@ const columns: ColumnDef<ClientListItem>[] = [
     {
         id: 'lastAppointment',
         accessorFn: (client) => client.lastAppointment?.startTime ?? null,
-        header: 'Last Appointment',
+        header: 'Остання сесія',
         cell: ({ row }) => {
             const client = row.original
             return <AppointmentLinkCell clientId={client.id} appointment={client.lastAppointment} />
@@ -123,24 +123,24 @@ const columns: ColumnDef<ClientListItem>[] = [
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button variant="ghost" className="h-8 w-8 p-0">
-                                <span className="sr-only">Open menu</span>
+                                <span className="sr-only">Відкрити меню</span>
                                 <MoreHorizontal className="h-4 w-4" />
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                            <DropdownMenuLabel>Дії</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                                 onClick={() => navigate(routes.psycho.client(client.id))}
                             >
-                                View client profile
+                                Переглянути профіль клієнта
                             </DropdownMenuItem>
                             <DropdownMenuItem
                                 onClick={() =>
                                     navigate(routes.psycho.clientAppointments(client.id))
                                 }
                             >
-                                View appointment history
+                                Переглянути історію сесій
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -165,7 +165,7 @@ export default function Clients() {
             const res = await clientService.getListForPsycho()
             setData(res.data.clients)
         } catch {
-            setError('Failed to load clients. Please try again.')
+            setError('Не вдалося завантажити клієнтів. Спробуйте ще раз.')
         } finally {
             setLoading(false)
         }
@@ -193,13 +193,13 @@ export default function Clients() {
     return (
         <ProtectedRoute allowedRoles={['psycho']}>
             <PageContainer>
-                <AppPageHeader text="Clients" />
+                <AppPageHeader text="Клієнти" />
 
                 <div className="flex justify-between items-center mb-4">
                     <div />
                     <AddClientByEmailDialog
                         onSuccess={fetchClients}
-                        trigger={<Button>Add Client</Button>}
+                        trigger={<Button>Додати клієнта</Button>}
                     />
                 </div>
 
@@ -211,7 +211,7 @@ export default function Clients() {
 
                 {loading ? (
                     <div className="py-8 text-center text-sm text-muted-foreground">
-                        Loading clients...
+                        Завантаження клієнтів...
                     </div>
                 ) : (
                     <>
@@ -260,7 +260,7 @@ export default function Clients() {
                                                 colSpan={columns.length}
                                                 className="h-24 text-center"
                                             >
-                                                No clients found.
+                                                Клієнтів не знайдено.
                                             </TableCell>
                                         </TableRow>
                                     )}

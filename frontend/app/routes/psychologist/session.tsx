@@ -13,8 +13,11 @@ import { toast } from 'sonner'
 import { logIfNotProd } from '~/utils/logger'
 import { isAxiosError } from 'axios'
 import { PingConflictError, type PingConflict } from '~/components/PingConflictDialog'
-import { format } from 'date-fns'
-import { formatAppointmentTimeRange, getAppointmentConflictMessage } from '~/utils/utils'
+import {
+    formatAppointmentTimeRange,
+    formatDate,
+    getAppointmentConflictMessage,
+} from '~/utils/utils'
 import { routes } from '~/lib/routes'
 import { AppointmentNotesPanel } from '~/components/attachments/notes/AppointmentNotesPanel'
 import { AppointmentRecommendationsPanel } from '~/components/attachments/recommendations/AppointmentRecommendationsPanel'
@@ -72,7 +75,7 @@ export default function Session() {
             })
             .catch((err) => {
                 logIfNotProd('[psycho-session] failed to load impressions', err)
-                toast.error('Failed to load client impressions.')
+                toast.error('Не вдалося завантажити враження клієнта.')
             })
             .finally(() => {
                 setIsLoadingImpressions(false)
@@ -80,19 +83,19 @@ export default function Session() {
     }, [appointment, clientId])
 
     if (isLoading) {
-        return <Loading text="Loading appointment..." />
+        return <Loading text="Завантаження сесії..." />
     }
 
     if (!clientId) {
-        return <NotFound title="Client not found." />
+        return <NotFound title="Клієнта не знайдено." />
     }
 
     if (!appointment) {
-        return <NotFound title="Appointment not found." />
+        return <NotFound title="Сесію не знайдено." />
     }
 
     if (appointment.status === 'past' || appointment.status === 'missed') {
-        const pastFormattedDate = format(new Date(appointment.startTime), 'PPP')
+        const pastFormattedDate = formatDate(appointment.startTime)
         return (
             <>
                 <div className="flex items-center gap-2 mb-1">
@@ -105,12 +108,12 @@ export default function Session() {
                 <AppointmentNotesPanel clientId={clientId} appointmentId={appointment.id} />
                 <WhiteboardSnapshot url={appointment.whiteboardSnapshotUrl} />
                 <div className="mt-6 space-y-4">
-                    <AttachmentListHeader title="Client Impressions" />
+                    <AttachmentListHeader title="Враження клієнта" />
                     <AttachmentList
                         items={impressions}
                         isLoading={isLoadingImpressions}
-                        loadingText="Loading impressions..."
-                        emptyMessage="No impressions yet."
+                        loadingText="Завантаження вражень..."
+                        emptyMessage="Вражень поки немає."
                         renderItem={(impression) => (
                             <AttachmentListItem
                                 attachment={impression}
@@ -143,7 +146,7 @@ export default function Session() {
     if (appointment.status === 'active') {
         return (
             <Link to={routes.psycho.appointmentLive(appointment.clientId, appointment.id)}>
-                <Button>Go to Active Appointment</Button>
+                <Button>Перейти до активної сесії</Button>
             </Link>
         )
     }
@@ -164,7 +167,7 @@ export default function Session() {
                     activeAppointmentId: err.response.data.activeAppointmentId,
                 })
             } else {
-                toast.error('Failed to start appointment. Please try again.')
+                toast.error('Не вдалося розпочати сесію. Спробуйте ще раз.')
             }
         } finally {
             setIsStarting(false)
@@ -176,16 +179,16 @@ export default function Session() {
         setIsDeleting(true)
         try {
             await appointmentService.deleteForPsycho(appointment.clientId, appointment.id)
-            toast.success('Appointment deleted.')
+            toast.success('Сесію видалено.')
             navigate(routes.psycho.clientAppointments(appointment.clientId))
         } catch {
-            toast.error('Failed to delete appointment. Please try again.')
+            toast.error('Не вдалося видалити сесію. Спробуйте ще раз.')
         } finally {
             setIsDeleting(false)
         }
     }
 
-    const formattedDate = format(new Date(appointment.startTime), 'PPP')
+    const formattedDate = formatDate(appointment.startTime)
 
     return (
         <>
@@ -209,14 +212,14 @@ export default function Session() {
                             {appointment.googleMeetLink}
                         </Link>
                     ) : (
-                        <p className="text-sm text-muted-foreground">No Google Meet link</p>
+                        <p className="text-sm text-muted-foreground">Посилання Google Meet немає</p>
                     )}
                 </AlertDescription>
             </Alert>
 
             {startError && (
                 <Alert variant="destructive" className="mb-4">
-                    <AlertTitle>Cannot Start Appointment</AlertTitle>
+                    <AlertTitle>Не вдалося розпочати сесію</AlertTitle>
                     <AlertDescription>
                         <p className="mb-2">{startError.message}</p>
                         <Button
@@ -228,16 +231,16 @@ export default function Session() {
                                 )
                             }
                         >
-                            Go to active appointment
+                            Перейти до активної сесії
                         </Button>
                     </AlertDescription>
                 </Alert>
             )}
 
-            <ActionsSection title="Actions">
+            <ActionsSection title="Дії">
                 <ActionItem
                     icon={<Play className="h-6" />}
-                    label="Start Appointment"
+                    label="Розпочати сесію"
                     variant="default"
                     onClick={handleStartAppointment}
                     disabled={isStarting}
@@ -247,7 +250,7 @@ export default function Session() {
                     <SessionForm
                         mode="edit"
                         trigger={
-                            <ActionItem icon={<Edit className="h-6" />} label="Edit Appointment" />
+                            <ActionItem icon={<Edit className="h-6" />} label="Редагувати сесію" />
                         }
                         initialData={{
                             startTime: new Date(appointment.startTime),
@@ -275,10 +278,10 @@ export default function Session() {
                                 )
                                 if (data.meetRescheduleFailed) {
                                     toast.warning(
-                                        'Appointment rescheduled, but the Google Meet event could not be updated. The old link may still work — you can add a new one manually.',
+                                        'Сесію перенесено, але подію Google Meet не вдалося оновити. Старе посилання може ще працювати — нове можна додати вручну.',
                                     )
                                 } else {
-                                    toast.success('Appointment updated.')
+                                    toast.success('Сесію оновлено.')
                                 }
                             } catch (err) {
                                 if (
@@ -295,7 +298,7 @@ export default function Session() {
                                     toast.error(conflictMessage)
                                     return
                                 }
-                                toast.error('Failed to update appointment. Please try again.')
+                                toast.error('Не вдалося оновити сесію. Спробуйте ще раз.')
                             } finally {
                                 setIsUpdating(false)
                             }
@@ -306,25 +309,25 @@ export default function Session() {
                 {appointment.googleMeetLink && (
                     <ActionItem
                         icon={<LogIn className="h-6" />}
-                        label="Join Call"
+                        label="Приєднатися до дзвінка"
                         href={appointment.googleMeetLink}
                     />
                 )}
 
                 <ActionItem
                     icon={<User className="h-6" />}
-                    label="Visit Client Profile"
+                    label="Відкрити профіль клієнта"
                     to={routes.psycho.client(appointment.clientId)}
                 />
 
                 {appointment.status === 'upcoming' && (
                     <ConfirmDeleteButton
-                        itemLabel="Appointment"
-                        description="Deleting this appointment will also remove any notes, impressions, and recommendations attached to it. This action cannot be undone."
+                        itemLabel="сесію"
+                        description="Разом із сесією буде видалено всі її нотатки, враження та рекомендації. Цю дію не можна скасувати."
                         trigger={
                             <ActionItem
                                 icon={<Trash2 className="h-6" />}
-                                label="Delete Appointment"
+                                label="Видалити сесію"
                                 variant="outline"
                                 className="text-destructive hover:text-destructive"
                                 disabled={isDeleting}

@@ -25,7 +25,7 @@ export function AppSidebar() {
     const isOnLiveSession = location.pathname.endsWith('/live')
 
     const otherRole = activeRole === 'psycho' ? 'client' : 'psycho'
-    const otherRoleLabel = activeRole === 'psycho' ? 'Switch to Client' : 'Switch to Psychologist'
+    const otherRoleLabel = activeRole === 'psycho' ? 'Режим клієнта' : 'Режим психолога'
 
     const handleLogout = async () => {
         await logout()
@@ -57,9 +57,9 @@ export function AppSidebar() {
                                             <span>{item.title}</span>
                                         </SidebarMenuButton>
                                     }
-                                    title="Leave live session?"
-                                    description="You have an active session in progress. Are you sure you want to navigate away?"
-                                    confirmText="Leave"
+                                    title="Залишити сесію?"
+                                    description="У вас триває активна сесія. Ви впевнені, що хочете піти зі сторінки?"
+                                    confirmText="Залишити"
                                     onConfirm={() => navigate(item.href)}
                                 />
                             ) : (
@@ -91,7 +91,7 @@ export function AppSidebar() {
                                             </SidebarMenuButton>
                                         </TooltipTrigger>
                                         <TooltipContent>
-                                            End your active appointment before switching roles.
+                                            Завершіть активну сесію перед зміною режиму.
                                         </TooltipContent>
                                     </Tooltip>
                                 ) : (
@@ -103,8 +103,8 @@ export function AppSidebar() {
                                             </SidebarMenuButton>
                                         }
                                         title={otherRoleLabel}
-                                        description={`You will be switched to the ${otherRole} mode. You can switch back at any time.`}
-                                        confirmText="Switch"
+                                        description={`Ви перейдете в режим ${otherRole === 'psycho' ? 'психолога' : 'клієнта'}. Повернутися можна будь-коли.`}
+                                        confirmText="Перейти"
                                         onConfirm={handleRoleSwitch}
                                     />
                                 )}
@@ -115,12 +115,12 @@ export function AppSidebar() {
                                 trigger={
                                     <SidebarMenuButton className="text-destructive hover:text-destructive">
                                         <LogOut />
-                                        <span>Log out</span>
+                                        <span>Вийти</span>
                                     </SidebarMenuButton>
                                 }
-                                title="Log out"
-                                description="Are you sure you want to log out?"
-                                confirmText="Log out"
+                                title="Вийти"
+                                description="Ви впевнені, що хочете вийти?"
+                                confirmText="Вийти"
                                 onConfirm={handleLogout}
                             />
                         </SidebarMenuItem>

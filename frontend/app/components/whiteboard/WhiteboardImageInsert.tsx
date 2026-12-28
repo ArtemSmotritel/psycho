@@ -68,16 +68,18 @@ export function WhiteboardImageInsert({ excalidrawAPI }: WhiteboardImageInsertPr
 
     const handleInsert = async (image: AssociativeImage) => {
         if (!excalidrawAPI) {
-            toast.error('Whiteboard is not ready yet.')
+            toast.error('Дошка ще не готова.')
             return
         }
         setInsertingId(image.id)
         try {
             await insertImageOntoCanvas(image, excalidrawAPI)
-            toast.success(`Inserted "${image.name}" onto the whiteboard.`)
+            toast.success(`Зображення «${image.name}» додано на дошку.`)
         } catch (error) {
             toast.error(
-                error instanceof ImageTooLargeError ? error.message : 'Failed to insert image.',
+                error instanceof ImageTooLargeError
+                    ? error.message
+                    : 'Не вдалося вставити зображення.',
             )
         } finally {
             setInsertingId(null)
@@ -89,7 +91,7 @@ export function WhiteboardImageInsert({ excalidrawAPI }: WhiteboardImageInsertPr
             <AssociativeImageBrowser
                 browser={browser}
                 gridClassName="grid grid-cols-2 gap-3"
-                emptyDescription="Add images from the Associative Images page first."
+                emptyDescription="Спочатку додайте зображення на сторінці «Асоціативні зображення»."
                 renderItem={(image) => (
                     <div key={image.id} className="border rounded-md p-2 space-y-2">
                         <div className="aspect-square overflow-hidden rounded-md">
@@ -107,7 +109,7 @@ export function WhiteboardImageInsert({ excalidrawAPI }: WhiteboardImageInsertPr
                             disabled={!excalidrawAPI || insertingId === image.id}
                             onClick={() => handleInsert(image)}
                         >
-                            {insertingId === image.id ? 'Inserting...' : 'Insert'}
+                            {insertingId === image.id ? 'Вставлення...' : 'Вставити'}
                         </Button>
                     </div>
                 )}

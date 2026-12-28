@@ -40,7 +40,7 @@ describe('RoleSelect', () => {
             </MemoryRouter>,
         )
 
-        expect(screen.getByText(/loading/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження/i)).toBeInTheDocument()
     })
 
     it('redirects to /login when user is not authenticated', () => {
@@ -109,7 +109,7 @@ describe('RoleSelect', () => {
             </MemoryRouter>,
         )
 
-        fireEvent.click(screen.getByText('Psychologist'))
+        fireEvent.click(screen.getByText('Психолог'))
 
         await waitFor(() => {
             expect(mockSetActiveRole).toHaveBeenCalledWith('psycho')
@@ -132,7 +132,7 @@ describe('RoleSelect', () => {
             </MemoryRouter>,
         )
 
-        fireEvent.click(screen.getByText('Client'))
+        fireEvent.click(screen.getByText('Клієнт'))
 
         await waitFor(() => {
             expect(mockSetActiveRole).toHaveBeenCalledWith('client')

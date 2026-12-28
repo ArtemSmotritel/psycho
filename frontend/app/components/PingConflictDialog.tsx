@@ -47,15 +47,17 @@ export function PingConflictDialog({
     const first = conflictingPings[0]
     const headline =
         conflictingPings.length === 1
-            ? `This time overlaps with a pending request from ${first?.clientName}.`
-            : `This time overlaps with ${conflictingPings.length} pending requests.`
+            ? `Цей час перетинається з запитом від клієнта: ${first?.clientName}.`
+            : `Цей час перетинається з кількома запитами, що очікують: ${conflictingPings.length}.`
 
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent>
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Pending request conflict</AlertDialogTitle>
-                    <AlertDialogDescription>{headline} Book anyway?</AlertDialogDescription>
+                    <AlertDialogTitle>Конфлікт із запитом</AlertDialogTitle>
+                    <AlertDialogDescription>
+                        {headline} Все одно запланувати?
+                    </AlertDialogDescription>
                 </AlertDialogHeader>
                 {conflictingPings.length > 0 && (
                     <ul className="text-muted-foreground list-disc space-y-1 pl-5 text-sm">
@@ -65,7 +67,7 @@ export function PingConflictDialog({
                                 {ping.preferredStart && ping.preferredEnd ? (
                                     <>
                                         {' '}
-                                        — {formatAppDate(ping.preferredStart)} to{' '}
+                                        — {formatAppDate(ping.preferredStart)} –{' '}
                                         {formatAppDate(ping.preferredEnd)}
                                     </>
                                 ) : null}
@@ -74,8 +76,8 @@ export function PingConflictDialog({
                     </ul>
                 )}
                 <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={onConfirm}>Book anyway</AlertDialogAction>
+                    <AlertDialogCancel>Скасувати</AlertDialogCancel>
+                    <AlertDialogAction onClick={onConfirm}>Запланувати все одно</AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>

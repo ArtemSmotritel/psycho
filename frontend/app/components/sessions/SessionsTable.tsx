@@ -17,8 +17,8 @@ import {
     useReactTable,
 } from '@tanstack/react-table'
 import { useState } from 'react'
-import { isToday, format } from 'date-fns'
-import { formatAppDate } from '~/utils/utils'
+import { isToday } from 'date-fns'
+import { APPOINTMENT_STATUS_LABELS, formatAppDate, formatTime } from '~/utils/utils'
 import { routes } from '~/lib/routes'
 import { Checkbox } from '@/components/ui/checkbox'
 import { ArrowUpDown, MoreHorizontal } from 'lucide-react'
@@ -56,7 +56,7 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
         refetch: fetchAppointments,
     } = useResource<AppointmentWithClient[]>(loadAppointments, deps, {
         initial: [],
-        errorMessage: 'Failed to load appointments. Please try again.',
+        errorMessage: 'Не вдалося завантажити сесії. Спробуйте ще раз.',
     })
     const data = appointments ?? []
 
@@ -86,7 +86,7 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
                     >
-                        Start Time
+                        Початок
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )
@@ -99,31 +99,32 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
         },
         {
             accessorKey: 'endTime',
-            header: 'End Time',
+            header: 'Кінець',
             cell: ({ row }) => {
                 const endTime = row.getValue('endTime') as string
-                return format(new Date(endTime), 'HH:mm')
+                return formatTime(endTime)
             },
         },
         {
             accessorKey: 'status',
-            header: 'Status',
+            header: 'Статус',
+            cell: ({ row }) => APPOINTMENT_STATUS_LABELS[row.original.status],
         },
         {
             accessorKey: 'clientName',
-            header: 'Client',
+            header: 'Клієнт',
         },
         {
             accessorKey: 'notesCount',
-            header: 'Notes',
+            header: 'Нотатки',
         },
         {
             accessorKey: 'impressionsCount',
-            header: 'Impressions',
+            header: 'Враження',
         },
         {
             accessorKey: 'recommendationsCount',
-            header: 'Rec-s',
+            header: 'Рек.',
         },
         {
             id: 'actions',
@@ -137,12 +138,12 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="ghost" className="h-8 w-8 p-0">
-                                    <span className="sr-only">Open menu</span>
+                                    <span className="sr-only">Відкрити меню</span>
                                     <MoreHorizontal className="h-4 w-4" />
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                <DropdownMenuLabel>Дії</DropdownMenuLabel>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem
                                     onClick={() =>
@@ -154,14 +155,14 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
                                         )
                                     }
                                 >
-                                    View appointment details
+                                    Переглянути сесію
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
                                     onClick={() =>
                                         navigate(routes.psycho.client(appointment.clientId))
                                     }
                                 >
-                                    View client profile
+                                    Переглянути профіль клієнта
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -195,7 +196,7 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
     }
 
     if (isLoading) {
-        return <Loading text="Loading appointments..." />
+        return <Loading text="Завантаження сесій..." />
     }
 
     if (error) {
@@ -216,7 +217,7 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
                             htmlFor="showOnlyToday"
                             className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                         >
-                            Show only appointments today
+                            Показати лише сьогоднішні сесії
                         </label>
                     </div>
                 </div>
@@ -224,7 +225,7 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
                     mode="add"
                     trigger={
                         <Button disabled={isCreating}>
-                            {isCreating ? 'Scheduling...' : 'Schedule Appointment'}
+                            {isCreating ? 'Планування...' : 'Запланувати сесію'}
                         </Button>
                     }
                     initialData={clientId ? { clientId } : undefined}
@@ -280,7 +281,7 @@ export function SessionsTable({ loadAppointments, clientId, deps = [] }: Session
                         ) : (
                             <TableRow>
                                 <TableCell colSpan={columns.length} className="h-24 text-center">
-                                    No appointments found.
+                                    Сесій не знайдено.
                                 </TableCell>
                             </TableRow>
                         )}

@@ -24,7 +24,7 @@ import { clientService } from '~/services/client.service'
 import { invitationService } from '~/services/invitation.service'
 
 const formSchema = z.object({
-    email: z.string().email({ message: 'Please enter a valid email address.' }),
+    email: z.string().email({ message: 'Введіть дійсну адресу електронної пошти.' }),
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -67,9 +67,9 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
             if (errorCode === 'ClientNotFound') {
                 setDialogState({ type: 'not-found', email: values.email })
             } else if (errorCode === 'AlreadyLinked') {
-                setServerError('This client is already in your list.')
+                setServerError('Цей клієнт уже є у вашому списку.')
             } else {
-                setServerError('Something went wrong. Please try again.')
+                setServerError('Щось пішло не так. Спробуйте ще раз.')
             }
         }
     }
@@ -81,7 +81,7 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
             const res = await invitationService.createForPsycho(email)
             setDialogState({ type: 'invite-sent', inviteLink: res.data.inviteLink })
         } catch (err: any) {
-            const message = err?.response?.data?.message || 'Failed to send invitation.'
+            const message = err?.response?.data?.message || 'Не вдалося надіслати запрошення.'
             setServerError(message)
             setDialogState({ type: 'not-found', email })
         }
@@ -108,11 +108,11 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
             {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                    <DialogTitle>Add Client</DialogTitle>
+                    <DialogTitle>Додати клієнта</DialogTitle>
                     <DialogDescription>
                         {dialogState.type === 'invite-sent'
-                            ? 'Share this link with your client so they can join.'
-                            : "Enter your client's email address to add them to your list."}
+                            ? 'Поділіться цим посиланням з клієнтом, щоб клієнт міг приєднатися.'
+                            : 'Введіть адресу електронної пошти клієнта, щоб додати його до списку.'}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -124,7 +124,7 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
                                 name="email"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Email</FormLabel>
+                                        <FormLabel>Електронна пошта</FormLabel>
                                         <FormControl>
                                             <Input
                                                 placeholder="client@example.com"
@@ -147,10 +147,10 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
                                     variant="outline"
                                     onClick={() => handleOpenChange(false)}
                                 >
-                                    Cancel
+                                    Скасувати
                                 </Button>
                                 <Button type="submit" disabled={isSubmitting}>
-                                    {isSubmitting ? 'Adding...' : 'Add Client'}
+                                    {isSubmitting ? 'Додавання...' : 'Додати клієнта'}
                                 </Button>
                             </div>
                         </form>
@@ -160,8 +160,8 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
                 {dialogState.type === 'not-found' && (
                     <div className="space-y-4">
                         <p className="text-sm text-muted-foreground">
-                            No account found for <strong>{dialogState.email}</strong>. Send them an
-                            invitation link instead?
+                            Обліковий запис для <strong>{dialogState.email}</strong> не знайдено.
+                            Надіслати клієнту посилання із запрошенням?
                         </p>
                         {serverError && (
                             <p className="text-sm font-medium text-destructive">{serverError}</p>
@@ -175,10 +175,10 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
                                     setDialogState({ type: 'form' })
                                 }}
                             >
-                                Back
+                                Назад
                             </Button>
                             <Button onClick={() => handleSendInvitation(dialogState.email)}>
-                                Send Invitation
+                                Надіслати запрошення
                             </Button>
                         </div>
                     </div>
@@ -186,7 +186,7 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
 
                 {dialogState.type === 'invite-sending' && (
                     <div className="flex items-center justify-center py-6">
-                        <p className="text-sm text-muted-foreground">Creating invitation...</p>
+                        <p className="text-sm text-muted-foreground">Створення запрошення...</p>
                     </div>
                 )}
 
@@ -201,12 +201,12 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
                                 className="shrink-0"
                                 onClick={() => handleCopyLink(dialogState.inviteLink)}
                             >
-                                {copied ? 'Copied!' : 'Copy'}
+                                {copied ? 'Скопійовано!' : 'Копіювати'}
                             </Button>
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Send this link to your client. They can use it to sign up and will be
-                            automatically connected to you.
+                            Надішліть це посилання клієнту. За ним клієнт зареєструється й
+                            автоматично зʼєднається з вами.
                         </p>
                         <div className="flex justify-end">
                             <Button
@@ -214,7 +214,7 @@ export function AddClientByEmailDialog({ trigger, onSuccess }: AddClientByEmailD
                                 variant="outline"
                                 onClick={() => handleOpenChange(false)}
                             >
-                                Done
+                                Готово
                             </Button>
                         </div>
                     </div>

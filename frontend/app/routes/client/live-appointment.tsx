@@ -1,7 +1,6 @@
 import { useEffect, useState, lazy, Suspense, useCallback, useMemo } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Video, PanelRightOpen, MessageSquare } from 'lucide-react'
-import { format } from 'date-fns'
 import '@excalidraw/excalidraw/index.css'
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { Button } from '~/components/ui/button'
@@ -30,7 +29,7 @@ import {
 } from '~/components/attachments/AttachmentForm'
 import { resolveAttachmentFileIds } from '~/services/file.service'
 import { routes } from '~/lib/routes'
-import { formatAppointmentTimeRange } from '~/utils/utils'
+import { formatAppointmentTimeRange, formatDate } from '~/utils/utils'
 import { AttachmentList } from '~/components/attachments/AttachmentList'
 import { AttachmentListItem } from '~/components/attachments/AttachmentListItem'
 import { AttachmentCountBadge } from '~/components/attachments/AttachmentCountBadge'
@@ -96,7 +95,7 @@ export default function LiveAppointment() {
             toast.error(
                 getCreateAttachmentErrorMessage(
                     err,
-                    'Failed to submit impression. Please try again.',
+                    'Не вдалося надіслати враження. Спробуйте ще раз.',
                 ),
             )
         }
@@ -118,7 +117,7 @@ export default function LiveAppointment() {
             .catch((err) => {
                 logIfNotProd('[live-appointment] failed to load appointment', err)
                 setAppointment(null)
-                toast.error('Failed to load appointment.')
+                toast.error('Не вдалося завантажити сесію.')
             })
             .finally(() => {
                 setIsLoading(false)
@@ -136,7 +135,7 @@ export default function LiveAppointment() {
             })
             .catch((err) => {
                 logIfNotProd('[live-appointment] failed to load impressions', err)
-                toast.error('Failed to load impressions.')
+                toast.error('Не вдалося завантажити враження.')
             })
             .finally(() => {
                 setIsLoadingImpressions(false)
@@ -172,10 +171,10 @@ export default function LiveAppointment() {
         return (
             <PageContainer>
                 <AppPageHeader
-                    text="Live Session"
+                    text="Сесія наживо"
                     linkTo={appointmentId ? routes.client.appointment(appointmentId) : undefined}
                 />
-                <Loading text="Loading appointment..." />
+                <Loading text="Завантаження сесії..." />
             </PageContainer>
         )
     }
@@ -184,20 +183,20 @@ export default function LiveAppointment() {
         return (
             <PageContainer>
                 <AppPageHeader
-                    text="Live Session"
+                    text="Сесія наживо"
                     linkTo={appointmentId ? routes.client.appointment(appointmentId) : undefined}
                 />
                 <div className="space-y-4">
-                    <p>No active appointment found.</p>
+                    <p>Активної сесії не знайдено.</p>
                     <Link to={routes.client.appointment(appointmentId!)}>
-                        <Button variant="default">Back to appointment</Button>
+                        <Button variant="default">Назад до сесії</Button>
                     </Link>
                 </div>
             </PageContainer>
         )
     }
 
-    const formattedDate = format(new Date(appointment.startTime), 'PPP')
+    const formattedDate = formatDate(appointment.startTime)
     const timeRange = formatAppointmentTimeRange(appointment)
 
     return (
@@ -206,7 +205,7 @@ export default function LiveAppointment() {
             <div className="flex justify-between items-center mb-2 shrink-0">
                 <div className="flex items-center gap-4">
                     <AppPageHeader
-                        text="Live Session"
+                        text="Сесія наживо"
                         linkTo={routes.client.appointment(appointmentId!)}
                         className="mb-0"
                     />
@@ -223,7 +222,7 @@ export default function LiveAppointment() {
                         >
                             <Button variant="outline" size="sm" className="gap-1.5">
                                 <Video className="h-4 w-4" />
-                                Join Call
+                                Приєднатися до дзвінка
                             </Button>
                         </Link>
                     )}
@@ -244,7 +243,7 @@ export default function LiveAppointment() {
                                 <SheetTitle>
                                     <div className="flex items-center gap-1.5">
                                         <MessageSquare className="h-4 w-4" />
-                                        My Impressions{' '}
+                                        Мої враження{' '}
                                         <AttachmentCountBadge
                                             count={impressions.length}
                                             limit={ATTACHMENT_LIMITS.impression}
@@ -252,7 +251,7 @@ export default function LiveAppointment() {
                                     </div>
                                 </SheetTitle>
                                 <SheetDescription>
-                                    Share your thoughts and impressions during the session.
+                                    Діліться думками та враженнями під час сесії.
                                 </SheetDescription>
                             </SheetHeader>
                             <div className="px-4 space-y-4">
@@ -263,8 +262,8 @@ export default function LiveAppointment() {
                                         <LimitedAddButton
                                             count={impressions.length}
                                             limit={ATTACHMENT_LIMITS.impression}
-                                            label="Add Impression"
-                                            tooltipNoun="impressions"
+                                            label="Додати враження"
+                                            tooltipNoun="вражень"
                                         />
                                     }
                                     onSubmit={handleCreateImpression}
@@ -272,8 +271,8 @@ export default function LiveAppointment() {
                                 <AttachmentList
                                     items={impressions}
                                     isLoading={isLoadingImpressions}
-                                    loadingText="Loading impressions..."
-                                    emptyMessage="No impressions yet."
+                                    loadingText="Завантаження вражень..."
+                                    emptyMessage="Вражень поки немає."
                                     renderItem={(impression) => (
                                         <AttachmentListItem
                                             attachment={impression}
@@ -316,6 +315,7 @@ export default function LiveAppointment() {
                         <Excalidraw
                             excalidrawAPI={handleExcalidrawAPI}
                             theme="light"
+                            langCode="uk-UA"
                             zenModeEnabled={true}
                             gridModeEnabled={true}
                             onChange={onWhiteboardChange}

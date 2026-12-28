@@ -96,7 +96,7 @@ describe('POST /api/clients/:clientId/appointments', () => {
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'BadRequest')
-        expect(body).toHaveProperty('message', 'endTime must be after startTime')
+        expect(body).toHaveProperty('message', 'Кінець має бути пізніше за початок')
     })
 
     it('returns 400 ClientNotLinked when client is not linked to psychologist', async () => {
@@ -118,7 +118,7 @@ describe('POST /api/clients/:clientId/appointments', () => {
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'ClientNotLinked')
-        expect(body).toHaveProperty('message', 'This client is not in your list.')
+        expect(body).toHaveProperty('message', 'Цього клієнта немає у вашому списку.')
     })
 
     it('returns 401 for unauthenticated request', async () => {
@@ -325,7 +325,7 @@ describe('PATCH /api/clients/:clientId/appointments/:appointmentId', () => {
         expect(res.status).toBe(400)
         const resBody = await jsonBody(res)
         expect(resBody).toHaveProperty('error', 'AppointmentNotEditable')
-        expect(resBody).toHaveProperty('message', 'Only upcoming appointments can be edited.')
+        expect(resBody).toHaveProperty('message', 'Редагувати можна лише майбутню сесію.')
     })
 
     it('returns 400 AppointmentNotEditable for active appointment', async () => {
@@ -380,7 +380,7 @@ describe('PATCH /api/clients/:clientId/appointments/:appointmentId', () => {
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'BadRequest')
-        expect(body).toHaveProperty('message', 'endTime must be after startTime')
+        expect(body).toHaveProperty('message', 'Кінець має бути пізніше за початок')
     })
 
     it('returns 401 for unauthenticated request', async () => {
@@ -732,7 +732,7 @@ describe('DELETE /api/clients/:clientId/appointments/:appointmentId', () => {
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'AppointmentNotDeletable')
-        expect(body).toHaveProperty('message', 'Only upcoming appointments can be deleted.')
+        expect(body).toHaveProperty('message', 'Видалити можна лише майбутню сесію.')
     })
 
     it('returns 400 AppointmentNotDeletable for active appointment', async () => {
@@ -937,7 +937,7 @@ describe('GET /api/clients/:clientId/appointments', () => {
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'ClientNotLinked')
-        expect(body).toHaveProperty('message', 'This client is not in your list.')
+        expect(body).toHaveProperty('message', 'Цього клієнта немає у вашому списку.')
     })
 
     it('returns 401 for unauthenticated request', async () => {
@@ -1097,7 +1097,7 @@ describe('PATCH /api/clients/:clientId/appointments/:appointmentId/start', () =>
         expect(body).toHaveProperty('error', 'AppointmentNotStartable')
         expect(body).toHaveProperty(
             'message',
-            'Only upcoming or warning appointments can be started.',
+            'Розпочати можна лише майбутню сесію або сесію з попередженням.',
         )
     })
 
@@ -1151,10 +1151,7 @@ describe('PATCH /api/clients/:clientId/appointments/:appointmentId/start', () =>
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'AnotherAppointmentActive')
-        expect(body).toHaveProperty(
-            'message',
-            'End your active appointment before starting a new one.',
-        )
+        expect(body).toHaveProperty('message', 'Завершіть активну сесію перед початком нової.')
         expect(body).toHaveProperty('activeAppointmentId', apt1.id)
     })
 
@@ -1529,7 +1526,7 @@ describe('PATCH /api/clients/:clientId/appointments/:appointmentId/end', () => {
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'AppointmentNotEndable')
-        expect(body).toHaveProperty('message', 'Only active appointments can be ended.')
+        expect(body).toHaveProperty('message', 'Завершити можна лише активну сесію.')
     })
 
     it('returns 400 AppointmentNotEndable for past appointment', async () => {

@@ -66,7 +66,7 @@ export async function generateGoogleMeetLink(
             calendarId: 'primary',
             conferenceDataVersion: 1,
             requestBody: {
-                summary: 'Therapy session',
+                summary: 'Сесія психологічної підтримки',
                 start: { dateTime: startTime, timeZone: 'UTC' },
                 end: { dateTime: endTime, timeZone: 'UTC' },
                 attendees,

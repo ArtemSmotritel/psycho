@@ -53,7 +53,7 @@ describe('DashboardOverview route', () => {
 
         renderWithRouter()
 
-        expect(screen.getByText(/loading/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження/i)).toBeInTheDocument()
         resolve({ data: makeData() })
     })
 
@@ -63,7 +63,7 @@ describe('DashboardOverview route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/failed to load/i)).toBeInTheDocument()
+            expect(screen.getByText(/не вдалося завантажити/i)).toBeInTheDocument()
         })
     })
 
@@ -112,7 +112,7 @@ describe('DashboardOverview route', () => {
 
         await waitFor(() => {
             expect(screen.getByText('Alice Smith')).toBeInTheDocument()
-            const liveLink = screen.getByRole('link', { name: /go to appointment/i })
+            const liveLink = screen.getByRole('link', { name: /перейти до сесії/i })
             expect(liveLink).toBeInTheDocument()
             expect(liveLink).toHaveAttribute(
                 'href',
@@ -129,7 +129,7 @@ describe('DashboardOverview route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.queryByText(/go to appointment/i)).not.toBeInTheDocument()
+            expect(screen.queryByText(/перейти до сесії/i)).not.toBeInTheDocument()
         })
     })
 
@@ -163,7 +163,7 @@ describe('DashboardOverview route', () => {
         await waitFor(() => {
             expect(screen.getByText('Bob Jones')).toBeInTheDocument()
             // The date Apr 1 2030 should appear in some formatted form
-            expect(screen.getByText(/Apr/i)).toBeInTheDocument()
+            expect(screen.getByText(/квіт/i)).toBeInTheDocument()
         })
     })
 
@@ -175,7 +175,7 @@ describe('DashboardOverview route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/no upcoming appointments/i)).toBeInTheDocument()
+            expect(screen.getByText(/майбутніх сесій немає/i)).toBeInTheDocument()
         })
     })
 
@@ -235,7 +235,7 @@ describe('DashboardOverview route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/no clients yet/i)).toBeInTheDocument()
+            expect(screen.getByText(/клієнтів поки немає/i)).toBeInTheDocument()
         })
     })
 })

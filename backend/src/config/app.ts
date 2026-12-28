@@ -58,7 +58,7 @@ app.onError((err, c) => {
         return c.json(
             {
                 error: 'ValidationError',
-                message: 'Validation failed',
+                message: 'Помилка перевірки даних',
                 fields: err.issues.map((issue) => ({
                     path: issue.path.join('.'),
                     message: issue.message,
@@ -71,7 +71,7 @@ app.onError((err, c) => {
     return c.json(
         {
             success: false,
-            message: err.message || 'Internal Server Error',
+            message: err.message || 'Внутрішня помилка сервера',
             // Hide stack traces in production
             stack: process.env.ENV === 'production' ? undefined : err.stack,
         },
@@ -80,7 +80,7 @@ app.onError((err, c) => {
 })
 
 app.notFound((c) => {
-    return c.json({ message: 'Route not found', success: false }, 404)
+    return c.json({ message: 'Маршрут не знайдено', success: false }, 404)
 })
 
 app.on(['POST', 'GET'], '/api/auth/*', (c) => auth.handler(c.req.raw))

@@ -20,14 +20,14 @@ export default function ClientProfile() {
     } = useResource<Client>(
         () => clientService.getMeForClient().then((res) => res.data.client),
         [],
-        { errorMessage: 'Failed to load profile.' },
+        { errorMessage: 'Не вдалося завантажити профіль.' },
     )
 
     if (isLoading) {
         return (
             <PageContainer>
-                <AppPageHeader text="My Profile" />
-                <p>Loading profile...</p>
+                <AppPageHeader text="Мій профіль" />
+                <p>Завантаження профілю...</p>
             </PageContainer>
         )
     }
@@ -35,8 +35,8 @@ export default function ClientProfile() {
     if (error || !client) {
         return (
             <PageContainer>
-                <AppPageHeader text="My Profile" />
-                <NotFound title={error ?? 'Profile not found.'} />
+                <AppPageHeader text="Мій профіль" />
+                <NotFound title={error ?? 'Профіль не знайдено.'} />
             </PageContainer>
         )
     }
@@ -44,31 +44,32 @@ export default function ClientProfile() {
     const handleEdit = async (values: any) => {
         try {
             await clientService.updateMeForClient(values)
-            toast.success('Profile updated.')
+            toast.success('Профіль оновлено.')
             fetchProfile()
         } catch {
-            toast.error('Failed to update profile. Please try again.')
+            toast.error('Не вдалося оновити профіль. Спробуйте ще раз.')
         }
     }
 
     return (
         <PageContainer>
-            <AppPageHeader text="My Profile" />
+            <AppPageHeader text="Мій профіль" />
             <div className="grid gap-4 md:grid-cols-2">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Account</CardTitle>
+                        <CardTitle>Обліковий запис</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div>
-                            <span className="font-medium">Name:</span> {client.name}
+                            <span className="font-medium">Імʼя:</span> {client.name}
                         </div>
                         <div>
-                            <span className="font-medium">Email:</span> {client.email}
+                            <span className="font-medium">Електронна пошта:</span> {client.email}
                         </div>
                         {client.username && (
                             <div>
-                                <span className="font-medium">Username:</span> {client.username}
+                                <span className="font-medium">Імʼя користувача:</span>{' '}
+                                {client.username}
                             </div>
                         )}
                     </CardContent>
@@ -76,12 +77,12 @@ export default function ClientProfile() {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Contact Information</CardTitle>
+                        <CardTitle>Контактні дані</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <ContactItem
                             icon={<Phone className="h-4 w-4 text-muted-foreground" />}
-                            label="Phone"
+                            label="Телефон"
                             value={client.phone}
                             type="phone"
                         />
@@ -99,18 +100,21 @@ export default function ClientProfile() {
                         />
                         <ContactItem
                             icon={<Mail className="h-4 w-4 text-muted-foreground" />}
-                            label="Email"
+                            label="Електронна пошта"
                             value={client.email}
                         />
                     </CardContent>
                 </Card>
             </div>
 
-            <ActionsSection title="Actions">
+            <ActionsSection title="Дії">
                 <ClientForm
                     mode="edit"
                     trigger={
-                        <ActionItem icon={<Edit className="h-6 w-6" />} label="Edit Profile" />
+                        <ActionItem
+                            icon={<Edit className="h-6 w-6" />}
+                            label="Редагувати профіль"
+                        />
                     }
                     initialData={{
                         username: client.username ?? undefined,

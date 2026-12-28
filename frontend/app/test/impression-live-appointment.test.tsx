@@ -144,7 +144,7 @@ describe('LiveAppointment — impressions section', () => {
         vi.mocked(toast.error).mockReset?.()
     })
 
-    it('renders "My Impressions" section heading for active appointment', async () => {
+    it('renders "Мої враження" section heading for active appointment', async () => {
         mockGetClientAppointmentById.mockResolvedValue({
             data: { appointment: activeAppointment },
         })
@@ -153,7 +153,7 @@ describe('LiveAppointment — impressions section', () => {
         renderLiveAppointment()
 
         await waitFor(() => {
-            expect(screen.getByText(/my impressions/i)).toBeInTheDocument()
+            expect(screen.getByText(/мої враження/i)).toBeInTheDocument()
         })
     })
 
@@ -190,15 +190,15 @@ describe('LiveAppointment — impressions section', () => {
         renderLiveAppointment()
 
         await waitFor(() => {
-            expect(screen.getByRole('button', { name: /add impression/i })).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /додати враження/i })).toBeInTheDocument()
         })
 
-        await user.click(screen.getByRole('button', { name: /add impression/i }))
+        await user.click(screen.getByRole('button', { name: /додати враження/i }))
 
-        const nameInput = await screen.findByLabelText(/^name$/i)
+        const nameInput = await screen.findByLabelText(/^назва$/i)
         await user.type(nameInput, 'New thoughts')
-        await user.type(screen.getByLabelText(/text \(optional\)/i), 'New impression text')
-        await user.click(screen.getByRole('button', { name: /create impression/i }))
+        await user.type(screen.getByLabelText(/текст \(необовʼязково\)/i), 'New impression text')
+        await user.click(screen.getByRole('button', { name: /створити враження/i }))
 
         await waitFor(() => {
             expect(mockCreateForClient).toHaveBeenCalledWith('apt-001', {
@@ -225,14 +225,14 @@ describe('LiveAppointment — impressions section', () => {
         renderLiveAppointment()
 
         await waitFor(() => {
-            expect(screen.getByRole('button', { name: /add impression/i })).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /додати враження/i })).toBeInTheDocument()
         })
 
-        await user.click(screen.getByRole('button', { name: /add impression/i }))
+        await user.click(screen.getByRole('button', { name: /додати враження/i }))
 
-        const nameInput = await screen.findByLabelText(/^name$/i)
+        const nameInput = await screen.findByLabelText(/^назва$/i)
         await user.type(nameInput, 'Some name')
-        await user.click(screen.getByRole('button', { name: /create impression/i }))
+        await user.click(screen.getByRole('button', { name: /створити враження/i }))
 
         await waitFor(() => {
             expect(vi.mocked(toast.error)).toHaveBeenCalled()

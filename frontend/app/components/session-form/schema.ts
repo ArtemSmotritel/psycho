@@ -4,9 +4,9 @@ export const sessionFormSchema = z
     .object({
         startTime: z.date().refine((date) => {
             return date > new Date()
-        }, 'Please select a future date and time'),
+        }, 'Оберіть майбутні дату й час'),
         endTime: z.date(),
-        clientId: z.string().min(1, 'Please select a client'),
+        clientId: z.string().min(1, 'Оберіть клієнта'),
         generateGoogleMeet: z.boolean().default(true).optional(),
         rescheduleGoogleMeet: z.boolean().default(false).optional(),
         googleMeetLink: z.string().optional(),
@@ -15,7 +15,7 @@ export const sessionFormSchema = z
         fromRequestId: z.string().optional(),
     })
     .refine((data) => data.endTime > data.startTime, {
-        message: 'End time must be after start time',
+        message: 'Кінець має бути пізніше за початок',
         path: ['endTime'],
     })
 

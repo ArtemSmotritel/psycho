@@ -151,9 +151,9 @@ describe('ClientAppointmentDetail — past appointment with recommendations', ()
         })
 
         // Multiple textareas: impression form + recommendation comment textarea
-        const commentTextarea = screen.getByPlaceholderText('Leave a comment...')
+        const commentTextarea = screen.getByPlaceholderText('Залиште коментар...')
         await user.type(commentTextarea, 'My comment')
-        await user.click(screen.getByTestId('confirm-Send comment?'))
+        await user.click(screen.getByTestId('confirm-Надіслати коментар?'))
 
         await waitFor(() => {
             expect(mockReact).toHaveBeenCalledWith('apt-001', 'rec-001', {

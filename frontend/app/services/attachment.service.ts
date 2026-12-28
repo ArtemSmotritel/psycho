@@ -63,14 +63,20 @@ export const attachmentService = {
         api.delete(clientAtt(appointmentId, attachmentId)),
 }
 
+const ATTACHMENT_TYPE_GENITIVE_PLURAL: Record<AttachmentType, string> = {
+    note: 'нотаток',
+    recommendation: 'рекомендацій',
+    impression: 'вражень',
+}
+
 export function getDeleteAttachmentErrorMessage(err: unknown): string {
     if (isAxiosError(err) && err.response?.status === 409) {
         const code = err.response.data?.error
         if (code === 'RecommendationHasReaction') {
-            return 'Cannot delete: the client has already reacted to this recommendation.'
+            return 'Не можна видалити: клієнт уже відреагував на цю рекомендацію.'
         }
     }
-    return 'Failed to delete attachment. Please try again.'
+    return 'Не вдалося видалити вкладення. Спробуйте ще раз.'
 }
 
 export function getCreateAttachmentErrorMessage(err: unknown, fallback: string): string {
@@ -79,9 +85,10 @@ export function getCreateAttachmentErrorMessage(err: unknown, fallback: string):
         if (data?.error === 'AttachmentLimitReached') {
             const max = data?.details?.max
             const type = data?.details?.type
-            return typeof max === 'number' && typeof type === 'string'
-                ? `Maximum number of ${type}s for this appointment reached (${max}).`
-                : 'Maximum number of attachments for this appointment reached.'
+            const typeLabel = ATTACHMENT_TYPE_GENITIVE_PLURAL[type as AttachmentType]
+            return typeof max === 'number' && typeLabel
+                ? `Досягнуто максимальної кількості ${typeLabel} для цієї сесії (${max}).`
+                : 'Досягнуто максимальної кількості вкладень для цієї сесії.'
         }
     }
     return fallback

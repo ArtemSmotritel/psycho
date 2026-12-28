@@ -54,7 +54,7 @@ function ImageCard({ image, onDelete, onSaveEdit }: ImageCardProps) {
             </CardContent>
             <CardFooter className="flex justify-between items-center">
                 <ConfirmDeleteButton
-                    itemLabel="Image"
+                    itemLabel="зображення"
                     trigger={
                         <Button
                             variant="ghost"
@@ -70,11 +70,11 @@ function ImageCard({ image, onDelete, onSaveEdit }: ImageCardProps) {
                     <div className="flex space-x-2">
                         <Button variant="ghost" size="sm" onClick={handleCancelEdit}>
                             <X className="h-4 w-4 mr-2" />
-                            Cancel
+                            Скасувати
                         </Button>
                         <Button size="sm" onClick={handleSaveEdit}>
                             <Save className="h-4 w-4 mr-2" />
-                            Save
+                            Зберегти
                         </Button>
                     </div>
                 )}
@@ -107,7 +107,7 @@ export default function AssociativeImages() {
                 setTotal(res.data.total)
             })
             .catch(() => {
-                toast.error('Failed to load images.')
+                toast.error('Не вдалося завантажити зображення.')
             })
             .finally(() => {
                 setLoading(false)
@@ -125,7 +125,7 @@ export default function AssociativeImages() {
             setImages([...images, ...res.data.images])
             setTotal(res.data.total)
         } catch {
-            toast.error('Failed to load more images.')
+            toast.error('Не вдалося завантажити більше зображень.')
         } finally {
             setLoadingMore(false)
         }
@@ -139,7 +139,7 @@ export default function AssociativeImages() {
             setImages([res.data.image, ...images])
             setTotal((t) => t + 1)
         } catch {
-            toast.error('Failed to add image.')
+            toast.error('Не вдалося додати зображення.')
         }
     }
 
@@ -149,7 +149,7 @@ export default function AssociativeImages() {
             setImages(images.filter((image) => image.id !== id))
             setTotal((t) => t - 1)
         } catch {
-            toast.error('Failed to delete image.')
+            toast.error('Не вдалося видалити зображення.')
         }
     }
 
@@ -158,20 +158,20 @@ export default function AssociativeImages() {
             const res = await associativeImageService.updateNameForPsycho(id, { name: newName })
             setImages(images.map((img) => (img.id === id ? res.data.image : img)))
         } catch {
-            toast.error('Failed to rename image.')
+            toast.error('Не вдалося перейменувати зображення.')
         }
     }
 
     return (
         <ProtectedRoute allowedRoles={['psycho']}>
             <PageContainer>
-                <AppPageHeader text="Associative Images" />
+                <AppPageHeader text="Асоціативні зображення" />
 
                 <div className="flex flex-col sm:flex-row items-center gap-8 mb-6">
                     <div className="relative w-full sm:w-64">
                         <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
                         <Input
-                            placeholder="Search images..."
+                            placeholder="Пошук зображень..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className="pl-8"
@@ -198,18 +198,21 @@ export default function AssociativeImages() {
                 {!loading && images.length < total && (
                     <div className="flex justify-center mt-6">
                         <Button variant="outline" onClick={handleLoadMore} disabled={loadingMore}>
-                            {loadingMore ? 'Loading...' : 'Load More'}
+                            {loadingMore ? 'Завантаження...' : 'Показати більше'}
                         </Button>
                     </div>
                 )}
 
                 {!loading && images.length === 0 && !debouncedSearch && (
-                    <EmptyMessage title="No images" description="Add a new image to see it here" />
+                    <EmptyMessage
+                        title="Немає зображень"
+                        description="Додайте нове зображення, щоб побачити його тут"
+                    />
                 )}
                 {!loading && images.length === 0 && debouncedSearch && (
                     <EmptyMessage
-                        title="No matches"
-                        description="No images found matching your search"
+                        title="Немає збігів"
+                        description="За вашим запитом зображень не знайдено"
                     />
                 )}
             </PageContainer>

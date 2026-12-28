@@ -7,11 +7,11 @@ import type { Route } from './+types/home'
 
 export function meta(_: Route.MetaArgs) {
     return [
-        { title: 'Psycho - Professional Mental Health Platform' },
+        { title: 'Helpsycho — платформа психологічної підтримки' },
         {
             name: 'description',
             content:
-                'Connect with professional psychologists and take control of your mental health journey.',
+                'Спілкуйтеся з професійними психологами та піклуйтеся про своє ментальне здоровʼя.',
         },
     ]
 }
@@ -23,16 +23,15 @@ export default function Home() {
             <section className="flex flex-col items-center justify-center py-20 px-4 bg-gradient-to-b from-gray-50 to-white">
                 <div className="max-w-4xl text-center space-y-6">
                     <h1 className="text-5xl font-bold tracking-tight text-gray-900">
-                        Your Mental Health Journey Starts Here
+                        Ваш шлях до ментального здоровʼя починається тут
                     </h1>
                     <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Connect with professional psychologists and take the first step towards
-                        better mental health. Our platform makes it easy to find the right support
-                        for your needs.
+                        Зверніться до професійних психологів і зробіть перший крок до кращого
+                        ментального здоровʼя. Наша платформа допоможе знайти потрібну підтримку.
                     </p>
                     <div className="flex gap-4 justify-center">
                         <Button asChild size="lg">
-                            <Link to={routes.login}>Get Started</Link>
+                            <Link to={routes.login}>Почати</Link>
                         </Button>
                     </div>
                 </div>
@@ -42,44 +41,46 @@ export default function Home() {
             <section className="py-20 px-4 bg-white">
                 <div className="max-w-6xl mx-auto">
                     <h2 className="text-3xl font-bold text-center mb-12">
-                        Why Choose Our Platform
+                        Чому варто обрати нашу платформу
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <Card>
                             <CardHeader>
-                                <CardTitle>Professional Network</CardTitle>
-                                <CardDescription>Access to certified psychologists</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-gray-600">
-                                    Connect with experienced mental health professionals who are
-                                    dedicated to helping you achieve your wellness goals.
-                                </p>
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Secure & Private</CardTitle>
-                                <CardDescription>Your privacy is our priority</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-gray-600">
-                                    All appointments are conducted in a secure, confidential
-                                    environment with end-to-end encryption to protect your privacy.
-                                </p>
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Flexible Scheduling</CardTitle>
+                                <CardTitle>Професійна спільнота</CardTitle>
                                 <CardDescription>
-                                    Book appointments at your convenience
+                                    Доступ до сертифікованих психологів
                                 </CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <p className="text-gray-600">
-                                    Schedule appointments that fit your busy lifestyle with our
-                                    easy-to-use booking system.
+                                    Працюйте з досвідченими фахівцями, які допоможуть вам досягти
+                                    ваших цілей добробуту.
+                                </p>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Безпека та конфіденційність</CardTitle>
+                                <CardDescription>Ваша приватність — наш пріоритет</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-gray-600">
+                                    Усі сесії проходять у захищеному конфіденційному середовищі зі
+                                    наскрізним шифруванням для захисту вашої приватності.
+                                </p>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Гнучкий розклад</CardTitle>
+                                <CardDescription>
+                                    Плануйте сесії у зручний для вас час
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-gray-600">
+                                    Обирайте час сесій, що підходить до вашого ритму життя, у
+                                    зручній системі запису.
                                 </p>
                             </CardContent>
                         </Card>
@@ -90,13 +91,13 @@ export default function Home() {
             {/* CTA Section */}
             <section className="py-20 px-4 bg-gray-50">
                 <div className="max-w-4xl mx-auto text-center space-y-6">
-                    <h2 className="text-3xl font-bold">Ready to Start Your Journey?</h2>
+                    <h2 className="text-3xl font-bold">Готові розпочати свій шлях?</h2>
                     <p className="text-xl text-gray-600">
-                        Join thousands of people who have taken control of their mental health with
-                        our platform.
+                        Приєднуйтеся до людей, які вже дбають про своє ментальне здоровʼя разом з
+                        нашою платформою.
                     </p>
                     <Button asChild size="lg">
-                        <Link to={routes.login}>Get Started Today</Link>
+                        <Link to={routes.login}>Почати сьогодні</Link>
                     </Button>
                 </div>
             </section>

@@ -38,21 +38,21 @@ describe('SessionForm', () => {
     it('renders the endTime field', async () => {
         renderForm()
         await waitFor(() => {
-            expect(screen.getByText(/end time/i)).toBeInTheDocument()
+            expect(screen.getByText(/кінець/i)).toBeInTheDocument()
         })
     })
 
     it('renders the startTime field', async () => {
         renderForm()
         await waitFor(() => {
-            expect(screen.getByText(/start time/i)).toBeInTheDocument()
+            expect(screen.getByText(/початок/i)).toBeInTheDocument()
         })
     })
 
     it('renders dialog with "Schedule New Appointment" title in add mode', async () => {
         renderForm()
         await waitFor(() => {
-            expect(screen.getByText(/schedule new appointment/i)).toBeInTheDocument()
+            expect(screen.getByText(/нова сесія/i)).toBeInTheDocument()
         })
     })
 
@@ -69,9 +69,7 @@ describe('SessionForm', () => {
     it('renders submit button labeled "Schedule Appointment" in add mode', async () => {
         renderForm()
         await waitFor(() => {
-            expect(
-                screen.getByRole('button', { name: /schedule appointment/i }),
-            ).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /запланувати сесію/i })).toBeInTheDocument()
         })
     })
 
@@ -86,7 +84,7 @@ describe('SessionForm', () => {
             renderForm(vi.fn(), {
                 initialData: { startTime: start, endTime: new Date(2099, 5, 1, 9, 30) },
             })
-            await openPicker(/start time/i)
+            await openPicker(/початок/i)
             const input = await waitFor(() => {
                 const el = document.querySelector('input[type="time"]')
                 expect(el).not.toBeNull()
@@ -106,7 +104,7 @@ describe('SessionForm', () => {
                 initialData: { startTime: start, endTime: new Date(2099, 5, 1, 9, 30) },
             })
             expect(await screen.findByText(/09:30/)).toBeInTheDocument()
-            await openPicker(/start time/i)
+            await openPicker(/початок/i)
             const input = await waitFor(() => {
                 const el = document.querySelector('input[type="time"]')
                 expect(el).not.toBeNull()

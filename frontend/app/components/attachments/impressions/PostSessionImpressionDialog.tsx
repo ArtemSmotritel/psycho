@@ -35,14 +35,14 @@ export function PostSessionImpressionDialog({
                 imageFileIds,
                 audioFileIds,
             })
-            toast.success('Impression saved.')
+            toast.success('Враження збережено.')
             onSubmitted(res.data.attachment)
         } catch (err) {
             submittedRef.current = false
             toast.error(
                 getCreateAttachmentErrorMessage(
                     err,
-                    'Failed to submit impression. Please try again.',
+                    'Не вдалося надіслати враження. Спробуйте ще раз.',
                 ),
             )
         }
@@ -61,8 +61,8 @@ export function PostSessionImpressionDialog({
             open={open}
             onOpenChange={handleOpenChange}
             onSubmit={handleSubmit}
-            title="Session Ended"
-            description="Your psychologist has ended the session. How did it feel? Share an impression now or skip and add one later from the summary."
+            title="Сесію завершено"
+            description="Психолог завершив сесію. Як вона минула? Поділіться враженням зараз або пропустіть і додайте його пізніше з підсумку."
         />
     )
 }

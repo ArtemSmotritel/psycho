@@ -52,7 +52,7 @@ describe('ClientDashboard route', () => {
 
         renderWithRouter()
 
-        expect(screen.getByText(/loading/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження/i)).toBeInTheDocument()
         resolve({ data: makeData() })
     })
 
@@ -62,7 +62,7 @@ describe('ClientDashboard route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/failed to load/i)).toBeInTheDocument()
+            expect(screen.getByText(/не вдалося завантажити/i)).toBeInTheDocument()
         })
     })
 
@@ -72,7 +72,7 @@ describe('ClientDashboard route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/no upcoming appointments/i)).toBeInTheDocument()
+            expect(screen.getByText(/майбутніх сесій немає/i)).toBeInTheDocument()
         })
     })
 
@@ -126,10 +126,10 @@ describe('ClientDashboard route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/active appointment/i)).toBeInTheDocument()
+            expect(screen.getByText(/активна сесія/i)).toBeInTheDocument()
         })
         expect(screen.getByText('Dr. Active')).toBeInTheDocument()
-        const joinLink = screen.getByRole('link', { name: /join now/i })
+        const joinLink = screen.getByRole('link', { name: /приєднатися$/i })
         expect(joinLink).toHaveAttribute('href', '/client/appointments/apt-active/live')
     })
 
@@ -141,8 +141,8 @@ describe('ClientDashboard route', () => {
         await waitFor(() => {
             expect(mockGetClientDashboard).toHaveBeenCalled()
         })
-        expect(screen.queryByText(/active appointment/i)).not.toBeInTheDocument()
-        expect(screen.queryByRole('link', { name: /join now/i })).not.toBeInTheDocument()
+        expect(screen.queryByText(/активна сесія/i)).not.toBeInTheDocument()
+        expect(screen.queryByRole('link', { name: /приєднатися$/i })).not.toBeInTheDocument()
     })
 
     it('renders "No pending recommendations" when array is empty', async () => {
@@ -153,7 +153,7 @@ describe('ClientDashboard route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/no pending recommendations/i)).toBeInTheDocument()
+            expect(screen.getByText(/рекомендацій, що очікують, немає/i)).toBeInTheDocument()
         })
     })
 

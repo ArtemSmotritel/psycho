@@ -16,7 +16,7 @@ export default function InvitePage() {
 
     useEffect(() => {
         if (!token) {
-            setError('Invalid invitation link. No token provided.')
+            setError('Недійсне посилання на запрошення. Токен відсутній.')
             return
         }
 
@@ -32,7 +32,7 @@ export default function InvitePage() {
                 .catch((err: any) => {
                     const message =
                         err?.response?.data?.message ||
-                        'Failed to accept invitation. Please try again.'
+                        'Не вдалося прийняти запрошення. Спробуйте ще раз.'
                     setError(message)
                     setAccepting(false)
                 })
@@ -52,12 +52,12 @@ export default function InvitePage() {
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
                 <Card className="w-[420px]">
                     <CardHeader>
-                        <CardTitle>Invalid Link</CardTitle>
+                        <CardTitle>Недійсне посилання</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p className="text-sm text-muted-foreground">
-                            This invitation link is invalid. Please ask your psychologist to send
-                            you a new one.
+                            Це посилання на запрошення недійсне. Попросіть психолога надіслати вам
+                            нове.
                         </p>
                     </CardContent>
                 </Card>
@@ -70,12 +70,12 @@ export default function InvitePage() {
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
                 <Card className="w-[420px]">
                     <CardHeader>
-                        <CardTitle>Invitation Error</CardTitle>
+                        <CardTitle>Помилка запрошення</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <p className="text-sm text-muted-foreground">{error}</p>
                         <Button variant="outline" onClick={() => navigate('/login')}>
-                            Go to Login
+                            Перейти до входу
                         </Button>
                     </CardContent>
                 </Card>
@@ -86,7 +86,7 @@ export default function InvitePage() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
             <p className="text-gray-600">
-                {accepting ? 'Accepting invitation...' : 'Redirecting to sign in...'}
+                {accepting ? 'Прийняття запрошення...' : 'Перенаправлення на вхід...'}
             </p>
         </div>
     )

@@ -6,6 +6,14 @@ import { AttachmentsRepo, type AppointmentStatus, type AttachmentChain } from '.
 
 type AuthorScope = 'self' | 'any'
 
+const APPOINTMENT_STATUS_LABELS: Record<AppointmentStatus, string> = {
+    upcoming: 'майбутня',
+    active: 'активна',
+    past: 'минула',
+    warning: 'попередження',
+    missed: 'пропущена',
+}
+
 interface PsychoInput {
     user: User
     clientId: string
@@ -98,7 +106,7 @@ export class AttachmentCheck {
             !this.expectedAppointmentStatuses.includes(chain.appointmentStatus)
         ) {
             throw new BadRequestError(
-                `Appointment status must be one of: ${this.expectedAppointmentStatuses.join(', ')}.`,
+                `Статус сесії має бути одним із: ${this.expectedAppointmentStatuses.map((s) => APPOINTMENT_STATUS_LABELS[s]).join(', ')}.`,
                 'AppointmentStatusNotAllowed',
             )
         }

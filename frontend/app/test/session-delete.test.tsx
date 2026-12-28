@@ -134,7 +134,7 @@ describe('Session delete appointment flow', () => {
         })
 
         await waitFor(() => {
-            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Appointment deleted.')
+            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Сесію видалено.')
         })
     })
 
@@ -171,7 +171,7 @@ describe('Session delete appointment flow', () => {
 
         await waitFor(() => {
             expect(vi.mocked(toast.error)).toHaveBeenCalledWith(
-                'Failed to delete appointment. Please try again.',
+                'Не вдалося видалити сесію. Спробуйте ще раз.',
             )
         })
     })

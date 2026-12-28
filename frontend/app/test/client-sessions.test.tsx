@@ -74,7 +74,7 @@ describe('ClientSessions route', () => {
 
         renderWithRouter()
 
-        expect(screen.getByText(/loading/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження/i)).toBeInTheDocument()
         resolve({ data: { appointments: [] } })
     })
 
@@ -109,8 +109,8 @@ describe('ClientSessions route', () => {
         await waitFor(() => {
             expect(screen.getAllByText('Jane Doe')).toHaveLength(2)
         })
-        expect(screen.getByText('upcoming')).toBeInTheDocument()
-        expect(screen.getByText('missed')).toBeInTheDocument()
+        expect(screen.getByText('майбутня')).toBeInTheDocument()
+        expect(screen.getByText('пропущена')).toBeInTheDocument()
         expect(screen.getByText('7')).toBeInTheDocument()
         expect(screen.getByText('5')).toBeInTheDocument()
     })
@@ -121,7 +121,7 @@ describe('ClientSessions route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/no appointments found/i)).toBeInTheDocument()
+            expect(screen.getByText(/сесій не знайдено/i)).toBeInTheDocument()
         })
     })
 
@@ -131,7 +131,7 @@ describe('ClientSessions route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/failed to load/i)).toBeInTheDocument()
+            expect(screen.getByText(/не вдалося завантажити/i)).toBeInTheDocument()
         })
     })
 
@@ -141,7 +141,7 @@ describe('ClientSessions route', () => {
         renderWithRouter()
 
         const scheduleButton = await screen.findByRole('button', {
-            name: /schedule appointment/i,
+            name: /запланувати сесію/i,
         })
         fireEvent.click(scheduleButton)
 

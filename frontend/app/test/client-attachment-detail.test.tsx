@@ -106,7 +106,7 @@ describe('ClientAttachmentDetail — impression', () => {
             expect(screen.getByRole('heading', { name: 'How I felt' })).toBeInTheDocument()
         })
         // Type label + date subtitle
-        expect(screen.getByText(/april 1/i)).toBeInTheDocument()
+        expect(screen.getByText(/1 квітня/i)).toBeInTheDocument()
         expect(screen.getByText('Felt at ease.')).toBeInTheDocument()
     })
 
@@ -118,13 +118,13 @@ describe('ClientAttachmentDetail — impression', () => {
         renderRoute()
 
         await waitFor(() => {
-            expect(screen.getByRole('button', { name: /delete attachment/i })).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /видалити вкладення/i })).toBeInTheDocument()
         })
 
-        await user.click(screen.getByRole('button', { name: /delete attachment/i }))
+        await user.click(screen.getByRole('button', { name: /видалити вкладення/i }))
 
         // confirmation dialog
-        const confirmBtn = await screen.findByRole('button', { name: /^delete$/i })
+        const confirmBtn = await screen.findByRole('button', { name: /^видалити$/i })
         await user.click(confirmBtn)
 
         await waitFor(() => {
@@ -141,7 +141,7 @@ describe('ClientAttachmentDetail — impression', () => {
         renderRoute()
 
         await waitFor(() => {
-            expect(screen.getByText(/attachment not found/i)).toBeInTheDocument()
+            expect(screen.getByText(/вкладення не знайдено/i)).toBeInTheDocument()
         })
     })
 })
@@ -173,7 +173,7 @@ describe('ClientAttachmentDetail — recommendation', () => {
         renderRoute('/client/appointments/apt-001/attachment/rec-001')
 
         await waitFor(() => {
-            expect(screen.getByLabelText('Done')).toBeChecked()
+            expect(screen.getByLabelText('Виконано')).toBeChecked()
         })
     })
 
@@ -187,7 +187,9 @@ describe('ClientAttachmentDetail — recommendation', () => {
         await waitFor(() => {
             expect(screen.getByText('Do yoga')).toBeInTheDocument()
         })
-        expect(screen.queryByRole('button', { name: /delete impression/i })).not.toBeInTheDocument()
+        expect(
+            screen.queryByRole('button', { name: /видалити: враження/i }),
+        ).not.toBeInTheDocument()
     })
 
     it('submits write-once clientComment and refetches', async () => {
@@ -223,13 +225,13 @@ describe('ClientAttachmentDetail — recommendation', () => {
         renderRoute('/client/appointments/apt-001/attachment/rec-001')
 
         await waitFor(() => {
-            expect(screen.getByPlaceholderText(/leave a comment/i)).toBeInTheDocument()
+            expect(screen.getByPlaceholderText(/залиште коментар/i)).toBeInTheDocument()
         })
 
-        await user.type(screen.getByPlaceholderText(/leave a comment/i), 'Worked great!')
-        await user.click(screen.getByRole('button', { name: /submit/i }))
+        await user.type(screen.getByPlaceholderText(/залиште коментар/i), 'Worked great!')
+        await user.click(screen.getByRole('button', { name: /надіслати/i }))
 
-        const sendBtn = await screen.findByRole('button', { name: /^send$/i })
+        const sendBtn = await screen.findByRole('button', { name: /^надіслати$/i })
         await user.click(sendBtn)
 
         await waitFor(() => {
@@ -261,10 +263,10 @@ describe('ClientAttachmentDetail — recommendation', () => {
         renderRoute('/client/appointments/apt-001/attachment/rec-001')
 
         await waitFor(() => {
-            expect(screen.getByText(/psychologist's reply/i)).toBeInTheDocument()
+            expect(screen.getByText(/відповідь психолога/i)).toBeInTheDocument()
         })
         expect(screen.getByText('Great progress!')).toBeInTheDocument()
         // No comment textarea once a comment is set
-        expect(screen.queryByPlaceholderText(/leave a comment/i)).not.toBeInTheDocument()
+        expect(screen.queryByPlaceholderText(/залиште коментар/i)).not.toBeInTheDocument()
     })
 })

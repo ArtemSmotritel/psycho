@@ -42,7 +42,7 @@ describe('AuthCallback', () => {
             </MemoryRouter>,
         )
 
-        expect(screen.getByText(/loading/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження/i)).toBeInTheDocument()
         expect(mockNavigate).not.toHaveBeenCalled()
     })
 

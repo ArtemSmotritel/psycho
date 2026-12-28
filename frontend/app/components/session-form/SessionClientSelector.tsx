@@ -36,7 +36,7 @@ export function SessionClientSelector({ form, clients, disabled }: SessionClient
             name="clientId"
             render={({ field }) => (
                 <FormItem className="flex flex-col">
-                    <FormLabel>Client</FormLabel>
+                    <FormLabel>Клієнт</FormLabel>
                     <Popover open={clientOpen} onOpenChange={setClientOpen}>
                         <PopoverTrigger asChild>
                             <FormControl>
@@ -52,7 +52,7 @@ export function SessionClientSelector({ form, clients, disabled }: SessionClient
                                 >
                                     {field.value
                                         ? clients.find((client) => client.id === field.value)?.name
-                                        : 'Select client...'}
+                                        : 'Оберіть клієнта...'}
                                     <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                                 </Button>
                             </FormControl>
@@ -60,12 +60,12 @@ export function SessionClientSelector({ form, clients, disabled }: SessionClient
                         <PopoverContent className="w-full p-0">
                             <Command>
                                 <CommandInput
-                                    placeholder="Search client..."
+                                    placeholder="Пошук клієнта..."
                                     value={searchValue}
                                     onValueChange={setSearchValue}
                                 />
                                 <CommandList>
-                                    <CommandEmpty>No client found.</CommandEmpty>
+                                    <CommandEmpty>Клієнта не знайдено.</CommandEmpty>
                                     <CommandGroup>
                                         {filteredClients.map((client) => (
                                             <CommandItem

@@ -41,10 +41,10 @@ export function useCreateAppointment(onSuccess?: () => void) {
             })
             if (data.meetLinkGenerationFailed) {
                 toast.warning(
-                    'Appointment created, but the Google Meet link could not be generated. You can add it manually later.',
+                    'Сесію створено, але посилання Google Meet не вдалося згенерувати. Ви можете додати його вручну пізніше.',
                 )
             } else {
-                toast.success('Appointment scheduled.')
+                toast.success('Сесію заплановано.')
             }
             onSuccess?.()
         } catch (err) {
@@ -64,7 +64,7 @@ export function useCreateAppointment(onSuccess?: () => void) {
                 toast.error(conflictMessage)
                 return
             }
-            toast.error('Failed to schedule appointment. Please try again.')
+            toast.error('Не вдалося запланувати сесію. Спробуйте ще раз.')
         } finally {
             setIsCreating(false)
         }

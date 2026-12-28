@@ -31,7 +31,7 @@ describe('AddClientByEmailDialog', () => {
         fireEvent.change(screen.getByPlaceholderText(/client@example.com/i), {
             target: { value: 'a@b.com' },
         })
-        fireEvent.click(screen.getByRole('button', { name: /add client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /додати клієнта/i }))
 
         await waitFor(() => {
             expect(mockAddByEmail).toHaveBeenCalledWith('a@b.com')
@@ -48,10 +48,12 @@ describe('AddClientByEmailDialog', () => {
         fireEvent.change(screen.getByPlaceholderText(/client@example.com/i), {
             target: { value: 'notfound@example.com' },
         })
-        fireEvent.click(screen.getByRole('button', { name: /add client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /додати клієнта/i }))
 
         await waitFor(() => {
-            expect(screen.getByText(/send them an invitation link/i)).toBeInTheDocument()
+            expect(
+                screen.getByText(/надіслати клієнту посилання із запрошенням/i),
+            ).toBeInTheDocument()
         })
     })
 
@@ -64,10 +66,10 @@ describe('AddClientByEmailDialog', () => {
         fireEvent.change(screen.getByPlaceholderText(/client@example.com/i), {
             target: { value: 'linked@example.com' },
         })
-        fireEvent.click(screen.getByRole('button', { name: /add client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /додати клієнта/i }))
 
         await waitFor(() => {
-            expect(screen.getByText(/this client is already in your list/i)).toBeInTheDocument()
+            expect(screen.getByText(/цей клієнт уже є у вашому списку/i)).toBeInTheDocument()
         })
     })
 
@@ -83,10 +85,10 @@ describe('AddClientByEmailDialog', () => {
         fireEvent.change(screen.getByPlaceholderText(/client@example.com/i), {
             target: { value: 'a@b.com' },
         })
-        fireEvent.click(screen.getByRole('button', { name: /add client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /додати клієнта/i }))
 
         await waitFor(() => {
-            expect(screen.getByRole('button', { name: /adding\.\.\./i })).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /додавання\.\.\./i })).toBeInTheDocument()
         })
 
         resolveRequest()

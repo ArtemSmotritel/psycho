@@ -23,8 +23,8 @@ export function AttachmentListItem({
     const imageCount = attachment.imageFiles.length
     const audioCount = attachment.audioFiles.length
     const fileCountParts: string[] = []
-    if (imageCount > 0) fileCountParts.push(`${imageCount} image(s)`)
-    if (audioCount > 0) fileCountParts.push(`${audioCount} recording(s)`)
+    if (imageCount > 0) fileCountParts.push(`Зображень: ${imageCount}`)
+    if (audioCount > 0) fileCountParts.push(`Записів: ${audioCount}`)
 
     return (
         <div className="border rounded-md p-3 space-y-1">
@@ -33,7 +33,7 @@ export function AttachmentListItem({
                 <div className="flex items-center gap-1 shrink-0">
                     <Link to={detailHref}>
                         <Button variant="ghost" size="sm">
-                            Open
+                            Відкрити
                         </Button>
                     </Link>
                     {trailingActions}

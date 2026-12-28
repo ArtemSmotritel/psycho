@@ -39,7 +39,7 @@ export function LimitedAddButton({
                 </span>
             </TooltipTrigger>
             <TooltipContent>
-                Maximum {limit} {tooltipNoun} per appointment reached.
+                Досягнуто максимуму ({limit} {tooltipNoun}) для цієї сесії.
             </TooltipContent>
         </Tooltip>
     )

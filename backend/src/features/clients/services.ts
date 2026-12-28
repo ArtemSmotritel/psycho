@@ -31,18 +31,18 @@ export const ClientsService = {
         const client = await ClientsRepo.findByEmail(email)
         if (!client) {
             throw new BadRequestError(
-                'No account found for this email. Ask your client to register first.',
+                'Облікового запису з цією поштою не знайдено. Попросіть клієнта спочатку зареєструватися.',
                 'ClientNotFound',
             )
         }
 
         if (client.id === psychoId) {
-            throw new BadRequestError('You cannot add yourself as a client.', 'SelfLinkNotAllowed')
+            throw new BadRequestError('Ви не можете додати себе як клієнта.', 'SelfLinkNotAllowed')
         }
 
         const alreadyLinked = await ClientsRepo.isLinkedToPsycho(client.id, psychoId)
         if (alreadyLinked) {
-            throw new BadRequestError('This client is already in your list.', 'AlreadyLinked')
+            throw new BadRequestError('Цей клієнт уже є у вашому списку.', 'AlreadyLinked')
         }
 
         // A pending invitation for this email is now redundant. Close it in the same

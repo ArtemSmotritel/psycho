@@ -38,7 +38,7 @@ export function ImageSection({
                     disabled={mode === 'edit' || imageFiles.length >= MAX_IMAGE_FILES}
                 >
                     <ImageIcon className="h-4 w-4" />
-                    Upload Images
+                    Завантажити зображення
                     <input
                         id="image-input"
                         type="file"
@@ -57,22 +57,21 @@ export function ImageSection({
                                 className="flex items-center gap-2"
                                 disabled={imageFiles.length >= MAX_IMAGE_FILES}
                             >
-                                <Library className="h-4 w-4" />
-                                From Library
+                                <Library className="h-4 w-4" />З бібліотеки
                             </Button>
                         }
                         onSelect={onLibraryImageSelect}
                     />
                 )}
                 <span className="text-sm text-muted-foreground">
-                    {imageFiles.length}/{MAX_IMAGE_FILES} images
+                    Зображень: {imageFiles.length}/{MAX_IMAGE_FILES}
                 </span>
             </div>
             {errorMessage && <p className="text-sm text-destructive">{errorMessage}</p>}
 
             {imageFiles.length > 0 ? (
                 <div className="space-y-2">
-                    <h4 className="text-sm font-medium">Images</h4>
+                    <h4 className="text-sm font-medium">Зображення</h4>
                     <div className="grid grid-cols-3 gap-2">
                         {imageFiles.map((file, index) => (
                             <ImagePreviewItem
@@ -87,8 +86,8 @@ export function ImageSection({
                 </div>
             ) : (
                 <EmptyMessage
-                    title="No Images"
-                    description="Upload images to add them here."
+                    title="Немає зображень"
+                    description="Завантажте зображення, щоб додати їх сюди."
                     className="py-4"
                 />
             )}
@@ -114,7 +113,7 @@ function ImagePreviewItem({
         <div className={`relative group ${markedForRemoval ? 'opacity-40' : ''}`}>
             <img
                 src={src}
-                alt={`Uploaded image ${index + 1}`}
+                alt={`Завантажене зображення ${index + 1}`}
                 className="w-full h-24 object-cover rounded-md"
             />
             <Button
@@ -124,7 +123,7 @@ function ImagePreviewItem({
                 className="absolute top-1 right-1 opacity-0 group-hover:opacity-100"
                 onClick={() => onToggleFileRemoval(file)}
             >
-                {markedForRemoval ? 'Restore' : 'Remove'}
+                {markedForRemoval ? 'Відновити' : 'Видалити'}
             </Button>
         </div>
     )

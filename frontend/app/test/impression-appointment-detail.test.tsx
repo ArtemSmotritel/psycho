@@ -119,7 +119,7 @@ describe('ClientAppointmentDetail — past appointment with impressions', () => 
         })
     })
 
-    it('renders "My Impressions" heading for past appointment', async () => {
+    it('renders "Мої враження" heading for past appointment', async () => {
         mockUseCurrentClientAppointment = () => ({
             appointment: pastAppointment,
             isLoading: false,
@@ -129,7 +129,7 @@ describe('ClientAppointmentDetail — past appointment with impressions', () => 
         renderDetail()
 
         await waitFor(() => {
-            expect(screen.getByText(/my impressions/i)).toBeInTheDocument()
+            expect(screen.getByText(/мої враження/i)).toBeInTheDocument()
         })
     })
 
@@ -151,15 +151,15 @@ describe('ClientAppointmentDetail — past appointment with impressions', () => 
         renderDetail()
 
         await waitFor(() => {
-            expect(screen.getByRole('button', { name: /add impression/i })).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /додати враження/i })).toBeInTheDocument()
         })
 
-        await user.click(screen.getByRole('button', { name: /add impression/i }))
+        await user.click(screen.getByRole('button', { name: /додати враження/i }))
 
-        const nameInput = await screen.findByLabelText(/^name$/i)
+        const nameInput = await screen.findByLabelText(/^назва$/i)
         await user.type(nameInput, 'New name')
-        await user.type(screen.getByLabelText(/text \(optional\)/i), 'New reflection')
-        await user.click(screen.getByRole('button', { name: /create impression/i }))
+        await user.type(screen.getByLabelText(/текст \(необовʼязково\)/i), 'New reflection')
+        await user.click(screen.getByRole('button', { name: /створити враження/i }))
 
         await waitFor(() => {
             expect(mockCreateForClient).toHaveBeenCalledWith('apt-001', {

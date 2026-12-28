@@ -55,22 +55,22 @@ export function SessionGoogleMeetFields({
                 <GoogleMeetCheckbox
                     control={control}
                     name="generateGoogleMeet"
-                    label="Generate Google Meet link"
-                    description="A meeting link will be automatically generated and sent to the client"
+                    label="Створити посилання Google Meet"
+                    description="Посилання на зустріч буде створене автоматично й надіслане клієнту"
                 />
             ) : hasExistingMeetLink ? (
                 <GoogleMeetCheckbox
                     control={control}
                     name="rescheduleGoogleMeet"
-                    label="Reschedule Google Meet to new times"
-                    description="The existing Google Meet event will be updated to match the new appointment time."
+                    label="Перенести Google Meet на новий час"
+                    description="Наявну подію Google Meet буде оновлено відповідно до нового часу сесії."
                 />
             ) : (
                 <GoogleMeetCheckbox
                     control={control}
                     name="generateGoogleMeet"
-                    label="Generate Google Meet link"
-                    description="A new Google Meet link will be generated for the updated appointment time."
+                    label="Створити посилання Google Meet"
+                    description="Для оновленого часу сесії буде створене нове посилання Google Meet."
                 />
             )}
 
@@ -80,7 +80,7 @@ export function SessionGoogleMeetFields({
                     name="googleMeetLink"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Google Meet Link (optional)</FormLabel>
+                            <FormLabel>Посилання Google Meet (необовʼязково)</FormLabel>
                             <FormControl>
                                 <Input placeholder="https://meet.google.com/..." {...field} />
                             </FormControl>

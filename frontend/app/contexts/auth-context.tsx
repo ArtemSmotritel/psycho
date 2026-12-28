@@ -90,7 +90,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             auth.signOut().catch((err) => logIfNotProd('[auth] signOut failed', err))
             setUser(null)
             setApiRole(null)
-            toast.error('Your session has expired. Please log in again.')
+            toast.error('Ваш сеанс завершився. Увійдіть знову.')
             navigate('/login')
         }
         apiEvents.addEventListener(API_UNAUTHORIZED_EVENT, handleUnauthorized)
@@ -124,7 +124,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                               }
                             : prev,
                     )
-                    toast.info('Your role has changed. Reloading…')
+                    toast.info('Ваш режим змінився. Перезавантаження…')
                 })
                 .catch((err) => {
                     if (signal.aborted) return

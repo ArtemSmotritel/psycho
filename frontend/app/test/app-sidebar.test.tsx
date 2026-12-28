@@ -80,7 +80,7 @@ describe('AppSidebar role switcher', () => {
 
         renderWithProviders(<AppSidebar />)
 
-        const switchButton = screen.getByRole('button', { name: /switch to client/i })
+        const switchButton = screen.getByRole('button', { name: /режим клієнта/i })
         expect(switchButton).toBeDisabled()
     })
 
@@ -100,7 +100,7 @@ describe('AppSidebar role switcher', () => {
 
         renderWithProviders(<AppSidebar />)
 
-        const trigger = screen.getByRole('button', { name: /switch to client/i }).parentElement!
+        const trigger = screen.getByRole('button', { name: /режим клієнта/i }).parentElement!
         await user.hover(trigger)
 
         await waitFor(() => {
@@ -125,10 +125,10 @@ describe('AppSidebar role switcher', () => {
         renderWithProviders(<AppSidebar />)
 
         // ConfirmAction wraps the button in an AlertDialog — click trigger then confirm
-        const switchButton = screen.getByRole('button', { name: /switch to client/i })
+        const switchButton = screen.getByRole('button', { name: /режим клієнта/i })
         fireEvent.click(switchButton)
 
-        const confirmButton = await screen.findByRole('button', { name: /^switch$/i })
+        const confirmButton = await screen.findByRole('button', { name: /^перейти$/i })
         fireEvent.click(confirmButton)
 
         await waitFor(() => {
@@ -151,10 +151,10 @@ describe('AppSidebar role switcher', () => {
         renderWithProviders(<AppSidebar />)
 
         // ConfirmAction wraps the button in an AlertDialog — click trigger then confirm
-        const switchButton = screen.getByRole('button', { name: /switch to psychologist/i })
+        const switchButton = screen.getByRole('button', { name: /режим психолога/i })
         fireEvent.click(switchButton)
 
-        const confirmButton = await screen.findByRole('button', { name: /^switch$/i })
+        const confirmButton = await screen.findByRole('button', { name: /^перейти$/i })
         fireEvent.click(confirmButton)
 
         await waitFor(() => {

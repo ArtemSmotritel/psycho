@@ -12,7 +12,7 @@ fileRoutes.post(
     bodyLimit({
         maxSize: MAX_UPLOAD_BYTES + BODY_LIMIT_HEADROOM,
         onError: () => {
-            throw new BadRequestError('File is too large.', 'FileTooLarge')
+            throw new BadRequestError('Файл завеликий.', 'FileTooLarge')
         },
     }),
     async (c) => {
@@ -21,7 +21,7 @@ fileRoutes.post(
         const file = body['file']
 
         if (!file || !(file instanceof File)) {
-            throw new BadRequestError('file is required')
+            throw new BadRequestError('Файл обовʼязковий')
         }
 
         const result = await FilesService.uploadForUser(user.id, file)

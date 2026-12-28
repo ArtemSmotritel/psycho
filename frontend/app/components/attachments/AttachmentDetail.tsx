@@ -66,12 +66,14 @@ export function AttachmentDetail({
                 </div>
             </div>
 
-            <ActionsSection title="Actions">
+            <ActionsSection title="Дії">
                 <EditAttachmentButton
                     clientId={clientId}
                     appointmentId={appointmentId}
                     attachment={attachment}
-                    trigger={<ActionItem icon={<Edit className="h-6" />} label="Edit Attachment" />}
+                    trigger={
+                        <ActionItem icon={<Edit className="h-6" />} label="Редагувати вкладення" />
+                    }
                     onSuccess={onAfterMutation}
                 />
 
@@ -84,7 +86,7 @@ export function AttachmentDetail({
                     trigger={
                         <ActionItem
                             icon={<Trash2 className="h-6" />}
-                            label="Delete Attachment"
+                            label="Видалити вкладення"
                             variant="outline"
                             className="text-destructive hover:text-destructive"
                         />
@@ -96,7 +98,7 @@ export function AttachmentDetail({
             <div className="space-y-8">
                 {attachment.text && (
                     <div className="space-y-2">
-                        <h3 className="text-lg font-medium">Description</h3>
+                        <h3 className="text-lg font-medium">Опис</h3>
                         <p className="text-muted-foreground whitespace-pre-wrap">
                             {attachment.text}
                         </p>
@@ -110,7 +112,7 @@ export function AttachmentDetail({
 
                 {attachment.type === 'recommendation' && (
                     <div className="space-y-4">
-                        <h3 className="text-lg font-medium">Recommendation</h3>
+                        <h3 className="text-lg font-medium">Рекомендація</h3>
                         <RecommendationReactionBlock
                             reaction={reaction ?? null}
                             attachmentId={attachment.id}

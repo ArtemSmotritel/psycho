@@ -40,7 +40,7 @@ describe('ClientAppointments route', () => {
 
         renderWithRouter()
 
-        expect(screen.getByText(/loading/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження/i)).toBeInTheDocument()
         resolve({ data: { appointments: [] } })
     })
 
@@ -52,8 +52,8 @@ describe('ClientAppointments route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/past appointments/i)).toBeInTheDocument()
-            expect(screen.getByText(/upcoming appointments/i)).toBeInTheDocument()
+            expect(screen.getByText(/минулі сесії/i)).toBeInTheDocument()
+            expect(screen.getByText(/майбутні сесії/i)).toBeInTheDocument()
         })
     })
 
@@ -94,8 +94,8 @@ describe('ClientAppointments route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/past appointments/i)).toBeInTheDocument()
-            expect(screen.getByText(/upcoming appointments/i)).toBeInTheDocument()
+            expect(screen.getByText(/минулі сесії/i)).toBeInTheDocument()
+            expect(screen.getByText(/майбутні сесії/i)).toBeInTheDocument()
             // psychoName appears in appointment cards
             const psychoNames = screen.getAllByText('Dr. Smith')
             expect(psychoNames.length).toBeGreaterThanOrEqual(2)
@@ -126,9 +126,9 @@ describe('ClientAppointments route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/past appointments/i)).toBeInTheDocument()
-            expect(screen.getByText(/upcoming appointments/i)).toBeInTheDocument()
-            expect(screen.getByText('Missed')).toBeInTheDocument()
+            expect(screen.getByText(/минулі сесії/i)).toBeInTheDocument()
+            expect(screen.getByText(/майбутні сесії/i)).toBeInTheDocument()
+            expect(screen.getByText('пропущена')).toBeInTheDocument()
         })
     })
 
@@ -138,7 +138,7 @@ describe('ClientAppointments route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            expect(screen.getByText(/failed to load/i)).toBeInTheDocument()
+            expect(screen.getByText(/не вдалося завантажити/i)).toBeInTheDocument()
         })
     })
 
@@ -150,7 +150,7 @@ describe('ClientAppointments route', () => {
         renderWithRouter()
 
         await waitFor(() => {
-            const emptyMessages = screen.getAllByText(/no appointments/i)
+            const emptyMessages = screen.getAllByText(/сесій немає/i)
             expect(emptyMessages.length).toBeGreaterThanOrEqual(1)
         })
     })

@@ -20,22 +20,30 @@ describe('AttachmentForm — uncontrolled', () => {
 
     it('renders the trigger and does not show dialog content until clicked', () => {
         render(
-            <AttachmentForm type="note" trigger={<button>Add Note</button>} onSubmit={vi.fn()} />,
+            <AttachmentForm
+                type="note"
+                trigger={<button>Додати нотатку</button>}
+                onSubmit={vi.fn()}
+            />,
         )
-        expect(screen.getByRole('button', { name: /add note/i })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /додати нотатку/i })).toBeInTheDocument()
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
 
     it('opens dialog when trigger is clicked (create mode shows "Create Note" title)', async () => {
         const user = userEvent.setup()
         render(
-            <AttachmentForm type="note" trigger={<button>Add Note</button>} onSubmit={vi.fn()} />,
+            <AttachmentForm
+                type="note"
+                trigger={<button>Додати нотатку</button>}
+                onSubmit={vi.fn()}
+            />,
         )
 
-        await user.click(screen.getByRole('button', { name: /add note/i }))
+        await user.click(screen.getByRole('button', { name: /додати нотатку/i }))
 
         await waitFor(() => {
-            expect(screen.getByRole('heading', { name: /create note/i })).toBeInTheDocument()
+            expect(screen.getByRole('heading', { name: /створити нотатку/i })).toBeInTheDocument()
         })
     })
 
@@ -45,20 +53,20 @@ describe('AttachmentForm — uncontrolled', () => {
             <AttachmentForm
                 type="recommendation"
                 mode="edit"
-                trigger={<button>Edit</button>}
+                trigger={<button>Редагувати</button>}
                 initialData={{ name: 'Existing', text: 'body' }}
                 onSubmit={vi.fn()}
             />,
         )
 
-        await user.click(screen.getByRole('button', { name: /edit/i }))
+        await user.click(screen.getByRole('button', { name: /редагувати/i }))
 
         await waitFor(() => {
             expect(
-                screen.getByRole('heading', { name: /edit recommendation/i }),
+                screen.getByRole('heading', { name: /редагувати рекомендацію/i }),
             ).toBeInTheDocument()
         })
-        expect(screen.getByRole('button', { name: /save recommendation/i })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /зберегти рекомендацію/i })).toBeInTheDocument()
     })
 
     it('uses generic "Impression" label (Phase 3) — no "Client Impression"', async () => {
@@ -75,10 +83,10 @@ describe('AttachmentForm — uncontrolled', () => {
 
         await waitFor(() => {
             expect(
-                screen.getByRole('heading', { name: /^create impression$/i }),
+                screen.getByRole('heading', { name: /^створити враження$/i }),
             ).toBeInTheDocument()
         })
-        expect(screen.queryByText(/client impression/i)).not.toBeInTheDocument()
+        expect(screen.queryByText(/враження клієнта/i)).not.toBeInTheDocument()
     })
 
     it('prefills name and text from initialData', async () => {
@@ -87,13 +95,13 @@ describe('AttachmentForm — uncontrolled', () => {
             <AttachmentForm
                 type="note"
                 mode="edit"
-                trigger={<button>Edit</button>}
+                trigger={<button>Редагувати</button>}
                 initialData={{ name: 'Pre-filled name', text: 'Pre-filled text' }}
                 onSubmit={vi.fn()}
             />,
         )
 
-        await user.click(screen.getByRole('button', { name: /edit/i }))
+        await user.click(screen.getByRole('button', { name: /редагувати/i }))
 
         await waitFor(() => {
             expect(screen.getByDisplayValue('Pre-filled name')).toBeInTheDocument()
@@ -105,18 +113,22 @@ describe('AttachmentForm — uncontrolled', () => {
         const user = userEvent.setup()
         const onSubmit = vi.fn()
         render(
-            <AttachmentForm type="note" trigger={<button>Add Note</button>} onSubmit={onSubmit} />,
+            <AttachmentForm
+                type="note"
+                trigger={<button>Додати нотатку</button>}
+                onSubmit={onSubmit}
+            />,
         )
 
-        await user.click(screen.getByRole('button', { name: /add note/i }))
+        await user.click(screen.getByRole('button', { name: /додати нотатку/i }))
         await waitFor(() => {
-            expect(screen.getByRole('button', { name: /create note/i })).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /створити нотатку/i })).toBeInTheDocument()
         })
 
-        await user.click(screen.getByRole('button', { name: /create note/i }))
+        await user.click(screen.getByRole('button', { name: /створити нотатку/i }))
 
         await waitFor(() => {
-            expect(screen.getByText(/name is required/i)).toBeInTheDocument()
+            expect(screen.getByText(/назва обовʼязкова/i)).toBeInTheDocument()
         })
         expect(onSubmit).not.toHaveBeenCalled()
     })
@@ -125,15 +137,19 @@ describe('AttachmentForm — uncontrolled', () => {
         const user = userEvent.setup()
         const onSubmit = vi.fn()
         render(
-            <AttachmentForm type="note" trigger={<button>Add Note</button>} onSubmit={onSubmit} />,
+            <AttachmentForm
+                type="note"
+                trigger={<button>Додати нотатку</button>}
+                onSubmit={onSubmit}
+            />,
         )
 
-        await user.click(screen.getByRole('button', { name: /add note/i }))
+        await user.click(screen.getByRole('button', { name: /додати нотатку/i }))
 
-        const nameInput = await screen.findByLabelText(/^name$/i)
+        const nameInput = await screen.findByLabelText(/^назва$/i)
         await user.type(nameInput, 'My note')
 
-        await user.click(screen.getByRole('button', { name: /create note/i }))
+        await user.click(screen.getByRole('button', { name: /створити нотатку/i }))
 
         await waitFor(() => {
             expect(onSubmit).toHaveBeenCalledTimes(1)
@@ -155,15 +171,19 @@ describe('AttachmentForm — uncontrolled', () => {
     it('closes dialog when Cancel is clicked', async () => {
         const user = userEvent.setup()
         render(
-            <AttachmentForm type="note" trigger={<button>Add Note</button>} onSubmit={vi.fn()} />,
+            <AttachmentForm
+                type="note"
+                trigger={<button>Додати нотатку</button>}
+                onSubmit={vi.fn()}
+            />,
         )
 
-        await user.click(screen.getByRole('button', { name: /add note/i }))
+        await user.click(screen.getByRole('button', { name: /додати нотатку/i }))
         await waitFor(() => {
             expect(screen.getByRole('dialog')).toBeInTheDocument()
         })
 
-        await user.click(screen.getByRole('button', { name: /cancel/i }))
+        await user.click(screen.getByRole('button', { name: /скасувати/i }))
 
         await waitFor(() => {
             expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
@@ -182,7 +202,7 @@ describe('AttachmentForm — controlled-open (new API)', () => {
         await waitFor(() => {
             expect(screen.getByRole('dialog')).toBeInTheDocument()
         })
-        expect(screen.getByRole('heading', { name: /create note/i })).toBeInTheDocument()
+        expect(screen.getByRole('heading', { name: /створити нотатку/i })).toBeInTheDocument()
     })
 
     it('does not render dialog when open=false', () => {
@@ -205,9 +225,9 @@ describe('AttachmentForm — controlled-open (new API)', () => {
         )
 
         await waitFor(() => {
-            expect(screen.getByRole('button', { name: /cancel/i })).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /скасувати/i })).toBeInTheDocument()
         })
-        await user.click(screen.getByRole('button', { name: /cancel/i }))
+        await user.click(screen.getByRole('button', { name: /скасувати/i }))
 
         await waitFor(() => {
             expect(onOpenChange).toHaveBeenCalledWith(false)
@@ -222,9 +242,9 @@ describe('AttachmentForm — controlled-open (new API)', () => {
         )
 
         await waitFor(() => {
-            expect(screen.getByRole('button', { name: /cancel/i })).toBeInTheDocument()
+            expect(screen.getByRole('button', { name: /скасувати/i })).toBeInTheDocument()
         })
-        await user.click(screen.getByRole('button', { name: /cancel/i }))
+        await user.click(screen.getByRole('button', { name: /скасувати/i }))
 
         // dialog still rendered because parent did not flip open prop
         expect(screen.getByRole('dialog')).toBeInTheDocument()
@@ -243,9 +263,9 @@ describe('AttachmentForm — controlled-open (new API)', () => {
             />,
         )
 
-        const nameInput = await screen.findByLabelText(/^name$/i)
+        const nameInput = await screen.findByLabelText(/^назва$/i)
         await user.type(nameInput, 'Controlled note')
-        await user.click(screen.getByRole('button', { name: /create note/i }))
+        await user.click(screen.getByRole('button', { name: /створити нотатку/i }))
 
         await waitFor(() => {
             expect(onSubmit).toHaveBeenCalledTimes(1)

@@ -11,7 +11,7 @@ export default function Sessions() {
     return (
         <ProtectedRoute allowedRoles={['psycho']}>
             <PageContainer>
-                <AppPageHeader text="Appointments" />
+                <AppPageHeader text="Сесії" />
                 <SessionsTable loadAppointments={loadAllAppointments} />
             </PageContainer>
         </ProtectedRoute>

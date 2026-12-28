@@ -48,7 +48,7 @@ describe('POST /api/clients', () => {
         expect(body).toHaveProperty('error', 'ClientNotFound')
         expect(body).toHaveProperty(
             'message',
-            'No account found for this email. Ask your client to register first.',
+            'Облікового запису з цією поштою не знайдено. Попросіть клієнта спочатку зареєструватися.',
         )
     })
 
@@ -69,7 +69,7 @@ describe('POST /api/clients', () => {
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'AlreadyLinked')
-        expect(body).toHaveProperty('message', 'This client is already in your list.')
+        expect(body).toHaveProperty('message', 'Цей клієнт уже є у вашому списку.')
     })
 
     it('returns 400 with SelfLinkNotAllowed when psycho adds their own email', async () => {

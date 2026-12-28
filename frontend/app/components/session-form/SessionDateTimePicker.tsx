@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import { formatAppDate } from '~/utils/utils'
 import { Calendar as CalendarIcon } from 'lucide-react'
 import type { Control, FieldPath } from 'react-hook-form'
 import { cn } from '@/lib/utils'
@@ -40,9 +41,9 @@ export function SessionDateTimePicker({
                                     )}
                                 >
                                     {field.value ? (
-                                        format(field.value, 'PPP HH:mm')
+                                        formatAppDate(field.value)
                                     ) : (
-                                        <span>Pick a date and time</span>
+                                        <span>Оберіть дату й час</span>
                                     )}
                                     <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>

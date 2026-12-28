@@ -49,7 +49,7 @@ export default function LoginChoice() {
     if (isRedirecting) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <p className="text-gray-600">Loading...</p>
+                <p className="text-gray-600">Завантаження...</p>
             </div>
         )
     }
@@ -57,9 +57,7 @@ export default function LoginChoice() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
             <div className="w-[480px] space-y-6">
-                <h1 className="text-3xl font-bold text-center text-gray-900">
-                    Sign in to Helpsycho
-                </h1>
+                <h1 className="text-3xl font-bold text-center text-gray-900">Вхід до Helpsycho</h1>
 
                 <div className="grid grid-cols-2 gap-4">
                     <Card
@@ -71,13 +69,11 @@ export default function LoginChoice() {
                         onClick={() => setSelectedRole('psycho')}
                     >
                         <CardHeader>
-                            <CardTitle className="text-lg text-center">
-                                I&apos;m a Psychologist
-                            </CardTitle>
+                            <CardTitle className="text-lg text-center">Я психолог</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <p className="text-sm text-gray-600 text-center">
-                                Access your client management dashboard and appointment calendar.
+                                Керуйте клієнтами та календарем сесій.
                             </p>
                         </CardContent>
                     </Card>
@@ -91,11 +87,11 @@ export default function LoginChoice() {
                         onClick={() => setSelectedRole('client')}
                     >
                         <CardHeader>
-                            <CardTitle className="text-lg text-center">I&apos;m a Client</CardTitle>
+                            <CardTitle className="text-lg text-center">Я клієнт</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <p className="text-sm text-gray-600 text-center">
-                                View your appointments and connect with your psychologist.
+                                Переглядайте сесії та підтримуйте звʼязок зі своїм психологом.
                             </p>
                         </CardContent>
                     </Card>
@@ -106,7 +102,7 @@ export default function LoginChoice() {
                     disabled={!selectedRole}
                     className="w-full flex items-center justify-center space-x-2 text-base font-medium rounded-lg py-2.5 h-auto"
                 >
-                    Continue with Google
+                    Продовжити через Google
                 </Button>
             </div>
         </div>

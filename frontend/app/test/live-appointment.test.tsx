@@ -152,7 +152,7 @@ describe('LiveAppointment page', () => {
 
         renderLiveAppointment()
 
-        expect(screen.getByText(/loading appointment/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження сесії/i)).toBeInTheDocument()
     })
 
     it('renders formatted date and time range for active appointment', async () => {
@@ -163,12 +163,12 @@ describe('LiveAppointment page', () => {
         renderLiveAppointment()
 
         await waitFor(() => {
-            expect(screen.getByText(/april 1(st)?, 2026/i)).toBeInTheDocument()
+            expect(screen.getByText(/1 квітня 2026/i)).toBeInTheDocument()
             expect(screen.getByText(/\d{2}:\d{2} – \d{2}:\d{2}/)).toBeInTheDocument()
         })
     })
 
-    it('renders "Join Call" link when googleMeetLink is present', async () => {
+    it('renders "Приєднатися до дзвінка" link when googleMeetLink is present', async () => {
         mockGetClientAppointmentById.mockResolvedValue({
             data: { appointment: activeAppointment },
         })
@@ -176,11 +176,11 @@ describe('LiveAppointment page', () => {
         renderLiveAppointment()
 
         await waitFor(() => {
-            expect(screen.getByText('Join Call')).toBeInTheDocument()
+            expect(screen.getByText('Приєднатися до дзвінка')).toBeInTheDocument()
         })
     })
 
-    it('does not render "Join Call" when googleMeetLink is null', async () => {
+    it('does not render "Приєднатися до дзвінка" when googleMeetLink is null', async () => {
         mockGetClientAppointmentById.mockResolvedValue({
             data: { appointment: activeNoMeet },
         })
@@ -188,7 +188,7 @@ describe('LiveAppointment page', () => {
         renderLiveAppointment()
 
         await waitFor(() => {
-            expect(screen.queryByText('Join Call')).not.toBeInTheDocument()
+            expect(screen.queryByText('Приєднатися до дзвінка')).not.toBeInTheDocument()
         })
     })
 
@@ -210,7 +210,7 @@ describe('LiveAppointment page', () => {
         renderLiveAppointment()
 
         await waitFor(() => {
-            expect(screen.getByText(/no active appointment found/i)).toBeInTheDocument()
+            expect(screen.getByText(/активної сесії не знайдено/i)).toBeInTheDocument()
         })
     })
 
@@ -222,7 +222,7 @@ describe('LiveAppointment page', () => {
         renderLiveAppointment()
 
         await waitFor(() => {
-            expect(screen.getByText(/no active appointment found/i)).toBeInTheDocument()
+            expect(screen.getByText(/активної сесії не знайдено/i)).toBeInTheDocument()
         })
     })
 
@@ -261,15 +261,15 @@ describe('LiveAppointment page', () => {
         it('shows "Session Ended" modal title after poll tick returns past', async () => {
             await triggerPollAndModal()
 
-            expect(screen.getByText('Session Ended')).toBeInTheDocument()
+            expect(screen.getByText('Сесію завершено')).toBeInTheDocument()
         })
 
         it('Cancel button in modal calls navigate (skip flow) without submitting', async () => {
             await triggerPollAndModal()
 
-            expect(screen.getByText('Session Ended')).toBeInTheDocument()
+            expect(screen.getByText('Сесію завершено')).toBeInTheDocument()
 
-            const cancelBtn = screen.getByRole('button', { name: /cancel/i })
+            const cancelBtn = screen.getByRole('button', { name: /скасувати/i })
             await act(async () => {
                 fireEvent.click(cancelBtn)
                 await Promise.resolve()
@@ -302,13 +302,15 @@ describe('LiveAppointment page', () => {
             // Switch back to real timers so react-hook-form's validation / Promise chain resolves
             vi.useRealTimers()
 
-            const nameInput = screen.getByLabelText(/^name$/i) as HTMLInputElement
+            const nameInput = screen.getByLabelText(/^назва$/i) as HTMLInputElement
             fireEvent.change(nameInput, { target: { value: 'How I felt' } })
 
-            const textArea = screen.getByLabelText(/text \(optional\)/i) as HTMLTextAreaElement
+            const textArea = screen.getByLabelText(
+                /текст \(необовʼязково\)/i,
+            ) as HTMLTextAreaElement
             fireEvent.change(textArea, { target: { value: 'Felt good today.' } })
 
-            const submitBtn = screen.getByRole('button', { name: /create impression/i })
+            const submitBtn = screen.getByRole('button', { name: /створити враження/i })
             fireEvent.click(submitBtn)
 
             await waitFor(() => {
@@ -328,7 +330,7 @@ describe('LiveAppointment page', () => {
         it('does not auto-dismiss the modal after 5 seconds', async () => {
             await triggerPollAndModal()
 
-            expect(screen.getByText('Session Ended')).toBeInTheDocument()
+            expect(screen.getByText('Сесію завершено')).toBeInTheDocument()
             // mockNavigate was not called yet — only the poll ran
             mockNavigate.mockClear()
 
@@ -338,7 +340,7 @@ describe('LiveAppointment page', () => {
             })
 
             expect(mockNavigate).not.toHaveBeenCalled()
-            expect(screen.getByText('Session Ended')).toBeInTheDocument()
+            expect(screen.getByText('Сесію завершено')).toBeInTheDocument()
         })
     })
 })

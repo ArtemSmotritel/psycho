@@ -6,14 +6,14 @@ export const MAX_IMAGE_FILES = 9
 
 export const attachmentFormSchema = z.object({
     name: z.string().min(1, {
-        message: 'Name is required',
+        message: 'Назва обовʼязкова',
     }),
     text: z.string().optional(),
     voiceFiles: z.array(z.any()).max(MAX_VOICE_FILES, {
-        message: `Maximum ${MAX_VOICE_FILES} voice recordings allowed`,
+        message: `Максимум голосових записів: ${MAX_VOICE_FILES}`,
     }),
     imageFiles: z.array(z.any()).max(MAX_IMAGE_FILES, {
-        message: `Maximum ${MAX_IMAGE_FILES} images allowed`,
+        message: `Максимум зображень: ${MAX_IMAGE_FILES}`,
     }),
 })
 

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmAction } from './ConfirmAction'
 
 interface ConfirmDeleteButtonProps {
+    /** Accusative case, lowercase: it follows the verb «Видалити». */
     itemLabel: string
     description?: string
     onConfirm: () => void
@@ -17,22 +18,22 @@ export function ConfirmDeleteButton({
     description,
     onConfirm,
     trigger,
-    confirmText = 'Delete',
+    confirmText = 'Видалити',
     title,
 }: ConfirmDeleteButtonProps) {
     const defaultTrigger = (
         <Button type="button" variant="destructive" size="sm">
             <Trash2 className="mr-1 h-3.5 w-3.5" />
-            Delete
+            Видалити
         </Button>
     )
     return (
         <ConfirmAction
             trigger={trigger ?? defaultTrigger}
-            title={title ?? `Delete ${itemLabel}`}
+            title={title ?? `Видалити ${itemLabel}?`}
             description={
                 description ??
-                `Are you sure you want to delete this ${itemLabel.toLowerCase()}? This action cannot be undone.`
+                `Ви впевнені, що хочете видалити ${itemLabel}? Цю дію не можна скасувати.`
             }
             confirmText={confirmText}
             onConfirm={onConfirm}

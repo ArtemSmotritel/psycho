@@ -54,7 +54,7 @@ describe('Clients route', () => {
             </MemoryRouter>,
         )
 
-        expect(screen.getByText(/loading clients/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження клієнтів/i)).toBeInTheDocument()
         resolve({ data: { clients: [] } })
     })
 
@@ -92,7 +92,7 @@ describe('Clients route', () => {
         )
 
         await waitFor(() => {
-            expect(screen.getByText(/failed to load clients/i)).toBeInTheDocument()
+            expect(screen.getByText(/не вдалося завантажити клієнтів/i)).toBeInTheDocument()
         })
     })
 })

@@ -45,14 +45,14 @@ export interface DeleteAppointmentResult {
 
 const ensureEndAfterStart = (startTime: string, endTime: string) => {
     if (new Date(endTime) <= new Date(startTime)) {
-        throw new BadRequestError('endTime must be after startTime')
+        throw new BadRequestError('Кінець має бути пізніше за початок')
     }
 }
 
 const ensureLinked = async (psychoId: string, clientId: string) => {
     const linked = await ClientsRepo.isLinkedToPsycho(clientId, psychoId)
     if (!linked) {
-        throw new BadRequestError('This client is not in your list.', 'ClientNotLinked')
+        throw new BadRequestError('Цього клієнта немає у вашому списку.', 'ClientNotLinked')
     }
 }
 
@@ -69,7 +69,7 @@ const throwIfOverlapping = async (
     const conflict = await AppointmentsRepo.findOverlapping(params, executor)
     if (conflict) {
         throw new ConflictError(
-            'An appointment overlapping this time range already exists.',
+            'Сесія, що перетинається з цим часом, уже існує.',
             'AppointmentConflict',
             {
                 ...(conflict.psychoId === params.psychoId && {
@@ -146,7 +146,7 @@ export const AppointmentsService = {
 
             if (existing.status !== 'upcoming' && existing.status !== 'warning') {
                 throw new BadRequestError(
-                    'Only upcoming or warning appointments can be started.',
+                    'Розпочати можна лише майбутню сесію або сесію з попередженням.',
                     'AppointmentNotStartable',
                 )
             }
@@ -154,7 +154,7 @@ export const AppointmentsService = {
             const active = await AppointmentsRepo.findActiveByPsycho(psychoId, tx)
             if (active) {
                 throw new BadRequestError(
-                    'End your active appointment before starting a new one.',
+                    'Завершіть активну сесію перед початком нової.',
                     'AnotherAppointmentActive',
                     { activeAppointmentId: active.id },
                 )
@@ -186,7 +186,7 @@ export const AppointmentsService = {
 
             if (existing.startedAt === null || existing.endedAt !== null) {
                 throw new BadRequestError(
-                    'Only active appointments can be ended.',
+                    'Завершити можна лише активну сесію.',
                     'AppointmentNotEndable',
                 )
             }
@@ -276,7 +276,7 @@ export const AppointmentsService = {
 
         if (existing.status !== 'upcoming') {
             throw new BadRequestError(
-                'Only upcoming appointments can be edited.',
+                'Редагувати можна лише майбутню сесію.',
                 'AppointmentNotEditable',
             )
         }
@@ -313,7 +313,7 @@ export const AppointmentsService = {
                     // update rather than silently shipping the new times only
                     // to our own DB while the calendar invite retains the old ones.
                     throw new BadGatewayError(
-                        'Could not update Google Calendar event; appointment time not changed.',
+                        'Не вдалося оновити подію Google Calendar; час сесії не змінено.',
                         'MeetRescheduleFailed',
                         { googleCalendarEventId: existing.googleCalendarEventId },
                     )
@@ -411,7 +411,7 @@ export const AppointmentsService = {
 
         if (existing.status !== 'upcoming') {
             throw new BadRequestError(
-                'Only upcoming appointments can be deleted.',
+                'Видалити можна лише майбутню сесію.',
                 'AppointmentNotDeletable',
             )
         }

@@ -46,7 +46,7 @@ export const setUserRole = createMiddleware(async (c, next) => {
     } else if (!role) {
         c.set('role', NO_ROLE)
     } else {
-        throw new BadRequestError('Invalid role', 'InvalidRole')
+        throw new BadRequestError('Недійсний режим', 'InvalidRole')
     }
 
     const user = c.get('user')
@@ -56,7 +56,10 @@ export const setUserRole = createMiddleware(async (c, next) => {
             throw new UnauthorizedError()
         }
         if (dbUser.activeRole !== role) {
-            throw new ForbiddenError('Role header does not match your active role.', 'RoleMismatch')
+            throw new ForbiddenError(
+                'Заголовок режиму не збігається з вашим активним режимом.',
+                'RoleMismatch',
+            )
         }
     }
 
@@ -74,7 +77,7 @@ export const onlyPsychoRequest = createMiddleware(async (c, next) => {
     }
 
     if (role !== PSYCHO_ROLE) {
-        throw new ForbiddenError('Only a psychologist can make this request')
+        throw new ForbiddenError('Цей запит може виконати лише психолог')
     }
 
     await next()
@@ -91,7 +94,7 @@ export const onlyClientRequest = createMiddleware(async (c, next) => {
     }
 
     if (role !== CLIENT_ROLE) {
-        throw new ForbiddenError('Only a client can make this request')
+        throw new ForbiddenError('Цей запит може виконати лише клієнт')
     }
 
     await next()
@@ -107,7 +110,7 @@ export const onlyLinkedClient = createMiddleware<MiddlewareVariable<'user', User
         const clientId = c.req.param('clientId')
 
         if (!clientId) {
-            throw new BadRequestError('clientId is required')
+            throw new BadRequestError('Потрібно вказати clientId')
         }
 
         const linked = await ClientsRepo.isLinkedToPsycho(clientId, user.id)
@@ -166,7 +169,7 @@ export const ownsFiles = createMiddleware<MiddlewareVariable<'user', User>, stri
         const unowned = await FilesRepo.findIdsNotOwnedBy(fileIds, user.id)
 
         if (unowned.length > 0) {
-            throw new ForbiddenError('You do not own all referenced files.')
+            throw new ForbiddenError('Ви не володієте всіма вказаними файлами.')
         }
 
         await next()

@@ -97,7 +97,7 @@ describe('AppointmentRecommendationsPanel', () => {
 
         const textarea = screen.getByRole('textbox')
         await user.type(textarea, 'Keep it up!')
-        await user.click(screen.getByTestId('confirm-Send reply?'))
+        await user.click(screen.getByTestId('confirm-Надіслати відповідь?'))
 
         await waitFor(() => {
             expect(mockReply).toHaveBeenCalledWith('client-001', 'apt-001', 'rec-001', {
@@ -124,7 +124,7 @@ describe('AppointmentRecommendationsPanel', () => {
         const callsBefore = mockListForPsycho.mock.calls.length
         const textarea = screen.getByRole('textbox')
         await user.type(textarea, 'Great!')
-        await user.click(screen.getByTestId('confirm-Send reply?'))
+        await user.click(screen.getByTestId('confirm-Надіслати відповідь?'))
 
         await waitFor(() => {
             expect(mockListForPsycho.mock.calls.length).toBeGreaterThan(callsBefore)
@@ -148,7 +148,7 @@ describe('AppointmentRecommendationsPanel', () => {
 
         const textarea = screen.getByRole('textbox')
         await user.type(textarea, 'Reply')
-        await user.click(screen.getByTestId('confirm-Send reply?'))
+        await user.click(screen.getByTestId('confirm-Надіслати відповідь?'))
 
         await waitFor(() => {
             expect(vi.mocked(toast.error)).toHaveBeenCalled()

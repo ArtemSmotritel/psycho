@@ -126,13 +126,13 @@ describe('EditAttachmentButton', () => {
             />,
         )
 
-        const trigger = screen.getByRole('button', { name: /edit/i })
+        const trigger = screen.getByRole('button', { name: /редагувати/i })
         expect(trigger).toBeInTheDocument()
 
         await user.click(trigger)
 
         await waitFor(() => {
-            expect(screen.getByRole('heading', { name: /edit note/i })).toBeInTheDocument()
+            expect(screen.getByRole('heading', { name: /редагувати нотатку/i })).toBeInTheDocument()
         })
         expect(screen.getByDisplayValue('Original name')).toBeInTheDocument()
     })
@@ -152,13 +152,13 @@ describe('EditAttachmentButton', () => {
             />,
         )
 
-        await user.click(screen.getByRole('button', { name: /edit/i }))
+        await user.click(screen.getByRole('button', { name: /редагувати/i }))
 
         await waitFor(() => {
             expect(screen.getByDisplayValue('Original name')).toBeInTheDocument()
         })
 
-        await user.click(screen.getByRole('button', { name: /save note/i }))
+        await user.click(screen.getByRole('button', { name: /зберегти нотатку/i }))
 
         await waitFor(() => {
             expect(mockUpdateForPsycho).toHaveBeenCalledWith(
@@ -173,7 +173,7 @@ describe('EditAttachmentButton', () => {
             )
         })
         await waitFor(() => {
-            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Note updated.')
+            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Нотатку оновлено.')
             expect(onSuccess).toHaveBeenCalledTimes(1)
         })
     })
@@ -193,14 +193,14 @@ describe('EditAttachmentButton', () => {
             />,
         )
 
-        await user.click(screen.getByRole('button', { name: /edit/i }))
+        await user.click(screen.getByRole('button', { name: /редагувати/i }))
         await waitFor(() => {
             expect(screen.getByDisplayValue('Original name')).toBeInTheDocument()
         })
-        await user.click(screen.getByRole('button', { name: /save note/i }))
+        await user.click(screen.getByRole('button', { name: /зберегти нотатку/i }))
 
         await waitFor(() => {
-            expect(vi.mocked(toast.error)).toHaveBeenCalledWith('Failed to update note.')
+            expect(vi.mocked(toast.error)).toHaveBeenCalledWith('Не вдалося оновити нотатку.')
         })
         expect(onSuccess).not.toHaveBeenCalled()
     })
@@ -218,6 +218,6 @@ describe('EditAttachmentButton', () => {
         )
 
         expect(screen.getByRole('button', { name: /custom edit/i })).toBeInTheDocument()
-        expect(screen.queryByRole('button', { name: /^edit$/i })).not.toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /^редагувати$/i })).not.toBeInTheDocument()
     })
 })

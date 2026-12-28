@@ -27,7 +27,7 @@ export const AssociativeImagesService = {
     }): Promise<AssociativeImage> {
         const file = await FilesRepo.findById(params.fileId)
         if (!file || file.uploadedBy !== params.psychoId) {
-            throw new ForbiddenError('File not found or not owned by you.', 'FileNotOwned')
+            throw new ForbiddenError('Файл не знайдено або він вам не належить.', 'FileNotOwned')
         }
         return AssociativeImagesRepo.insert({
             psychologistId: params.psychoId,

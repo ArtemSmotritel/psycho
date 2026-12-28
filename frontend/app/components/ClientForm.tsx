@@ -29,7 +29,7 @@ const instagramRegex = /(?:@)([A-Za-z0-9_](?:(?:[A-Za-z0-9_]|(?:\.(?!\.))){0,28}
 
 const formSchema = z.object({
     username: z.string().min(2, {
-        message: 'Username must be at least 2 characters.',
+        message: 'Імʼя користувача має містити щонайменше 2 символи.',
     }),
     name: z.string().optional(),
     phone: z.string().optional(),
@@ -37,19 +37,20 @@ const formSchema = z.object({
         .string()
         .optional()
         .refine((val) => !val || val.startsWith('@'), {
-            message: 'Telegram username must start with @',
+            message: 'Імʼя користувача Telegram має починатися з @',
         })
         .refine((val) => !val || telegramRegex.test(val.slice(1)), {
-            message: 'Telegram username can only contain letters, numbers, and underscores',
+            message: 'Імʼя користувача Telegram може містити лише літери, цифри та підкреслення',
         }),
     instagram: z
         .string()
         .optional()
         .refine((val) => !val || val.startsWith('@'), {
-            message: 'Instagram username must start with @',
+            message: 'Імʼя користувача Instagram має починатися з @',
         })
         .refine((val) => !val || instagramRegex.test(val), {
-            message: 'Instagram username can only contain letters, numbers, dots and underscores',
+            message:
+                'Імʼя користувача Instagram може містити лише літери, цифри, крапки та підкреслення',
         }),
 })
 
@@ -85,7 +86,7 @@ export function ClientForm({ mode, trigger, initialData, email, onSubmit }: Clie
             await onSubmit(values)
             setOpen(false)
         } catch {
-            toast.error('Failed to save. Please try again.')
+            toast.error('Не вдалося зберегти. Спробуйте ще раз.')
         } finally {
             setIsSubmitting(false)
         }
@@ -96,11 +97,13 @@ export function ClientForm({ mode, trigger, initialData, email, onSubmit }: Clie
             {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                    <DialogTitle>{mode === 'add' ? 'Add New Client' : 'Edit Client'}</DialogTitle>
+                    <DialogTitle>
+                        {mode === 'add' ? 'Додати клієнта' : 'Редагувати клієнта'}
+                    </DialogTitle>
                     <DialogDescription>
                         {mode === 'add'
-                            ? 'Add a new client to your practice. Only username is required.'
-                            : 'Update client information. Only username is required.'}
+                            ? 'Додайте нового клієнта до вашої практики. Обовʼязкове лише імʼя користувача.'
+                            : 'Оновіть інформацію про клієнта. Обовʼязкове лише імʼя користувача.'}
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
@@ -110,9 +113,9 @@ export function ClientForm({ mode, trigger, initialData, email, onSubmit }: Clie
                             name="username"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Username *</FormLabel>
+                                    <FormLabel>Імʼя користувача *</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="johndoe" {...field} />
+                                        <Input placeholder="ivanpetrenko" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -123,16 +126,16 @@ export function ClientForm({ mode, trigger, initialData, email, onSubmit }: Clie
                             name="name"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Full Name</FormLabel>
+                                    <FormLabel>Повне імʼя</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="John Doe" {...field} />
+                                        <Input placeholder="Іван Петренко" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}
                         />
                         <div className="space-y-2">
-                            <Label htmlFor="client-form-email">Email</Label>
+                            <Label htmlFor="client-form-email">Електронна пошта</Label>
                             <Input id="client-form-email" value={email ?? ''} disabled readOnly />
                         </div>
                         <FormField
@@ -140,9 +143,9 @@ export function ClientForm({ mode, trigger, initialData, email, onSubmit }: Clie
                             name="phone"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Phone</FormLabel>
+                                    <FormLabel>Телефон</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="+1234567890" {...field} />
+                                        <Input placeholder="+380501234567" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -181,10 +184,10 @@ export function ClientForm({ mode, trigger, initialData, email, onSubmit }: Clie
                                 onClick={() => setOpen(false)}
                                 disabled={isSubmitting}
                             >
-                                Cancel
+                                Скасувати
                             </Button>
                             <Button type="submit" disabled={isSubmitting}>
-                                {mode === 'add' ? 'Add Client' : 'Save Changes'}
+                                {mode === 'add' ? 'Додати клієнта' : 'Зберегти зміни'}
                             </Button>
                         </div>
                     </form>

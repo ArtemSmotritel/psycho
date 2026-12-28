@@ -1,19 +1,44 @@
 import { format } from 'date-fns'
+import { uk } from 'date-fns/locale'
 import { isAxiosError } from 'axios'
 import type { Appointment } from '~/models/appointment'
 import type { Attachment } from '~/models/attachment'
 
-export function formatAppDate(date: Date | string) {
-    if (typeof date === 'string') {
-        return format(new Date(date), 'PPP HH:mm')
-    }
+const SHORT_MONTHS = [
+    'січ.',
+    'лют.',
+    'бер.',
+    'квіт.',
+    'трав.',
+    'черв.',
+    'лип.',
+    'серп.',
+    'вер.',
+    'жовт.',
+    'лист.',
+    'груд.',
+]
 
-    return format(date, 'PPP HH:mm')
+export function formatDate(date: Date | string) {
+    return format(new Date(date), 'd MMMM yyyy', { locale: uk })
+}
+
+export function formatShortDate(date: Date | string) {
+    const d = new Date(date)
+    return `${d.getDate()} ${SHORT_MONTHS[d.getMonth()]} ${d.getFullYear()}`
+}
+
+export function formatTime(date: Date | string) {
+    return format(new Date(date), 'HH:mm')
+}
+
+export function formatAppDate(date: Date | string) {
+    return format(new Date(date), 'd MMMM yyyy, HH:mm', { locale: uk })
 }
 
 const APPOINTMENT_CONFLICT_MESSAGES = {
-    psycho: 'You already have an appointment that overlaps this time. Choose another time.',
-    client: 'This client already has an appointment that overlaps this time. Choose another time.',
+    psycho: 'У вас уже є сесія, що перетинається за часом. Оберіть інший час.',
+    client: 'У цього клієнта вже є сесія, що перетинається за часом. Оберіть інший час.',
 } as const
 
 export function getAppointmentConflictMessage(err: unknown): string | null {
@@ -29,27 +54,48 @@ export function getAppointmentConflictMessage(err: unknown): string | null {
     if (participant === 'psycho' || participant === 'client') {
         return APPOINTMENT_CONFLICT_MESSAGES[participant]
     }
-    return 'An appointment overlaps this time. Choose another time.'
+    return 'Сесія перетинається за часом. Оберіть інший час.'
 }
 
 type AppointmentTimeRange = Pick<Appointment, 'startTime' | 'endTime'>
 
 export function formatAppointmentTimeRange(a: AppointmentTimeRange): string {
-    return `${format(new Date(a.startTime), 'HH:mm')} – ${format(new Date(a.endTime), 'HH:mm')}`
+    return `${formatTime(a.startTime)} – ${formatTime(a.endTime)}`
 }
 
 export function formatAppointmentDateTimeRange(a: AppointmentTimeRange): string {
-    return `${format(new Date(a.startTime), 'PPp')} — ${format(new Date(a.endTime), 'p')}`
+    return `${formatAppDate(a.startTime)} – ${formatTime(a.endTime)}`
+}
+
+export const APPOINTMENT_STATUS_LABELS: Record<Appointment['status'], string> = {
+    upcoming: 'майбутня',
+    active: 'активна',
+    past: 'минула',
+    warning: 'попередження',
+    missed: 'пропущена',
 }
 
 export const getAttachmentTypeLabel = (type: string) => {
     switch (type) {
         case 'note':
-            return 'Note'
+            return 'Нотатка'
         case 'recommendation':
-            return 'Recommendation'
+            return 'Рекомендація'
         case 'impression':
-            return 'Impression'
+            return 'Враження'
+        default:
+            return type
+    }
+}
+
+export const getAttachmentTypeAccusative = (type: string) => {
+    switch (type) {
+        case 'note':
+            return 'нотатку'
+        case 'recommendation':
+            return 'рекомендацію'
+        case 'impression':
+            return 'враження'
         default:
             return type
     }

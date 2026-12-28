@@ -25,7 +25,7 @@ export function ImagePreview({ src, alt, className = '' }: ImagePreviewProps) {
                         window.open(url, '_blank')
                     }}
                 >
-                    View Full Size
+                    Переглянути в повному розмірі
                 </Button>
             </div>
         </div>

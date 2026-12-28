@@ -54,7 +54,7 @@ export function useAttachmentFiles({
 
     const requestVoiceRecordingSlot = (): boolean => {
         if (voiceFiles.length >= MAX_VOICE_FILES) {
-            onError('voiceFiles', `Maximum ${MAX_VOICE_FILES} voice recordings allowed`)
+            onError('voiceFiles', `Максимум голосових записів: ${MAX_VOICE_FILES}`)
             return false
         }
         return true
@@ -66,7 +66,7 @@ export function useAttachmentFiles({
 
     const addImageFiles = (files: File[]) => {
         if (files.length + imageFiles.length > MAX_IMAGE_FILES) {
-            onError('imageFiles', `Maximum ${MAX_IMAGE_FILES} images allowed`)
+            onError('imageFiles', `Максимум зображень: ${MAX_IMAGE_FILES}`)
             return
         }
         setImageFiles((prev) => [...prev, ...files])
@@ -74,7 +74,7 @@ export function useAttachmentFiles({
 
     const addLibraryImage = (image: AssociativeImage) => {
         if (imageFiles.length >= MAX_IMAGE_FILES) {
-            onError('imageFiles', `Maximum ${MAX_IMAGE_FILES} images allowed`)
+            onError('imageFiles', `Максимум зображень: ${MAX_IMAGE_FILES}`)
             return
         }
         if (imageFiles.some((f) => isAttachmentFile(f) && f.id === image.fileId)) return

@@ -25,8 +25,8 @@ function Command({ className, ...props }: React.ComponentProps<typeof CommandPri
 }
 
 function CommandDialog({
-    title = 'Command Palette',
-    description = 'Search for a command to run...',
+    title = 'Палітра команд',
+    description = 'Знайдіть команду для виконання...',
     children,
     ...props
 }: React.ComponentProps<typeof Dialog> & {

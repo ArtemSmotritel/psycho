@@ -83,14 +83,13 @@ export function SessionForm({
                 <DialogContent className="sm:max-w-[425px]">
                     <DialogHeader>
                         <DialogTitle>
-                            {title ??
-                                (mode === 'add' ? 'Schedule New Appointment' : 'Edit Appointment')}
+                            {title ?? (mode === 'add' ? 'Нова сесія' : 'Редагувати сесію')}
                         </DialogTitle>
                         <DialogDescription>
                             {description ??
                                 (mode === 'add'
-                                    ? 'Schedule a new appointment with your client'
-                                    : 'Update appointment details')}
+                                    ? 'Заплануйте нову сесію з вашим клієнтом'
+                                    : 'Оновіть дані сесії')}
                         </DialogDescription>
                     </DialogHeader>
                     <Form {...form}>
@@ -98,7 +97,7 @@ export function SessionForm({
                             <SessionDateTimePicker
                                 control={form.control}
                                 name="startTime"
-                                label="Start Time"
+                                label="Початок"
                                 onValueChange={(start) =>
                                     form.setValue(
                                         'endTime',
@@ -110,7 +109,7 @@ export function SessionForm({
                             <SessionDateTimePicker
                                 control={form.control}
                                 name="endTime"
-                                label="End Time"
+                                label="Кінець"
                             />
                             <SessionClientSelector
                                 form={form}
@@ -129,15 +128,15 @@ export function SessionForm({
                                     variant="outline"
                                     onClick={() => setOpen(false)}
                                 >
-                                    {cancelLabel ?? 'Cancel'}
+                                    {cancelLabel ?? 'Скасувати'}
                                 </Button>
                                 <Button type="submit" disabled={isLoading}>
                                     {isLoading
-                                        ? 'Saving…'
+                                        ? 'Збереження…'
                                         : (submitLabel ??
                                           (mode === 'add'
-                                              ? 'Schedule Appointment'
-                                              : 'Save Changes'))}
+                                              ? 'Запланувати сесію'
+                                              : 'Зберегти зміни'))}
                                 </Button>
                             </div>
                         </form>

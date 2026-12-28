@@ -6,8 +6,7 @@ import { PageContainer } from '~/components/common/PageContainer'
 import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert'
 import { ActionsSection, ActionItem } from '~/components/ActionsSection'
 import { useCurrentClientAppointment } from '~/hooks/useCurrentClientAppointment'
-import { format } from 'date-fns'
-import { formatAppointmentTimeRange } from '~/utils/utils'
+import { formatAppointmentTimeRange, formatDate } from '~/utils/utils'
 import { recommendationService } from '~/services/recommendation.service'
 import { attachmentService, getCreateAttachmentErrorMessage } from '~/services/attachment.service'
 import { resolveAttachmentFileIds } from '~/services/file.service'
@@ -57,7 +56,7 @@ export default function ClientAppointmentDetail() {
             toast.error(
                 getCreateAttachmentErrorMessage(
                     err,
-                    'Failed to submit impression. Please try again.',
+                    'Не вдалося надіслати враження. Спробуйте ще раз.',
                 ),
             )
         }
@@ -80,7 +79,7 @@ export default function ClientAppointmentDetail() {
             })
             .catch((err) => {
                 logIfNotProd('[appointment-detail] failed to load attachments', err)
-                toast.error('Failed to load appointment details.')
+                toast.error('Не вдалося завантажити дані сесії.')
             })
             .finally(() => {
                 setIsLoadingImpressions(false)
@@ -91,8 +90,8 @@ export default function ClientAppointmentDetail() {
     if (isLoading) {
         return (
             <PageContainer>
-                <AppPageHeader text="Appointment" linkTo={routes.client.appointments} />
-                <Loading text="Loading appointment..." />
+                <AppPageHeader text="Сесія" linkTo={routes.client.appointments} />
+                <Loading text="Завантаження сесії..." />
             </PageContainer>
         )
     }
@@ -100,17 +99,17 @@ export default function ClientAppointmentDetail() {
     if (!appointmentId || !appointment) {
         return (
             <PageContainer>
-                <AppPageHeader text="Appointment" linkTo={routes.client.appointments} />
-                <NotFound title="Appointment not found." />
+                <AppPageHeader text="Сесія" linkTo={routes.client.appointments} />
+                <NotFound title="Сесію не знайдено." />
             </PageContainer>
         )
     }
 
     if (appointment.status === 'past' || appointment.status === 'missed') {
-        const pastFormattedDate = format(new Date(appointment.startTime), 'PPP')
+        const pastFormattedDate = formatDate(appointment.startTime)
         return (
             <PageContainer>
-                <AppPageHeader text="Appointment" linkTo={routes.client.appointments} />
+                <AppPageHeader text="Сесія" linkTo={routes.client.appointments} />
                 <div className="flex items-center gap-2 mb-1">
                     <h2 className="text-xl font-semibold">{pastFormattedDate}</h2>
                     <AppointmentStatusBadge status={appointment.status} />
@@ -134,7 +133,9 @@ export default function ClientAppointmentDetail() {
                                 {appointment.googleMeetLink}
                             </Link>
                         ) : (
-                            <p className="text-sm text-muted-foreground">No Google Meet link</p>
+                            <p className="text-sm text-muted-foreground">
+                                Посилання Google Meet немає
+                            </p>
                         )}
                     </AlertDescription>
                 </Alert>
@@ -143,7 +144,7 @@ export default function ClientAppointmentDetail() {
 
                 <div className="mt-6 space-y-4">
                     <AttachmentListHeader
-                        title="My Impressions"
+                        title="Мої враження"
                         count={impressions.length}
                         limit={ATTACHMENT_LIMITS.impression}
                         action={
@@ -154,8 +155,8 @@ export default function ClientAppointmentDetail() {
                                     <LimitedAddButton
                                         count={impressions.length}
                                         limit={ATTACHMENT_LIMITS.impression}
-                                        label="Add Impression"
-                                        tooltipNoun="impressions"
+                                        label="Додати враження"
+                                        tooltipNoun="вражень"
                                     />
                                 }
                                 onSubmit={handleCreateImpression}
@@ -165,8 +166,8 @@ export default function ClientAppointmentDetail() {
                     <AttachmentList
                         items={impressions}
                         isLoading={isLoadingImpressions}
-                        loadingText="Loading impressions..."
-                        emptyMessage="No impressions yet."
+                        loadingText="Завантаження вражень..."
+                        emptyMessage="Вражень поки немає."
                         renderItem={(impression) => (
                             <AttachmentListItem
                                 attachment={impression}
@@ -190,12 +191,12 @@ export default function ClientAppointmentDetail() {
                     />
                 </div>
                 <div className="mt-6 space-y-4">
-                    <AttachmentListHeader title="Recommendations" />
+                    <AttachmentListHeader title="Рекомендації" />
                     <AttachmentList
                         items={recommendations}
                         isLoading={isLoadingRecommendations}
-                        loadingText="Loading recommendations..."
-                        emptyMessage="No recommendations yet."
+                        loadingText="Завантаження рекомендацій..."
+                        emptyMessage="Рекомендацій поки немає."
                         renderItem={(recommendation) => (
                             <AttachmentListItem
                                 attachment={recommendation}
@@ -221,7 +222,7 @@ export default function ClientAppointmentDetail() {
                                                 )
                                                 setRecommendations(res.data.recommendations)
                                             } catch {
-                                                toast.error('Failed to update. Please try again.')
+                                                toast.error('Не вдалося оновити. Спробуйте ще раз.')
                                             }
                                         }}
                                         onSubmitComment={async (id, comment) => {
@@ -238,7 +239,7 @@ export default function ClientAppointmentDetail() {
                                                 setRecommendations(res.data.recommendations)
                                             } catch {
                                                 toast.error(
-                                                    'Failed to submit comment. Please try again.',
+                                                    'Не вдалося надіслати коментар. Спробуйте ще раз.',
                                                 )
                                             }
                                         }}
@@ -257,11 +258,11 @@ export default function ClientAppointmentDetail() {
     }
 
     // upcoming
-    const formattedDate = format(new Date(appointment.startTime), 'PPP')
+    const formattedDate = formatDate(appointment.startTime)
 
     return (
         <PageContainer>
-            <AppPageHeader text="Appointment" linkTo={routes.client.appointments} />
+            <AppPageHeader text="Сесія" linkTo={routes.client.appointments} />
             <div className="flex items-center gap-2 mb-1">
                 <h2 className="text-xl font-semibold">{formattedDate}</h2>
                 <AppointmentStatusBadge status={appointment.status} />
@@ -283,16 +284,16 @@ export default function ClientAppointmentDetail() {
                             {appointment.googleMeetLink}
                         </Link>
                     ) : (
-                        <p className="text-sm text-muted-foreground">No Google Meet link</p>
+                        <p className="text-sm text-muted-foreground">Посилання Google Meet немає</p>
                     )}
                 </AlertDescription>
             </Alert>
 
             {appointment.googleMeetLink && (
-                <ActionsSection title="Actions">
+                <ActionsSection title="Дії">
                     <ActionItem
                         icon={<LogIn className="h-6" />}
-                        label="Join Call"
+                        label="Приєднатися до дзвінка"
                         href={appointment.googleMeetLink}
                     />
                 </ActionsSection>

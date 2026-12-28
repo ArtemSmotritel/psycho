@@ -10,7 +10,7 @@ export default function ClientLayout() {
     return (
         <PageContainer className="w-full h-full flex flex-col">
             <AppPageHeader
-                text={`Profile: ${client?.name}`}
+                text={`Профіль: ${client?.name}`}
                 linkTo={routes.psycho.client(client?.id ?? '')}
             />
             <div className="flex-1 min-h-0 flex flex-col">

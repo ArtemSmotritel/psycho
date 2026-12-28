@@ -19,13 +19,17 @@ export class AppError extends HTTPException {
 }
 
 export class UnauthorizedError extends AppError {
-    constructor(message = 'Unauthorized', code = 'Unauthorized', details?: AppErrorDetails) {
+    constructor(
+        message = 'Потрібна автентифікація',
+        code = 'Unauthorized',
+        details?: AppErrorDetails,
+    ) {
         super(401, code, message, details)
     }
 }
 
 export class NotFoundError extends AppError {
-    constructor(message = 'Not found', code = 'NotFound', details?: AppErrorDetails) {
+    constructor(message = 'Не знайдено', code = 'NotFound', details?: AppErrorDetails) {
         super(404, code, message, details)
     }
 }
@@ -37,7 +41,7 @@ export class BadRequestError extends AppError {
 }
 
 export class ForbiddenError extends AppError {
-    constructor(message = 'Forbidden', code = 'Forbidden', details?: AppErrorDetails) {
+    constructor(message = 'Доступ заборонено', code = 'Forbidden', details?: AppErrorDetails) {
         super(403, code, message, details)
     }
 }

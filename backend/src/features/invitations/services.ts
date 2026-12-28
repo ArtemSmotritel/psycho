@@ -28,12 +28,12 @@ export const InvitationsService = {
 
         const existingUserId = await UsersRepo.findIdByEmail(normalizedEmail)
         if (existingUserId === psychoId) {
-            throw new BadRequestError('You cannot add yourself as a client.', 'SelfLinkNotAllowed')
+            throw new BadRequestError('Ви не можете додати себе як клієнта.', 'SelfLinkNotAllowed')
         }
         if (existingUserId) {
             const alreadyLinked = await ClientsRepo.isLinkedToPsycho(existingUserId, psychoId)
             if (alreadyLinked) {
-                throw new BadRequestError('This person is already your client.', 'AlreadyLinked')
+                throw new BadRequestError('Ця особа вже є вашим клієнтом.', 'AlreadyLinked')
             }
         }
 
@@ -57,10 +57,13 @@ export const InvitationsService = {
     async deleteForPsycho(psychoId: string, invitationId: string): Promise<void> {
         const invitation = await InvitationsRepo.findById(invitationId)
         if (!invitation || invitation.psychologistId !== psychoId) {
-            throw new NotFoundError('Invitation not found.')
+            throw new NotFoundError('Запрошення не знайдено.')
         }
         if (invitation.status !== 'pending') {
-            throw new BadRequestError('Only pending invitations can be deleted.', 'InvalidStatus')
+            throw new BadRequestError(
+                'Видалити можна лише запрошення, що очікують.',
+                'InvalidStatus',
+            )
         }
         await InvitationsRepo.deleteById(invitationId)
     },
@@ -74,36 +77,30 @@ export const InvitationsService = {
 
         const invitation = await InvitationsRepo.findByToken(token)
         if (!invitation) {
-            throw new NotFoundError('Invitation not found.')
+            throw new NotFoundError('Запрошення не знайдено.')
         }
 
         if (invitation.status === 'accepted') {
-            throw new BadRequestError(
-                'This invitation has already been accepted.',
-                'AlreadyAccepted',
-            )
+            throw new BadRequestError('Це запрошення вже прийнято.', 'AlreadyAccepted')
         }
 
         if (invitation.invitedEmail.toLowerCase() !== normalizedEmail) {
             throw new BadRequestError(
-                'Please sign in with the email this invitation was sent to.',
+                'Увійдіть з електронною поштою, на яку надіслано це запрошення.',
                 'EmailMismatch',
             )
         }
 
         if (userId === invitation.psychologistId) {
             throw new BadRequestError(
-                'You cannot accept your own invitation.',
+                'Ви не можете прийняти власне запрошення.',
                 'SelfLinkNotAllowed',
             )
         }
 
         const alreadyLinked = await ClientsRepo.isLinkedToPsycho(userId, invitation.psychologistId)
         if (alreadyLinked) {
-            throw new BadRequestError(
-                'You are already connected to this psychologist.',
-                'AlreadyLinked',
-            )
+            throw new BadRequestError('Ви вже повʼязані з цим психологом.', 'AlreadyLinked')
         }
 
         await db.begin(async (tx) => {

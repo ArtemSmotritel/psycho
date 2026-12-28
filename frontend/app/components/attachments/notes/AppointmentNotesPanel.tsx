@@ -30,7 +30,7 @@ export function AppointmentNotesPanel({ clientId, appointmentId }: AppointmentNo
                 .listForPsycho(clientId, appointmentId, 'note')
                 .then((res) => res.data.notes),
         [clientId, appointmentId],
-        { initial: [], errorMessage: 'Failed to load notes.' },
+        { initial: [], errorMessage: 'Не вдалося завантажити нотатки.' },
     )
     const notes = data ?? []
 
@@ -45,10 +45,10 @@ export function AppointmentNotesPanel({ clientId, appointmentId }: AppointmentNo
                 audioFileIds,
                 imageFileIds,
             })
-            toast.success('Note created.')
+            toast.success('Нотатку створено.')
             await fetchNotes()
         } catch (err) {
-            toast.error(getCreateAttachmentErrorMessage(err, 'Failed to create note.'))
+            toast.error(getCreateAttachmentErrorMessage(err, 'Не вдалося створити нотатку.'))
         }
     }
 
@@ -61,7 +61,7 @@ export function AppointmentNotesPanel({ clientId, appointmentId }: AppointmentNo
     return (
         <div className="space-y-4">
             <AttachmentListHeader
-                title="Notes"
+                title="Нотатки"
                 count={notes.length}
                 limit={noteLimit}
                 action={
@@ -72,8 +72,8 @@ export function AppointmentNotesPanel({ clientId, appointmentId }: AppointmentNo
                             <LimitedAddButton
                                 count={notes.length}
                                 limit={noteLimit}
-                                label="Add Note"
-                                tooltipNoun="notes"
+                                label="Додати нотатку"
+                                tooltipNoun="нотаток"
                             />
                         }
                         onSubmit={handleCreate}
@@ -85,8 +85,8 @@ export function AppointmentNotesPanel({ clientId, appointmentId }: AppointmentNo
             <AttachmentList
                 items={notes}
                 isLoading={isLoading}
-                loadingText="Loading notes..."
-                emptyMessage="No notes yet."
+                loadingText="Завантаження нотаток..."
+                emptyMessage="Нотаток поки немає."
                 renderItem={(note) => (
                     <AttachmentListItem
                         attachment={note}

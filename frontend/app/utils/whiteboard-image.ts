@@ -12,7 +12,7 @@ const PNG_TYPE = 'image/png'
 
 export class ImageTooLargeError extends Error {
     constructor() {
-        super('The image is too large for the whiteboard.')
+        super('Зображення завелике для дошки.')
         this.name = 'ImageTooLargeError'
     }
 }
@@ -68,7 +68,7 @@ function loadImage(blob: Blob): Promise<HTMLImageElement> {
         }
         img.onerror = () => {
             URL.revokeObjectURL(url)
-            reject(new Error('The image could not be decoded.'))
+            reject(new Error('Не вдалося декодувати зображення.'))
         }
         img.src = url
     })
@@ -79,7 +79,7 @@ function redraw(img: HTMLImageElement, width: number, height: number, type: stri
     canvas.width = width
     canvas.height = height
     const ctx = canvas.getContext('2d')
-    if (!ctx) return Promise.reject(new Error('The canvas is not available.'))
+    if (!ctx) return Promise.reject(new Error('Полотно недоступне.'))
     // A JPEG has no transparency. Transparent pixels would turn black.
     if (type === JPEG_TYPE) {
         ctx.fillStyle = '#ffffff'
@@ -89,7 +89,7 @@ function redraw(img: HTMLImageElement, width: number, height: number, type: stri
     return new Promise((resolve, reject) => {
         canvas.toBlob(
             (result) =>
-                result ? resolve(result) : reject(new Error('The image was not encoded.')),
+                result ? resolve(result) : reject(new Error('Не вдалося закодувати зображення.')),
             type,
             JPEG_QUALITY,
         )

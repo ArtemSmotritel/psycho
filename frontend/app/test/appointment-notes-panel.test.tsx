@@ -95,14 +95,14 @@ describe('AppointmentNotesPanel', () => {
         // Body text rendered by AttachmentListItem.
         expect(screen.getByText('Client opened up about ...')).toBeInTheDocument()
 
-        const openLink = screen.getByRole('link', { name: /open/i })
+        const openLink = screen.getByRole('link', { name: /відкрити/i })
         expect(openLink).toHaveAttribute(
             'href',
             '/psycho/clients/client-001/appointments/apt-001/attachment/note-001',
         )
-        expect(screen.getByRole('button', { name: /^edit$/i })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /^редагувати$/i })).toBeInTheDocument()
         // Delete trigger comes from ConfirmDeleteButton's default (a destructive button).
-        expect(screen.getByTestId('confirm-Delete Note')).toBeInTheDocument()
+        expect(screen.getByTestId('confirm-Видалити нотатку?')).toBeInTheDocument()
     })
 
     it('refetches notes after a successful edit via EditAttachmentButton', async () => {
@@ -117,11 +117,11 @@ describe('AppointmentNotesPanel', () => {
         })
 
         const callsBefore = mockListForPsycho.mock.calls.length
-        await user.click(screen.getByRole('button', { name: /^edit$/i }))
+        await user.click(screen.getByRole('button', { name: /^редагувати$/i }))
         await waitFor(() => {
             expect(screen.getByDisplayValue('Session insight')).toBeInTheDocument()
         })
-        await user.click(screen.getByRole('button', { name: /save note/i }))
+        await user.click(screen.getByRole('button', { name: /зберегти нотатку/i }))
 
         await waitFor(() => {
             expect(mockUpdateForPsycho).toHaveBeenCalled()
@@ -143,7 +143,7 @@ describe('AppointmentNotesPanel', () => {
         })
 
         const callsBefore = mockListForPsycho.mock.calls.length
-        await user.click(screen.getByTestId('confirm-Delete Note'))
+        await user.click(screen.getByTestId('confirm-Видалити нотатку?'))
 
         await waitFor(() => {
             expect(mockDeleteForPsycho).toHaveBeenCalledWith('client-001', 'apt-001', 'note-001')
@@ -159,7 +159,7 @@ describe('AppointmentNotesPanel', () => {
         renderPanel()
 
         await waitFor(() => {
-            expect(screen.getByText('No notes yet.')).toBeInTheDocument()
+            expect(screen.getByText('Нотаток поки немає.')).toBeInTheDocument()
         })
     })
 
@@ -173,7 +173,7 @@ describe('AppointmentNotesPanel', () => {
 
         renderPanel()
 
-        expect(screen.getByText('Loading notes...')).toBeInTheDocument()
+        expect(screen.getByText('Завантаження нотаток...')).toBeInTheDocument()
 
         resolveList({ data: { notes: [sampleNote] } })
 

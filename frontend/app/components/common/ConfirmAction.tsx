@@ -25,8 +25,8 @@ export function ConfirmAction({
     trigger,
     title,
     description,
-    confirmText = 'Continue',
-    cancelText = 'Cancel',
+    confirmText = 'Продовжити',
+    cancelText = 'Скасувати',
     onConfirm,
     onCancel,
 }: ConfirmActionProps) {

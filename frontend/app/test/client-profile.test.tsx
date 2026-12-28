@@ -78,14 +78,14 @@ describe('ClientProfile — Remove client action', () => {
         vi.mocked(toast.error).mockReset?.()
     })
 
-    it('renders a "Remove client" button', () => {
+    it('renders a "Видалити клієнта" button', () => {
         renderWithRouter()
-        expect(screen.getByRole('button', { name: /remove client/i })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /видалити клієнта/i })).toBeInTheDocument()
     })
 
-    it('clicking "Remove client" opens a confirmation dialog', async () => {
+    it('clicking "Видалити клієнта" opens a confirmation dialog', async () => {
         renderWithRouter()
-        fireEvent.click(screen.getByRole('button', { name: /remove client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /видалити клієнта/i }))
         await waitFor(() => {
             expect(screen.getByRole('alertdialog')).toBeInTheDocument()
         })
@@ -93,22 +93,22 @@ describe('ClientProfile — Remove client action', () => {
 
     it('cancelling the dialog does not call clientService.remove', async () => {
         renderWithRouter()
-        fireEvent.click(screen.getByRole('button', { name: /remove client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /видалити клієнта/i }))
         await waitFor(() => {
             expect(screen.getByRole('alertdialog')).toBeInTheDocument()
         })
-        fireEvent.click(screen.getByRole('button', { name: /cancel/i }))
+        fireEvent.click(screen.getByRole('button', { name: /скасувати/i }))
         expect(mockRemove).not.toHaveBeenCalled()
     })
 
     it('confirming calls clientService.remove with the correct client id', async () => {
         mockRemove.mockResolvedValue({})
         renderWithRouter('client-123')
-        fireEvent.click(screen.getByRole('button', { name: /remove client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /видалити клієнта/i }))
         await waitFor(() => {
             expect(screen.getByRole('alertdialog')).toBeInTheDocument()
         })
-        fireEvent.click(screen.getByRole('button', { name: /^remove$/i }))
+        fireEvent.click(screen.getByRole('button', { name: /^видалити$/i }))
         await waitFor(() => {
             expect(mockRemove).toHaveBeenCalledWith('client-123')
         })
@@ -117,11 +117,11 @@ describe('ClientProfile — Remove client action', () => {
     it('navigates to the clients list on successful removal', async () => {
         mockRemove.mockResolvedValue({})
         renderWithRouter('client-123')
-        fireEvent.click(screen.getByRole('button', { name: /remove client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /видалити клієнта/i }))
         await waitFor(() => {
             expect(screen.getByRole('alertdialog')).toBeInTheDocument()
         })
-        fireEvent.click(screen.getByRole('button', { name: /^remove$/i }))
+        fireEvent.click(screen.getByRole('button', { name: /^видалити$/i }))
         await waitFor(() => {
             expect(mockNavigate).toHaveBeenCalledWith('/psycho/clients')
         })
@@ -130,11 +130,11 @@ describe('ClientProfile — Remove client action', () => {
     it('shows a toast on API error', async () => {
         mockRemove.mockRejectedValue(new Error('Network error'))
         renderWithRouter('client-123')
-        fireEvent.click(screen.getByRole('button', { name: /remove client/i }))
+        fireEvent.click(screen.getByRole('button', { name: /видалити клієнта/i }))
         await waitFor(() => {
             expect(screen.getByRole('alertdialog')).toBeInTheDocument()
         })
-        fireEvent.click(screen.getByRole('button', { name: /^remove$/i }))
+        fireEvent.click(screen.getByRole('button', { name: /^видалити$/i }))
         await waitFor(() => {
             expect(vi.mocked(toast.error)).toHaveBeenCalled()
         })

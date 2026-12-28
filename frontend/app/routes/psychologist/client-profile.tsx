@@ -41,7 +41,7 @@ export default function ClientProfile({ params }: ClientProfileProps) {
 
     const copyToClipboard = (text: string, label: string) => {
         navigator.clipboard.writeText(text)
-        toast.success(`${label} has been copied to your clipboard.`)
+        toast.success(`${label}: скопійовано в буфер обміну.`)
     }
 
     const handleRemoveClient = async () => {
@@ -49,7 +49,7 @@ export default function ClientProfile({ params }: ClientProfileProps) {
             await clientService.deleteForPsycho(client.id)
             navigate(routes.psycho.clients)
         } catch {
-            toast.error('Failed to remove client. Please try again.')
+            toast.error('Не вдалося видалити клієнта. Спробуйте ще раз.')
         }
     }
 
@@ -58,19 +58,19 @@ export default function ClientProfile({ params }: ClientProfileProps) {
             <div className="grid gap-4 md:grid-cols-3">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Account Information</CardTitle>
+                        <CardTitle>Дані облікового запису</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-4">
                             <div>
-                                <span className="font-medium">Username:</span>{' '}
+                                <span className="font-medium">Імʼя користувача:</span>{' '}
                                 {client.username ?? '-'}
                             </div>
                             <div>
-                                <span className="font-medium">Name:</span> {client.name}
+                                <span className="font-medium">Імʼя:</span> {client.name}
                             </div>
                             <div>
-                                <span className="font-medium">Registration Date:</span>{' '}
+                                <span className="font-medium">Дата реєстрації:</span>{' '}
                                 {formatAppDate(client.registrationDate)}
                             </div>
                         </div>
@@ -79,15 +79,15 @@ export default function ClientProfile({ params }: ClientProfileProps) {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Contact Information</CardTitle>
+                        <CardTitle>Контактні дані</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <ContactItem
                             icon={<Phone className="h-4 w-4 text-muted-foreground" />}
-                            label="Phone"
+                            label="Телефон"
                             value={client.phone}
                             type="phone"
-                            onCopy={() => copyToClipboard(client.phone ?? '', 'Phone number')}
+                            onCopy={() => copyToClipboard(client.phone ?? '', 'Номер телефону')}
                         />
 
                         <ContactItem
@@ -96,7 +96,7 @@ export default function ClientProfile({ params }: ClientProfileProps) {
                             value={client.telegram}
                             type="telegram"
                             onCopy={() =>
-                                copyToClipboard(client.telegram ?? '', 'Telegram username')
+                                copyToClipboard(client.telegram ?? '', 'Імʼя користувача Telegram')
                             }
                         />
 
@@ -106,48 +106,51 @@ export default function ClientProfile({ params }: ClientProfileProps) {
                             value={client.instagram}
                             type="instagram"
                             onCopy={() =>
-                                copyToClipboard(client.instagram ?? '', 'Instagram username')
+                                copyToClipboard(
+                                    client.instagram ?? '',
+                                    'Імʼя користувача Instagram',
+                                )
                             }
                         />
 
                         <ContactItem
                             icon={<Mail className="h-4 w-4 text-muted-foreground" />}
-                            label="Email"
+                            label="Електронна пошта"
                             value={client.email}
                             type="email"
-                            onCopy={() => copyToClipboard(client.email, 'Email address')}
+                            onCopy={() => copyToClipboard(client.email, 'Адреса електронної пошти')}
                         />
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Session Statistics</CardTitle>
+                        <CardTitle>Статистика сесій</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-4">
                             <div>
-                                <span className="font-medium">Total Sessions:</span>{' '}
+                                <span className="font-medium">Усього сесій:</span>{' '}
                                 {client.sessionsCount}
                             </div>
                             <div>
-                                <span className="font-medium">Last Session:</span>{' '}
+                                <span className="font-medium">Остання сесія:</span>{' '}
                                 {client.lastAppointment
                                     ? formatAppDate(client.lastAppointment.startTime)
                                     : '-'}
                             </div>
                             <div>
-                                <span className="font-medium">Next Session:</span>{' '}
+                                <span className="font-medium">Наступна сесія:</span>{' '}
                                 {client.nextAppointment
                                     ? formatAppDate(client.nextAppointment.startTime)
                                     : '-'}
                             </div>
                             <div>
-                                <span className="font-medium">Total Impressions:</span>{' '}
+                                <span className="font-medium">Усього вражень:</span>{' '}
                                 {client.impressionsCount}
                             </div>
                             <div>
-                                <span className="font-medium">Total Recommendations:</span>{' '}
+                                <span className="font-medium">Усього рекомендацій:</span>{' '}
                                 {client.recommendationsCount}
                             </div>
                         </div>
@@ -155,13 +158,13 @@ export default function ClientProfile({ params }: ClientProfileProps) {
                 </Card>
             </div>
 
-            <ActionsSection title="Actions">
+            <ActionsSection title="Дії">
                 <SessionForm
                     mode="add"
                     trigger={
                         <ActionItem
                             icon={<Calendar className="h-6 w-6" />}
-                            label="Schedule Session"
+                            label="Запланувати сесію"
                         />
                     }
                     initialData={{
@@ -176,14 +179,14 @@ export default function ClientProfile({ params }: ClientProfileProps) {
 
                 <ActionItem
                     icon={<TrendingUp className="h-6 w-6" />}
-                    label="View Progress"
+                    label="Переглянути прогрес"
                     to={routes.psycho.clientProgress(client.id)}
                 />
 
                 {client.lastAppointment && (
                     <ActionItem
                         icon={<ArrowLeft className="h-6 w-6" />}
-                        label="View Last Session"
+                        label="Переглянути останню сесію"
                         to={routes.psycho.appointment(client.id, client.lastAppointment.id)}
                         subtext={formatAppDate(client.lastAppointment.startTime)}
                     />
@@ -191,14 +194,14 @@ export default function ClientProfile({ params }: ClientProfileProps) {
 
                 <ActionItem
                     icon={<History className="h-6 w-6" />}
-                    label="View Session History"
+                    label="Переглянути історію сесій"
                     to={routes.psycho.clientAppointments(client.id)}
                 />
 
                 {client.nextAppointment && (
                     <ActionItem
                         icon={<ArrowRight className="h-6 w-6" />}
-                        label="View Next Session"
+                        label="Переглянути наступну сесію"
                         to={routes.psycho.appointment(client.id, client.nextAppointment.id)}
                         subtext={formatAppDate(client.nextAppointment.startTime)}
                     />
@@ -208,13 +211,13 @@ export default function ClientProfile({ params }: ClientProfileProps) {
                     trigger={
                         <ActionItem
                             icon={<UserMinus className="h-6 w-6" />}
-                            label="Remove client"
+                            label="Видалити клієнта"
                             variant="destructive"
                         />
                     }
-                    title="Remove client"
-                    description="This will remove the client from your list. All historical appointments, impressions, and recommendations will be preserved and remain accessible. No new appointments can be created after removal."
-                    confirmText="Remove"
+                    title="Видалити клієнта"
+                    description="Клієнта буде видалено з вашого списку. Усі минулі сесії, враження та рекомендації збережуться й залишаться доступними. Після видалення створювати нові сесії для клієнта не можна."
+                    confirmText="Видалити"
                     onConfirm={handleRemoveClient}
                 />
             </ActionsSection>

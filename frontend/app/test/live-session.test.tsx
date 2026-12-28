@@ -172,7 +172,7 @@ describe('LiveSession page', () => {
 
         renderLiveSession()
 
-        expect(screen.getByText(/loading appointment/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження сесії/i)).toBeInTheDocument()
     })
 
     it('renders time range and elapsed timer for active appointment', () => {
@@ -184,14 +184,14 @@ describe('LiveSession page', () => {
         renderLiveSession()
 
         // date-fns PPP format for 2026-04-01
-        expect(screen.getByText(/april 1(st)?, 2026/i)).toBeInTheDocument()
+        expect(screen.getByText(/1 квітня 2026/i)).toBeInTheDocument()
         // HH:mm range
         expect(screen.getByText(/\d{2}:\d{2} – \d{2}:\d{2}/)).toBeInTheDocument()
         // elapsed timer starts at 00:00
         expect(screen.getByText('00:00')).toBeInTheDocument()
     })
 
-    it('renders "Join Call" link when googleMeetLink is present', () => {
+    it('renders "Приєднатися до дзвінка" link when googleMeetLink is present', () => {
         mockUseCurrentAppointment = () => ({
             appointment: activeAppointment,
             isLoading: false,
@@ -199,10 +199,10 @@ describe('LiveSession page', () => {
 
         renderLiveSession()
 
-        expect(screen.getByText('Join Call')).toBeInTheDocument()
+        expect(screen.getByText('Приєднатися до дзвінка')).toBeInTheDocument()
     })
 
-    it('does not render "Join Call" when googleMeetLink is null', () => {
+    it('does not render "Приєднатися до дзвінка" when googleMeetLink is null', () => {
         mockUseCurrentAppointment = () => ({
             appointment: activeAppointmentNoMeet,
             isLoading: false,
@@ -210,7 +210,7 @@ describe('LiveSession page', () => {
 
         renderLiveSession()
 
-        expect(screen.queryByText('Join Call')).not.toBeInTheDocument()
+        expect(screen.queryByText('Приєднатися до дзвінка')).not.toBeInTheDocument()
     })
 
     it('calls appointmentService.end and navigates on confirm', async () => {
@@ -231,7 +231,7 @@ describe('LiveSession page', () => {
 
         await waitFor(() => {
             expect(mockEnd).toHaveBeenCalledWith('client-456', 'apt-001', null)
-            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Appointment ended.')
+            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Сесію завершено.')
             expect(mockNavigate).toHaveBeenCalledWith(
                 '/psycho/clients/client-456/appointments/apt-001',
             )
@@ -254,7 +254,7 @@ describe('LiveSession page', () => {
 
         await waitFor(() => {
             expect(vi.mocked(toast.error)).toHaveBeenCalledWith(
-                'Failed to end appointment. Please try again.',
+                'Не вдалося завершити сесію. Спробуйте ще раз.',
             )
         })
     })
@@ -264,8 +264,8 @@ describe('LiveSession page', () => {
 
         renderLiveSession()
 
-        expect(screen.getByText(/no active appointment found/i)).toBeInTheDocument()
-        expect(screen.getByText(/back to appointment/i)).toBeInTheDocument()
+        expect(screen.getByText(/активної сесії не знайдено/i)).toBeInTheDocument()
+        expect(screen.getByText(/назад до сесії/i)).toBeInTheDocument()
     })
 
     it('shows error fallback when appointment is not active (upcoming)', () => {
@@ -276,7 +276,7 @@ describe('LiveSession page', () => {
 
         renderLiveSession()
 
-        expect(screen.getByText(/no active appointment found/i)).toBeInTheDocument()
+        expect(screen.getByText(/активної сесії не знайдено/i)).toBeInTheDocument()
     })
 
     it('calls exportToBlob and passes base64 data URL to appointmentService.end when API instance is available', async () => {
@@ -421,9 +421,7 @@ describe('LiveSession page', () => {
             })
 
             await waitFor(() => {
-                expect(toast.warning).toHaveBeenCalledWith(
-                    'The whiteboard snapshot could not be saved.',
-                )
+                expect(toast.warning).toHaveBeenCalledWith('Не вдалося зберегти знімок дошки.')
                 expect(mockEnd).toHaveBeenCalledWith('client-456', 'apt-001', null)
             })
         })

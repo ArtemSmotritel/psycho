@@ -12,7 +12,7 @@ import { useResource } from '~/hooks/useResource'
 import { dashboardService } from '~/services/dashboard.service'
 import { recommendationService } from '~/services/recommendation.service'
 import { routes } from '~/lib/routes'
-import { formatAppointmentDateTimeRange } from '~/utils/utils'
+import { APPOINTMENT_STATUS_LABELS, formatAppointmentDateTimeRange } from '~/utils/utils'
 import type { ClientDashboardData } from '~/models/dashboard'
 
 export default function ClientDashboard() {
@@ -24,13 +24,13 @@ export default function ClientDashboard() {
     } = useResource<ClientDashboardData>(
         () => dashboardService.getDashboardForClient().then((res) => res.data),
         [],
-        { errorMessage: 'Failed to load dashboard data.' },
+        { errorMessage: 'Не вдалося завантажити дані панелі керування.' },
     )
 
     if (isLoading) {
         return (
             <PageContainer>
-                <AppPageHeader text="Dashboard" />
+                <AppPageHeader text="Панель керування" />
                 <Loading />
             </PageContainer>
         )
@@ -39,7 +39,7 @@ export default function ClientDashboard() {
     if (error) {
         return (
             <PageContainer>
-                <AppPageHeader text="Dashboard" />
+                <AppPageHeader text="Панель керування" />
                 <p className="text-destructive">{error}</p>
             </PageContainer>
         )
@@ -59,7 +59,7 @@ export default function ClientDashboard() {
                 await recommendationService.reactForClient(appointmentId, attachmentId, { done })
                 await fetchDashboard()
             } catch {
-                toast.error('Failed to update recommendation. Please try again.')
+                toast.error('Не вдалося оновити рекомендацію. Спробуйте ще раз.')
             }
         }
 
@@ -69,17 +69,17 @@ export default function ClientDashboard() {
                 await recommendationService.reactForClient(appointmentId, attachmentId, { comment })
                 await fetchDashboard()
             } catch {
-                toast.error('Failed to submit comment. Please try again.')
+                toast.error('Не вдалося надіслати коментар. Спробуйте ще раз.')
             }
         }
 
     return (
         <PageContainer>
-            <AppPageHeader text="Dashboard" />
+            <AppPageHeader text="Панель керування" />
 
             {activeAppointment !== null && (
                 <div className="mb-6 rounded-lg border border-primary bg-primary/5 p-4">
-                    <p className="text-sm font-medium text-muted-foreground">Active Appointment</p>
+                    <p className="text-sm font-medium text-muted-foreground">Активна сесія</p>
                     <p className="mt-1 text-lg font-semibold">{activeAppointment.psychoName}</p>
                     <p className="text-sm text-muted-foreground">
                         {formatAppointmentDateTimeRange(activeAppointment)}
@@ -88,7 +88,7 @@ export default function ClientDashboard() {
                         to={routes.client.appointmentLive(activeAppointment.id)}
                         className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-2"
                     >
-                        Join now
+                        Приєднатися
                     </Link>
                 </div>
             )}
@@ -97,11 +97,11 @@ export default function ClientDashboard() {
                 {/* My Psychologists */}
                 <Card>
                     <CardHeader>
-                        <CardTitle>My Psychologists</CardTitle>
+                        <CardTitle>Мої психологи</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {psychologists.length === 0 ? (
-                            <EmptyMessage title="No psychologists linked" />
+                            <EmptyMessage title="Психологів не привʼязано" />
                         ) : (
                             <div className="space-y-3">
                                 {psychologists.map((p) => (
@@ -133,23 +133,25 @@ export default function ClientDashboard() {
                 {/* Next Appointment */}
                 <Card>
                     <CardHeader>
-                        <CardTitle>Next Appointment</CardTitle>
+                        <CardTitle>Наступна сесія</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {nextAppointment === null ? (
-                            <EmptyMessage title="No upcoming appointments" />
+                            <EmptyMessage title="Майбутніх сесій немає" />
                         ) : (
                             <div className="space-y-2">
                                 <p className="text-sm text-muted-foreground">
                                     {formatAppointmentDateTimeRange(nextAppointment)}
                                 </p>
                                 <p className="font-medium">{nextAppointment.psychoName}</p>
-                                <p className="text-sm capitalize">{nextAppointment.status}</p>
+                                <p className="text-sm capitalize">
+                                    {APPOINTMENT_STATUS_LABELS[nextAppointment.status]}
+                                </p>
                                 <Link
                                     to={routes.client.appointment(nextAppointment.id)}
                                     className="text-sm underline"
                                 >
-                                    View appointment
+                                    Переглянути сесію
                                 </Link>
                             </div>
                         )}
@@ -159,12 +161,12 @@ export default function ClientDashboard() {
                 {/* Pending Recommendations */}
                 <Card>
                     <CardHeader>
-                        <CardTitle>Pending Recommendations</CardTitle>
+                        <CardTitle>Рекомендації, що очікують</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <AttachmentList
                             items={pendingRecommendations}
-                            emptyMessage="No pending recommendations"
+                            emptyMessage="Рекомендацій, що очікують, немає"
                             renderItem={(rec) => (
                                 <AttachmentListItem
                                     attachment={rec}
@@ -189,24 +191,25 @@ export default function ClientDashboard() {
                 {/* Appointments Overview */}
                 <Card>
                     <CardHeader>
-                        <CardTitle>Appointments Overview</CardTitle>
+                        <CardTitle>Огляд сесій</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-1 mb-4">
                             <p className="text-sm">
-                                <span className="font-medium">Upcoming:</span>{' '}
+                                <span className="font-medium">Майбутні:</span>{' '}
                                 {appointmentCounts.upcoming}
                             </p>
                             <p className="text-sm">
-                                <span className="font-medium">Active:</span>{' '}
+                                <span className="font-medium">Активні:</span>{' '}
                                 {appointmentCounts.active}
                             </p>
                             <p className="text-sm">
-                                <span className="font-medium">Past:</span> {appointmentCounts.past}
+                                <span className="font-medium">Минулі:</span>{' '}
+                                {appointmentCounts.past}
                             </p>
                         </div>
                         <Link to={routes.client.appointments} className="text-sm underline">
-                            View all appointments
+                            Переглянути всі сесії
                         </Link>
                     </CardContent>
                 </Card>

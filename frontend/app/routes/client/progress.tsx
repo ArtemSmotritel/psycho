@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { format } from 'date-fns'
+import { formatShortDate } from '~/utils/utils'
 import {
     Select,
     SelectContent,
@@ -87,7 +87,7 @@ interface SessionColumnProps {
 }
 
 function SessionColumn({ session, expanded, onToggle, enterDelayMs }: SessionColumnProps) {
-    const dateStr = format(new Date(session.startTime), 'MMM d, yyyy')
+    const dateStr = formatShortDate(session.startTime)
     const recs = session.recommendations
     const imps = session.impressions
     const mounted = useDelayedUnmount(expanded, COLLAPSE_DURATION_MS)
@@ -124,13 +124,13 @@ function SessionColumn({ session, expanded, onToggle, enterDelayMs }: SessionCol
                                 )}
                                 style={{ animationFillMode: closing ? 'forwards' : 'backwards' }}
                             >
-                                No recommendations
+                                Немає рекомендацій
                             </span>
                         ) : (
                             recs.map((rec, i) => (
                                 <AttachmentNode
                                     key={rec.id}
-                                    label={attachmentLabel(rec, 'Recommendation')}
+                                    label={attachmentLabel(rec, 'Рекомендація')}
                                     to={routes.client.appointment(session.id)}
                                     direction="up"
                                     delayMs={i * 60}
@@ -190,13 +190,13 @@ function SessionColumn({ session, expanded, onToggle, enterDelayMs }: SessionCol
                                 )}
                                 style={{ animationFillMode: closing ? 'forwards' : 'backwards' }}
                             >
-                                No impressions
+                                Немає вражень
                             </span>
                         ) : (
                             imps.map((imp, i) => (
                                 <AttachmentNode
                                     key={imp.id}
-                                    label={attachmentLabel(imp, 'Impression')}
+                                    label={attachmentLabel(imp, 'Враження')}
                                     to={routes.client.appointment(session.id)}
                                     direction="down"
                                     delayMs={i * 60}
@@ -235,8 +235,8 @@ function Timeline({ sessions }: TimelineProps) {
     if (sessions.length === 0) {
         return (
             <EmptyMessage
-                title="No completed sessions yet"
-                description="Once you complete a session, it will appear here."
+                title="Завершених сесій поки немає"
+                description="Після завершення сесії вона зʼявиться тут."
             />
         )
     }
@@ -286,7 +286,7 @@ export default function ClientProgress() {
                 }
             })
             .catch(() => {
-                setError('Failed to load psychologists.')
+                setError('Не вдалося завантажити психологів.')
             })
             .finally(() => {
                 setIsLoadingPsychos(false)
@@ -306,7 +306,7 @@ export default function ClientProgress() {
                 setSessions(res.data.sessions)
             })
             .catch(() => {
-                setError('Failed to load progress.')
+                setError('Не вдалося завантажити прогрес.')
             })
             .finally(() => {
                 setIsLoadingSessions(false)
@@ -324,7 +324,7 @@ export default function ClientProgress() {
     if (isLoadingPsychos) {
         return (
             <PageContainer>
-                <AppPageHeader text="Progress" />
+                <AppPageHeader text="Прогрес" />
                 <Loading />
             </PageContainer>
         )
@@ -333,7 +333,7 @@ export default function ClientProgress() {
     if (error && psychologists.length === 0) {
         return (
             <PageContainer>
-                <AppPageHeader text="Progress" />
+                <AppPageHeader text="Прогрес" />
                 <p className="text-destructive">{error}</p>
             </PageContainer>
         )
@@ -342,10 +342,10 @@ export default function ClientProgress() {
     if (psychologists.length === 0) {
         return (
             <PageContainer>
-                <AppPageHeader text="Progress" />
+                <AppPageHeader text="Прогрес" />
                 <EmptyMessage
-                    title="No psychologists linked"
-                    description="Ask your psychologist to invite you to start tracking your progress."
+                    title="Психологів не привʼязано"
+                    description="Попросіть психолога запросити вас, щоб відстежувати свій прогрес."
                 />
             </PageContainer>
         )
@@ -353,16 +353,16 @@ export default function ClientProgress() {
 
     return (
         <PageContainer>
-            <AppPageHeader text="Progress" />
+            <AppPageHeader text="Прогрес" />
 
             <div className="mb-6 flex items-center gap-3">
-                <label className="text-sm font-medium">Psychologist:</label>
+                <label className="text-sm font-medium">Психолог:</label>
                 <Select
                     value={selectedPsychoId ?? ''}
                     onValueChange={(value) => setSelectedPsychoId(value)}
                 >
                     <SelectTrigger className="min-w-[240px]">
-                        <SelectValue placeholder="Select a psychologist" />
+                        <SelectValue placeholder="Оберіть психолога" />
                     </SelectTrigger>
                     <SelectContent>
                         {psychologists.map((p) => (
@@ -375,9 +375,9 @@ export default function ClientProgress() {
             </div>
 
             {!selectedPsychoId ? (
-                <EmptyMessage title="Select a psychologist to view your progress." />
+                <EmptyMessage title="Оберіть психолога, щоб переглянути свій прогрес." />
             ) : isLoadingSessions ? (
-                <p className="text-muted-foreground">Loading progress...</p>
+                <p className="text-muted-foreground">Завантаження прогресу...</p>
             ) : error ? (
                 <p className="text-destructive">{error}</p>
             ) : (

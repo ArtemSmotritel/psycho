@@ -11,7 +11,7 @@ const UPLOAD_DIR = './uploads'
 export const FilesService = {
     async uploadForUser(userId: string, file: File): Promise<UploadedFile> {
         if (file.size > MAX_UPLOAD_BYTES) {
-            throw new BadRequestError('File is too large.', 'FileTooLarge')
+            throw new BadRequestError('Файл завеликий.', 'FileTooLarge')
         }
 
         // The client-supplied MIME and filename extension are unreliable
@@ -22,7 +22,7 @@ export const FilesService = {
         const buf = new Uint8Array(await file.arrayBuffer())
         const detectedMime = sniffMime(buf)
         if (!detectedMime) {
-            throw new BadRequestError('Unsupported file type.', 'UnsupportedFileType')
+            throw new BadRequestError('Непідтримуваний тип файлу.', 'UnsupportedFileType')
         }
 
         const storedName = `${randomUUID()}${extensionForMime(detectedMime)}`

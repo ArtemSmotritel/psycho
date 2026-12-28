@@ -17,15 +17,15 @@ export default function ClientAttachmentDetail() {
     return (
         <PageContainer>
             <AppPageHeader
-                text="Attachment"
+                text="Вкладення"
                 linkTo={appointmentId ? routes.client.appointment(appointmentId) : undefined}
             />
             {isLoading ? (
                 <Loading />
             ) : !appointmentId ? (
-                <NotFound title="Appointment not found." />
+                <NotFound title="Сесію не знайдено." />
             ) : !attachment ? (
-                <NotFound title="Attachment not found." />
+                <NotFound title="Вкладення не знайдено." />
             ) : (
                 <AttachmentDetail
                     attachment={attachment}
@@ -38,7 +38,7 @@ export default function ClientAttachmentDetail() {
                         <Link to={routes.client.appointment(appointmentId)}>
                             <ActionItem
                                 icon={<ArrowRight className="h-6" />}
-                                label="Open Session"
+                                label="Відкрити сесію"
                             />
                         </Link>
                     }

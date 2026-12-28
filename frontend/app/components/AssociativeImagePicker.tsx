@@ -29,7 +29,7 @@ export function AssociativeImagePicker({ trigger, onSelect }: AssociativeImagePi
             <DialogTrigger asChild>{trigger}</DialogTrigger>
             <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-hidden flex flex-col">
                 <DialogHeader>
-                    <DialogTitle>Select from Library</DialogTitle>
+                    <DialogTitle>Вибір із бібліотеки</DialogTitle>
                 </DialogHeader>
                 <div className="overflow-y-auto flex-1 space-y-4">
                     <AssociativeImageBrowser

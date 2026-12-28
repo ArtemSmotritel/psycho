@@ -17,7 +17,7 @@ interface AssociativeImageBrowserProps {
 export function AssociativeImageBrowser({
     browser,
     gridClassName = 'grid grid-cols-2 sm:grid-cols-3 gap-3',
-    emptyDescription = 'Your library is empty. Add images from the Associative Images page.',
+    emptyDescription = 'Ваша бібліотека порожня. Додайте зображення на сторінці «Асоціативні зображення».',
     renderItem,
 }: AssociativeImageBrowserProps) {
     const {
@@ -36,14 +36,14 @@ export function AssociativeImageBrowser({
             <div className="relative">
                 <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
-                    placeholder="Search images..."
+                    placeholder="Пошук зображень..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="pl-8"
                 />
             </div>
 
-            {loading && <Loading text={'Loading...'} />}
+            {loading && <Loading text={'Завантаження...'} />}
 
             {!loading && images.length > 0 && (
                 <div className={gridClassName}>{images.map((image) => renderItem(image))}</div>
@@ -57,18 +57,18 @@ export function AssociativeImageBrowser({
                         onClick={handleLoadMore}
                         disabled={loadingMore}
                     >
-                        {loadingMore ? 'Loading...' : 'Load More'}
+                        {loadingMore ? 'Завантаження...' : 'Показати більше'}
                     </Button>
                 </div>
             )}
 
             {!loading && images.length === 0 && !debouncedSearch && (
-                <EmptyMessage title="No images" description={emptyDescription} />
+                <EmptyMessage title="Немає зображень" description={emptyDescription} />
             )}
             {!loading && images.length === 0 && debouncedSearch && (
                 <EmptyMessage
-                    title="No matches"
-                    description="No images found matching your search"
+                    title="Немає збігів"
+                    description="За вашим запитом зображень не знайдено"
                 />
             )}
         </>

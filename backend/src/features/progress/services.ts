@@ -10,7 +10,7 @@ async function listImpressionsForPsycho(
 ): Promise<AttachmentWithAppointment[]> {
     const linked = await ClientsRepo.isLinkedToPsycho(clientId, psychoId)
     if (!linked) {
-        throw new BadRequestError('This client is not in your list.', 'ClientNotLinked')
+        throw new BadRequestError('Цього клієнта немає у вашому списку.', 'ClientNotLinked')
     }
     return ProgressRepo.listImpressionsByPair(clientId, psychoId)
 }
@@ -21,7 +21,7 @@ async function listSessionsForClient(
 ): Promise<ProgressSession[]> {
     const linked = await ClientsRepo.isLinkedToPsycho(clientId, psychoId)
     if (!linked) {
-        throw new BadRequestError('This psychologist is not in your list.', 'PsychoNotLinked')
+        throw new BadRequestError('Цього психолога немає у вашому списку.', 'PsychoNotLinked')
     }
     const [appointments, impressions, recommendations] = await Promise.all([
         ProgressRepo.listEndedAppointmentsForPair(clientId, psychoId),

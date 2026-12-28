@@ -17,7 +17,7 @@ const ATTACHMENT_BODY_LIMIT = 512 * 1024
 const attachmentBodyLimit = bodyLimit({
     maxSize: ATTACHMENT_BODY_LIMIT,
     onError: () => {
-        throw new BadRequestError('Request body too large.', 'BodyTooLarge')
+        throw new BadRequestError('Тіло запиту завелике.', 'BodyTooLarge')
     },
 })
 

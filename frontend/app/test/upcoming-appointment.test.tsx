@@ -127,7 +127,7 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        expect(screen.getByText(/loading appointment/i)).toBeInTheDocument()
+        expect(screen.getByText(/завантаження сесії/i)).toBeInTheDocument()
     })
 
     it('shows not-found state when getById rejects', () => {
@@ -135,7 +135,7 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        expect(screen.getByText(/appointment not found/i)).toBeInTheDocument()
+        expect(screen.getByText(/сесію не знайдено/i)).toBeInTheDocument()
     })
 
     it('renders formatted date range after data loads', () => {
@@ -147,7 +147,7 @@ describe('upcoming appointment detail view', () => {
         renderSession()
 
         // date-fns PPP format for 2026-04-01
-        expect(screen.getByText(/april 1(st)?, 2026/i)).toBeInTheDocument()
+        expect(screen.getByText(/1 квітня 2026/i)).toBeInTheDocument()
         // HH:mm range — time depends on timezone, just check format pattern
         expect(screen.getByText(/\d{2}:\d{2} – \d{2}:\d{2}/)).toBeInTheDocument()
     })
@@ -163,7 +163,7 @@ describe('upcoming appointment detail view', () => {
         expect(screen.getByText('https://meet.google.com/abc')).toBeInTheDocument()
     })
 
-    it('renders "No Google Meet link" text when googleMeetLink is absent', () => {
+    it('renders "Посилання Google Meet немає" text when googleMeetLink is absent', () => {
         mockUseCurrentAppointment = () => ({
             appointment: upcomingAppointmentNoMeet,
             isLoading: false,
@@ -171,10 +171,10 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        expect(screen.getByText(/no google meet link/i)).toBeInTheDocument()
+        expect(screen.getByText(/посилання google meet немає/i)).toBeInTheDocument()
     })
 
-    it('"Start Appointment" button is rendered for upcoming status', () => {
+    it('"Розпочати сесію" button is rendered for upcoming status', () => {
         mockUseCurrentAppointment = () => ({
             appointment: upcomingAppointment,
             isLoading: false,
@@ -182,10 +182,10 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        expect(screen.getByRole('button', { name: /start appointment/i })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /розпочати сесію/i })).toBeInTheDocument()
     })
 
-    it('"Start Appointment" button is absent for past appointment', () => {
+    it('"Розпочати сесію" button is absent for past appointment', () => {
         mockUseCurrentAppointment = () => ({
             appointment: pastAppointment,
             isLoading: false,
@@ -193,7 +193,7 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        expect(screen.queryByRole('button', { name: /start appointment/i })).not.toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /розпочати сесію/i })).not.toBeInTheDocument()
     })
 
     it('calls appointmentService.start on Start button click', async () => {
@@ -207,7 +207,7 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        const startBtn = screen.getByRole('button', { name: /start appointment/i })
+        const startBtn = screen.getByRole('button', { name: /розпочати сесію/i })
         await act(async () => {
             startBtn.click()
         })
@@ -234,7 +234,7 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        const startBtn = screen.getByRole('button', { name: /start appointment/i })
+        const startBtn = screen.getByRole('button', { name: /розпочати сесію/i })
         await act(async () => {
             startBtn.click()
         })
@@ -244,7 +244,7 @@ describe('upcoming appointment detail view', () => {
                 screen.getByText(/end your active appointment before starting a new one/i),
             ).toBeInTheDocument()
             expect(
-                screen.getByRole('button', { name: /go to active appointment/i }),
+                screen.getByRole('button', { name: /перейти до активної сесії/i }),
             ).toBeInTheDocument()
         })
     })
@@ -258,14 +258,14 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        const startBtn = screen.getByRole('button', { name: /start appointment/i })
+        const startBtn = screen.getByRole('button', { name: /розпочати сесію/i })
         await act(async () => {
             startBtn.click()
         })
 
         await waitFor(() => {
             expect(vi.mocked(toast.error)).toHaveBeenCalledWith(
-                'Failed to start appointment. Please try again.',
+                'Не вдалося розпочати сесію. Спробуйте ще раз.',
             )
         })
     })
@@ -278,8 +278,8 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        expect(screen.getByRole('button', { name: /edit appointment/i })).toBeInTheDocument()
-        expect(screen.getByRole('button', { name: /delete appointment/i })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /редагувати сесію/i })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /видалити сесію/i })).toBeInTheDocument()
     })
 
     it('missed appointment renders the past branch (no Start button)', () => {
@@ -290,7 +290,7 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        expect(screen.queryByRole('button', { name: /start appointment/i })).not.toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /розпочати сесію/i })).not.toBeInTheDocument()
     })
 
     it('warning appointment renders Start Appointment button but no Edit or Delete', () => {
@@ -301,10 +301,8 @@ describe('upcoming appointment detail view', () => {
 
         renderSession()
 
-        expect(screen.getByRole('button', { name: /start appointment/i })).toBeInTheDocument()
-        expect(screen.queryByRole('button', { name: /edit appointment/i })).not.toBeInTheDocument()
-        expect(
-            screen.queryByRole('button', { name: /delete appointment/i }),
-        ).not.toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /розпочати сесію/i })).toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /редагувати сесію/i })).not.toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /видалити сесію/i })).not.toBeInTheDocument()
     })
 })

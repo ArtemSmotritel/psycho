@@ -17,13 +17,13 @@ export default function DashboardOverview() {
     } = useResource<PsychoDashboard>(
         () => dashboardService.getDashboardForPsycho().then((res) => res.data),
         [],
-        { errorMessage: 'Failed to load dashboard. Please try again.' },
+        { errorMessage: 'Не вдалося завантажити панель керування. Спробуйте ще раз.' },
     )
 
     if (loading) {
         return (
             <PageContainer>
-                <AppPageHeader text="Dashboard" />
+                <AppPageHeader text="Панель керування" />
                 <Loading />
             </PageContainer>
         )
@@ -32,9 +32,9 @@ export default function DashboardOverview() {
     if (error || !data) {
         return (
             <PageContainer>
-                <AppPageHeader text="Dashboard" />
+                <AppPageHeader text="Панель керування" />
                 <div className="rounded-md border border-destructive p-3 text-sm text-destructive">
-                    {error ?? 'Failed to load dashboard.'}
+                    {error ?? 'Не вдалося завантажити панель керування.'}
                 </div>
             </PageContainer>
         )
@@ -42,11 +42,11 @@ export default function DashboardOverview() {
 
     return (
         <PageContainer>
-            <AppPageHeader text="Dashboard" />
+            <AppPageHeader text="Панель керування" />
 
             {data.activeAppointment !== null && (
                 <div className="mb-6 rounded-lg border border-primary bg-primary/5 p-4">
-                    <p className="text-sm font-medium text-muted-foreground">Active Appointment</p>
+                    <p className="text-sm font-medium text-muted-foreground">Активна сесія</p>
                     <p className="mt-1 text-lg font-semibold">
                         {data.activeAppointment.clientName}
                     </p>
@@ -60,7 +60,7 @@ export default function DashboardOverview() {
                         )}
                         className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-2"
                     >
-                        Go to appointment
+                        Перейти до сесії
                     </Link>
                 </div>
             )}
@@ -68,7 +68,7 @@ export default function DashboardOverview() {
             <div className="mb-6 grid gap-4 md:grid-cols-3">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Clients</CardTitle>
+                        <CardTitle className="text-sm font-medium">Усього клієнтів</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{data.totalClients}</div>
@@ -76,7 +76,7 @@ export default function DashboardOverview() {
                 </Card>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Upcoming Appointments</CardTitle>
+                        <CardTitle className="text-sm font-medium">Майбутні сесії</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{data.totalUpcomingAppointments}</div>
@@ -84,7 +84,7 @@ export default function DashboardOverview() {
                 </Card>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Past Appointments</CardTitle>
+                        <CardTitle className="text-sm font-medium">Минулі сесії</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{data.totalPastAppointments}</div>
@@ -95,13 +95,11 @@ export default function DashboardOverview() {
             <div className="mb-6 grid gap-4 md:grid-cols-2">
                 <Card>
                     <CardHeader>
-                        <CardTitle className="text-base">Upcoming Appointments</CardTitle>
+                        <CardTitle className="text-base">Майбутні сесії</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {data.upcomingAppointments.length === 0 ? (
-                            <p className="text-sm text-muted-foreground">
-                                No upcoming appointments.
-                            </p>
+                            <p className="text-sm text-muted-foreground">Майбутніх сесій немає.</p>
                         ) : (
                             <ul className="space-y-3">
                                 {data.upcomingAppointments.map((apt) => (
@@ -116,7 +114,7 @@ export default function DashboardOverview() {
                                             to={routes.psycho.appointment(apt.clientId, apt.id)}
                                             className="text-xs text-primary underline underline-offset-2"
                                         >
-                                            View
+                                            Переглянути
                                         </Link>
                                     </li>
                                 ))}
@@ -127,11 +125,11 @@ export default function DashboardOverview() {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle className="text-base">Recent Clients</CardTitle>
+                        <CardTitle className="text-base">Нещодавні клієнти</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {data.recentClients.length === 0 ? (
-                            <p className="text-sm text-muted-foreground">No clients yet.</p>
+                            <p className="text-sm text-muted-foreground">Клієнтів поки немає.</p>
                         ) : (
                             <ul className="space-y-3">
                                 {data.recentClients.map((client) => (
@@ -144,7 +142,7 @@ export default function DashboardOverview() {
                                             to={routes.psycho.client(client.id)}
                                             className="text-xs text-primary underline underline-offset-2"
                                         >
-                                            View profile
+                                            Переглянути профіль
                                         </Link>
                                     </li>
                                 ))}

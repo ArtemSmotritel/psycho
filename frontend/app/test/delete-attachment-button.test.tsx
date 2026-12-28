@@ -131,13 +131,13 @@ describe('DeleteAttachmentButton', () => {
             />,
         )
 
-        await user.click(screen.getByTestId('confirm-Delete Note'))
+        await user.click(screen.getByTestId('confirm-Видалити нотатку?'))
 
         await waitFor(() => {
             expect(mockDeleteForPsycho).toHaveBeenCalledWith('client-001', 'apt-001', 'att-001')
         })
         await waitFor(() => {
-            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Note deleted.')
+            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Нотатку видалено.')
             expect(onSuccess).toHaveBeenCalledTimes(1)
         })
         expect(mockDeleteForClient).not.toHaveBeenCalled()
@@ -157,13 +157,13 @@ describe('DeleteAttachmentButton', () => {
             />,
         )
 
-        await user.click(screen.getByTestId('confirm-Delete Impression'))
+        await user.click(screen.getByTestId('confirm-Видалити враження?'))
 
         await waitFor(() => {
             expect(mockDeleteForClient).toHaveBeenCalledWith('apt-001', 'att-001')
         })
         await waitFor(() => {
-            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Impression deleted.')
+            expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Враження видалено.')
             expect(onSuccess).toHaveBeenCalledTimes(1)
         })
         expect(mockDeleteForPsycho).not.toHaveBeenCalled()
@@ -185,7 +185,7 @@ describe('DeleteAttachmentButton', () => {
             />,
         )
 
-        await user.click(screen.getByTestId('confirm-Delete Recommendation'))
+        await user.click(screen.getByTestId('confirm-Видалити рекомендацію?'))
 
         await waitFor(() => {
             expect(mockGetDeleteAttachmentErrorMessage).toHaveBeenCalledWith(failure)

@@ -61,14 +61,14 @@ describe('WhiteboardImageInsert', () => {
 
     const clickInsert = async (api: ReturnType<typeof makeApi>) => {
         render(<WhiteboardImageInsert excalidrawAPI={api as any} />)
-        fireEvent.click(screen.getByRole('button', { name: 'Insert' }))
-        await waitFor(() => expect(screen.getByRole('button', { name: 'Insert' })).toBeEnabled())
+        fireEvent.click(screen.getByRole('button', { name: 'Вставити' }))
+        await waitFor(() => expect(screen.getByRole('button', { name: 'Вставити' })).toBeEnabled())
     }
 
     it('adds the prepared image, not the original, under one id for the library image', async () => {
         const api = makeApi()
         await clickInsert(api)
-        fireEvent.click(screen.getByRole('button', { name: 'Insert' }))
+        fireEvent.click(screen.getByRole('button', { name: 'Вставити' }))
         await waitFor(() => expect(api.addFiles).toHaveBeenCalledTimes(2))
 
         const [first, second] = api.addFiles.mock.calls.map((call) => call[0][0])
@@ -94,7 +94,7 @@ describe('WhiteboardImageInsert', () => {
 
         await clickInsert(api)
 
-        expect(toast.error).toHaveBeenCalledWith('Failed to insert image.')
+        expect(toast.error).toHaveBeenCalledWith('Не вдалося вставити зображення.')
         expect(api.addFiles).not.toHaveBeenCalled()
     })
 })

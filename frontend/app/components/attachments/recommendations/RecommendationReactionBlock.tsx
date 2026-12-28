@@ -6,7 +6,7 @@ import { Button } from '~/components/ui/button'
 import { ConfirmAction } from '~/components/common/ConfirmAction'
 import type { RecommendationReaction } from '~/models/attachment'
 
-const FINALITY_DESCRIPTION = "This is final — you won't be able to edit it later."
+const FINALITY_DESCRIPTION = 'Це остаточно — згодом змінити не вийде.'
 
 interface RecommendationReactionBlockProps {
     reaction: RecommendationReaction | null
@@ -35,7 +35,7 @@ export function RecommendationReactionBlock({
         try {
             await onToggleDone(attachmentId, checked)
         } catch {
-            toast.error('Failed to update recommendation. Please try again.')
+            toast.error('Не вдалося оновити рекомендацію. Спробуйте ще раз.')
         } finally {
             setIsSubmitting(false)
         }
@@ -48,7 +48,7 @@ export function RecommendationReactionBlock({
             await onSubmitComment(attachmentId, commentText.trim())
             setCommentText('')
         } catch {
-            toast.error('Failed to submit comment. Please try again.')
+            toast.error('Не вдалося надіслати коментар. Спробуйте ще раз.')
         } finally {
             setIsSubmitting(false)
         }
@@ -61,7 +61,7 @@ export function RecommendationReactionBlock({
             await onSubmitReply(attachmentId, replyText.trim())
             setReplyText('')
         } catch {
-            toast.error('Failed to submit reply. Please try again.')
+            toast.error('Не вдалося надіслати відповідь. Спробуйте ще раз.')
         } finally {
             setIsSubmitting(false)
         }
@@ -78,20 +78,20 @@ export function RecommendationReactionBlock({
                         disabled={isSubmitting || !onToggleDone}
                     />
                     <label htmlFor={`done-${attachmentId}`} className="text-sm">
-                        Done
+                        Виконано
                     </label>
                 </div>
 
                 {reaction?.clientComment !== null && reaction?.clientComment !== undefined ? (
                     <div className="space-y-1">
-                        <p className="text-xs font-medium text-muted-foreground">Your comment:</p>
+                        <p className="text-xs font-medium text-muted-foreground">Ваш коментар:</p>
                         <p className="text-sm">{reaction.clientComment}</p>
                     </div>
                 ) : (
                     onSubmitComment && (
                         <div className="space-y-2">
                             <Textarea
-                                placeholder="Leave a comment..."
+                                placeholder="Залиште коментар..."
                                 value={commentText}
                                 onChange={(e) => setCommentText(e.target.value)}
                                 disabled={isSubmitting}
@@ -102,12 +102,12 @@ export function RecommendationReactionBlock({
                                         size="sm"
                                         disabled={isSubmitting || !commentText.trim()}
                                     >
-                                        Submit
+                                        Надіслати
                                     </Button>
                                 }
-                                title="Send comment?"
+                                title="Надіслати коментар?"
                                 description={FINALITY_DESCRIPTION}
-                                confirmText="Send"
+                                confirmText="Надіслати"
                                 onConfirm={handleSubmitComment}
                             />
                         </div>
@@ -117,7 +117,7 @@ export function RecommendationReactionBlock({
                 {reaction?.psychologistReply && (
                     <div className="space-y-1">
                         <p className="text-xs font-medium text-muted-foreground">
-                            Psychologist&apos;s reply:
+                            Відповідь психолога:
                         </p>
                         <p className="text-sm">{reaction.psychologistReply}</p>
                     </div>
@@ -130,27 +130,27 @@ export function RecommendationReactionBlock({
         <div className="space-y-2">
             {reaction?.done !== undefined && (
                 <p className="text-sm text-muted-foreground">
-                    Status: {reaction.done ? 'Done' : 'Not done'}
+                    Статус: {reaction.done ? 'Виконано' : 'Не виконано'}
                 </p>
             )}
 
             {reaction?.clientComment && (
                 <div className="space-y-1">
-                    <p className="text-xs font-medium text-muted-foreground">Client comment:</p>
+                    <p className="text-xs font-medium text-muted-foreground">Коментар клієнта:</p>
                     <p className="text-sm">{reaction.clientComment}</p>
                 </div>
             )}
 
             {reaction?.psychologistReply !== null && reaction?.psychologistReply !== undefined ? (
                 <div className="space-y-1">
-                    <p className="text-xs font-medium text-muted-foreground">Your reply:</p>
+                    <p className="text-xs font-medium text-muted-foreground">Ваша відповідь:</p>
                     <p className="text-sm">{reaction.psychologistReply}</p>
                 </div>
             ) : (
                 onSubmitReply && (
                     <div className="space-y-2">
                         <Textarea
-                            placeholder="Write a reply..."
+                            placeholder="Напишіть відповідь..."
                             value={replyText}
                             onChange={(e) => setReplyText(e.target.value)}
                             disabled={isSubmitting}
@@ -158,12 +158,12 @@ export function RecommendationReactionBlock({
                         <ConfirmAction
                             trigger={
                                 <Button size="sm" disabled={isSubmitting || !replyText.trim()}>
-                                    Submit
+                                    Надіслати
                                 </Button>
                             }
-                            title="Send reply?"
+                            title="Надіслати відповідь?"
                             description={FINALITY_DESCRIPTION}
-                            confirmText="Send"
+                            confirmText="Надіслати"
                             onConfirm={handleSubmitReply}
                         />
                     </div>

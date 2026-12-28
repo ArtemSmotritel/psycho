@@ -20,7 +20,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
 import { useReactMediaRecorder } from 'react-media-recorder'
-import { getAttachmentTypeLabel } from '../../utils/utils'
+import { getAttachmentTypeAccusative } from '../../utils/utils'
 import { Separator } from '../ui/separator'
 import { useAttachmentFiles } from '~/hooks/useAttachmentFiles'
 import { useControlledOpen } from '~/hooks/useControlledOpen'
@@ -115,13 +115,13 @@ export function AttachmentForm({
                 <DialogHeader>
                     <DialogTitle>
                         {title ??
-                            `${mode === 'edit' ? 'Edit' : 'Create'} ${getAttachmentTypeLabel(type)}`}
+                            `${mode === 'edit' ? 'Редагувати' : 'Створити'} ${getAttachmentTypeAccusative(type)}`}
                     </DialogTitle>
                     <DialogDescription>
                         {description ??
                             (mode === 'edit'
-                                ? `Edit the name and text of this ${type.toLowerCase()}.`
-                                : `Add a new ${type.toLowerCase()} with optional text, voice recordings, and images.`)}
+                                ? 'Змініть назву й текст.'
+                                : `Додайте ${getAttachmentTypeAccusative(type)} з необовʼязковим текстом, голосовими записами та зображеннями.`)}
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
@@ -134,9 +134,9 @@ export function AttachmentForm({
                             name="name"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Name</FormLabel>
+                                    <FormLabel>Назва</FormLabel>
                                     <FormControl>
-                                        <Input placeholder={`Enter ${type} name...`} {...field} />
+                                        <Input placeholder={`Введіть назву...`} {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -148,10 +148,10 @@ export function AttachmentForm({
                             name="text"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Text (Optional)</FormLabel>
+                                    <FormLabel>Текст (необовʼязково)</FormLabel>
                                     <FormControl>
                                         <Textarea
-                                            placeholder={`Enter ${type} text...`}
+                                            placeholder={`Введіть текст...`}
                                             className="min-h-[100px]"
                                             {...field}
                                         />
@@ -190,10 +190,11 @@ export function AttachmentForm({
 
                         <div className="flex justify-end space-x-2 pt-4 border-t">
                             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-                                Cancel
+                                Скасувати
                             </Button>
                             <Button type="submit">
-                                {mode === 'edit' ? 'Save' : 'Create'} {getAttachmentTypeLabel(type)}
+                                {mode === 'edit' ? 'Зберегти' : 'Створити'}{' '}
+                                {getAttachmentTypeAccusative(type)}
                             </Button>
                         </div>
                     </form>

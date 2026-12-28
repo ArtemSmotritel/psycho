@@ -31,10 +31,10 @@ describe('LoginChoice', () => {
                 </AuthProvider>
             </MemoryRouter>,
         )
-        expect(screen.getByText(/sign in to helpsycho/i)).toBeInTheDocument()
+        expect(screen.getByText(/вхід до helpsycho/i)).toBeInTheDocument()
     })
 
-    it('"Continue with Google" button is disabled until a role is selected', () => {
+    it('"Продовжити через Google" button is disabled until a role is selected', () => {
         render(
             <MemoryRouter>
                 <AuthProvider>
@@ -43,11 +43,11 @@ describe('LoginChoice', () => {
             </MemoryRouter>,
         )
 
-        const button = screen.getByRole('button', { name: /continue with google/i })
+        const button = screen.getByRole('button', { name: /продовжити через google/i })
         expect(button).toBeDisabled()
     })
 
-    it('enables "Continue with Google" after selecting Psychologist', () => {
+    it('enables "Продовжити через Google" after selecting Psychologist', () => {
         render(
             <MemoryRouter>
                 <AuthProvider>
@@ -56,12 +56,12 @@ describe('LoginChoice', () => {
             </MemoryRouter>,
         )
 
-        fireEvent.click(screen.getByText(/i'm a psychologist/i))
-        const button = screen.getByRole('button', { name: /continue with google/i })
+        fireEvent.click(screen.getByText(/я психолог/i))
+        const button = screen.getByRole('button', { name: /продовжити через google/i })
         expect(button).not.toBeDisabled()
     })
 
-    it('enables "Continue with Google" after selecting Client', () => {
+    it('enables "Продовжити через Google" after selecting Client', () => {
         render(
             <MemoryRouter>
                 <AuthProvider>
@@ -70,8 +70,8 @@ describe('LoginChoice', () => {
             </MemoryRouter>,
         )
 
-        fireEvent.click(screen.getByText(/i'm a client/i))
-        const button = screen.getByRole('button', { name: /continue with google/i })
+        fireEvent.click(screen.getByText(/я клієнт/i))
+        const button = screen.getByRole('button', { name: /продовжити через google/i })
         expect(button).not.toBeDisabled()
     })
 
@@ -84,8 +84,8 @@ describe('LoginChoice', () => {
             </MemoryRouter>,
         )
 
-        fireEvent.click(screen.getByText(/i'm a psychologist/i))
-        fireEvent.click(screen.getByRole('button', { name: /continue with google/i }))
+        fireEvent.click(screen.getByText(/я психолог/i))
+        fireEvent.click(screen.getByRole('button', { name: /продовжити через google/i }))
 
         expect(sessionStorage.getItem('intended_role')).toBe('psycho')
     })
@@ -99,8 +99,8 @@ describe('LoginChoice', () => {
             </MemoryRouter>,
         )
 
-        fireEvent.click(screen.getByText(/i'm a client/i))
-        fireEvent.click(screen.getByRole('button', { name: /continue with google/i }))
+        fireEvent.click(screen.getByText(/я клієнт/i))
+        fireEvent.click(screen.getByRole('button', { name: /продовжити через google/i }))
 
         expect(sessionStorage.getItem('intended_role')).toBe('client')
     })

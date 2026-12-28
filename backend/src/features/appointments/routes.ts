@@ -25,10 +25,10 @@ const endAppointmentSchema = z.object({
     snapshotDataUrl: z
         .string()
         .max(2_800_000, {
-            message: 'snapshotDataUrl exceeds the 2 MB limit',
+            message: 'snapshotDataUrl перевищує ліміт 2 МБ',
         })
         .regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/, {
-            message: 'snapshotDataUrl must be a PNG, JPEG, or WebP base64 data URL',
+            message: 'snapshotDataUrl має бути base64 data URL у форматі PNG, JPEG або WebP',
         })
         .optional(),
 })

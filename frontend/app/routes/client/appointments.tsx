@@ -15,7 +15,7 @@ import { appointmentService } from '~/services/appointment.service'
 import { EmptyMessage } from '~/components/common/EmptyMessage'
 import { Loading } from '~/components/common/Loading'
 import { PageContainer } from '~/components/common/PageContainer'
-import { formatAppDate, formatAppointmentTimeRange } from '~/utils/utils'
+import { APPOINTMENT_STATUS_LABELS, formatAppDate, formatAppointmentTimeRange } from '~/utils/utils'
 import { routes } from '~/lib/routes'
 import { AppPageHeader } from '~/components/common/AppPageHeader'
 
@@ -30,6 +30,7 @@ type AppointmentsListProps = {
 }
 
 const ITEMS_PER_PAGE = 4
+const PAST_TITLE = 'Минулі сесії'
 
 function AppointmentCard({ appointment }: AppointmentCardProps) {
     return (
@@ -58,18 +59,13 @@ function AppointmentCard({ appointment }: AppointmentCardProps) {
                         <span
                             className={
                                 appointment.status === 'warning'
-                                    ? 'text-amber-500'
+                                    ? 'text-amber-500 capitalize'
                                     : appointment.status === 'missed'
-                                      ? 'text-destructive'
+                                      ? 'text-destructive capitalize'
                                       : 'capitalize'
                             }
                         >
-                            {appointment.status === 'warning'
-                                ? 'Warning'
-                                : appointment.status === 'missed'
-                                  ? 'Missed'
-                                  : appointment.status.charAt(0).toUpperCase() +
-                                    appointment.status.slice(1)}
+                            {APPOINTMENT_STATUS_LABELS[appointment.status]}
                         </span>
                         <span>{appointment.psychoName}</span>
                     </div>
@@ -114,7 +110,7 @@ function AppointmentsList({ title, appointments, oldestFirst }: AppointmentsList
                             htmlFor={`appointment-order-${title}`}
                             className="text-sm text-muted-foreground"
                         >
-                            {isAscending ? 'Oldest First' : 'Newest First'}
+                            {isAscending ? 'Спочатку старіші' : 'Спочатку новіші'}
                         </label>
                     </div>
                 </div>
@@ -156,11 +152,11 @@ function AppointmentsList({ title, appointments, oldestFirst }: AppointmentsList
                 ))}
                 {appointments.length === 0 && (
                     <EmptyMessage
-                        title="No Appointments"
+                        title="Сесій немає"
                         description={
-                            title === 'Past Appointments'
-                                ? 'Completed appointments will appear here'
-                                : 'Schedule an appointment to see it here'
+                            title === PAST_TITLE
+                                ? 'Завершені сесії зʼявляться тут'
+                                : 'Заплануйте сесію, щоб побачити її тут'
                         }
                     />
                 )}
@@ -183,7 +179,7 @@ export default function ClientAppointments() {
                 setAppointments(res.data.appointments)
             })
             .catch(() => {
-                setError('Failed to load appointments.')
+                setError('Не вдалося завантажити сесії.')
             })
             .finally(() => {
                 setIsLoading(false)
@@ -199,18 +195,18 @@ export default function ClientAppointments() {
 
     return (
         <PageContainer>
-            <AppPageHeader text="Appointments" />
-            {isLoading && <Loading text="Loading appointments..." />}
+            <AppPageHeader text="Сесії" />
+            {isLoading && <Loading text="Завантаження сесій..." />}
             {error && <p className="text-destructive">{error}</p>}
             {!isLoading && !error && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
                     <AppointmentsList
-                        title="Past Appointments"
+                        title={PAST_TITLE}
                         appointments={pastAppointments}
                         oldestFirst={false}
                     />
                     <AppointmentsList
-                        title="Upcoming Appointments"
+                        title="Майбутні сесії"
                         appointments={upcomingAppointments}
                         oldestFirst={true}
                     />

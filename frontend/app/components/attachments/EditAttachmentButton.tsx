@@ -4,7 +4,7 @@ import { Button } from '~/components/ui/button'
 import { AttachmentForm, type AttachmentFormSubmitValues } from './AttachmentForm'
 import { getAttachmentDetailCapabilities } from './attachment-detail-capabilities'
 import { attachmentService } from '~/services/attachment.service'
-import { getAttachmentTypeLabel } from '~/utils/utils'
+import { getAttachmentTypeAccusative } from '~/utils/utils'
 import type { Attachment } from '~/models/attachment'
 import { useUserRole } from '~/contexts/auth-context'
 import { logIfNotProd } from '~/utils/logger'
@@ -35,7 +35,7 @@ export function EditAttachmentButton({
         return null
     }
 
-    const typeLabel = getAttachmentTypeLabel(attachment.type)
+    const typeLabel = getAttachmentTypeAccusative(attachment.type)
 
     const handleSubmit = async (values: AttachmentFormSubmitValues) => {
         try {
@@ -44,16 +44,16 @@ export function EditAttachmentButton({
                 text: values.text,
                 removeFileIds: values.removedFileIds.length > 0 ? values.removedFileIds : undefined,
             })
-            toast.success(`${typeLabel} updated.`)
+            toast.success(`${typeLabel.charAt(0).toUpperCase() + typeLabel.slice(1)} оновлено.`)
             onSuccess()
         } catch {
-            toast.error(`Failed to update ${typeLabel.toLowerCase()}.`)
+            toast.error(`Не вдалося оновити ${typeLabel}.`)
         }
     }
 
     const defaultTrigger = (
         <Button variant="ghost" size="sm">
-            Edit
+            Редагувати
         </Button>
     )
 

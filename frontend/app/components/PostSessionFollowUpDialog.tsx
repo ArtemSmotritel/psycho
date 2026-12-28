@@ -33,10 +33,10 @@ export function PostSessionFollowUpDialog({
             mode="add"
             open={open}
             onOpenChange={handleOpenChange}
-            title="Schedule a follow-up"
-            description="Would you like to schedule the next session with this client?"
-            cancelLabel="Skip"
-            submitLabel="Create"
+            title="Запланувати наступну сесію"
+            description="Бажаєте запланувати наступну сесію з цим клієнтом?"
+            cancelLabel="Пропустити"
+            submitLabel="Створити"
             isLoading={isCreating}
             initialData={{
                 startTime,

@@ -42,31 +42,31 @@ export function VoiceRecordingSection({
                         {status === 'recording' ? (
                             <>
                                 <Square className="h-4 w-4" />
-                                Stop Recording
+                                Зупинити запис
                             </>
                         ) : (
                             <>
                                 <Mic className="h-4 w-4" />
-                                Start Recording
+                                Почати запис
                             </>
                         )}
                     </Button>
                     {status === 'recording' && (
                         <div className="flex items-center gap-2">
                             <div className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-                            <span className="text-sm text-muted-foreground">Recording...</span>
+                            <span className="text-sm text-muted-foreground">Запис...</span>
                         </div>
                     )}
                 </div>
                 <span className="text-sm text-muted-foreground">
-                    {voiceFiles.length}/{MAX_VOICE_FILES} recordings
+                    Записів: {voiceFiles.length}/{MAX_VOICE_FILES}
                 </span>
             </div>
             {errorMessage && <p className="text-sm text-destructive">{errorMessage}</p>}
 
             {voiceFiles.length > 0 ? (
                 <div className="space-y-2">
-                    <h4 className="text-sm font-medium">Voice Recordings</h4>
+                    <h4 className="text-sm font-medium">Голосові записи</h4>
                     <div className="space-y-2">
                         {voiceFiles.map((file, index) => (
                             <VoiceRecordingItem
@@ -80,8 +80,8 @@ export function VoiceRecordingSection({
                 </div>
             ) : (
                 <EmptyMessage
-                    title="No Voice Recordings"
-                    description="Start recording or upload voice files to add them here."
+                    title="Немає голосових записів"
+                    description="Почніть запис, щоб додати голосові записи сюди."
                     className="py-4"
                 />
             )}
@@ -110,7 +110,7 @@ function VoiceRecordingItem({
                 size="sm"
                 onClick={() => onToggleFileRemoval(file)}
             >
-                {markedForRemoval ? 'Restore' : 'Remove'}
+                {markedForRemoval ? 'Відновити' : 'Видалити'}
             </Button>
         </div>
     )

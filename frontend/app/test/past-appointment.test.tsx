@@ -129,7 +129,7 @@ describe('past appointment detail view', () => {
         renderSession()
 
         await waitFor(() => {
-            expect(screen.getByText(/april 1(st)?, 2026/i)).toBeInTheDocument()
+            expect(screen.getByText(/1 квітня 2026/i)).toBeInTheDocument()
         })
         expect(screen.getByText(/\d{2}:\d{2} – \d{2}:\d{2}/)).toBeInTheDocument()
     })
@@ -197,7 +197,7 @@ describe('past appointment detail view', () => {
         renderSession()
 
         await waitFor(() => {
-            expect(screen.getByText(/no impressions yet/i)).toBeInTheDocument()
+            expect(screen.getByText(/вражень поки немає/i)).toBeInTheDocument()
         })
     })
 
@@ -240,7 +240,7 @@ describe('past appointment detail view', () => {
         expect(mockListForPsycho).not.toHaveBeenCalled()
     })
 
-    it('renders missed status through the same past branch (no "Start Appointment" button)', async () => {
+    it('renders missed status through the same past branch (no "Розпочати сесію" button)', async () => {
         mockUseCurrentAppointment = () => ({ appointment: missedAppointment, isLoading: false })
         mockListForPsycho.mockResolvedValue({ data: { impressions: [] } })
 
@@ -249,6 +249,6 @@ describe('past appointment detail view', () => {
         await waitFor(() => {
             expect(screen.getByTestId('notes-panel')).toBeInTheDocument()
         })
-        expect(screen.queryByRole('button', { name: /start appointment/i })).not.toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /розпочати сесію/i })).not.toBeInTheDocument()
     })
 })

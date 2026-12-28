@@ -65,7 +65,7 @@ function AppointmentInTimeline({
                             to={routes.psycho.appointment(clientId, appointmentId)}
                             className="text-sm font-medium hover:underline"
                         >
-                            Appointment {startIndex + index + 1}
+                            Сесія {startIndex + index + 1}
                         </Link>
                         <div className="text-sm text-muted-foreground">
                             {formatAppDate(appointmentStartTime)}
@@ -73,7 +73,7 @@ function AppointmentInTimeline({
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div>
-                            <h3 className="mb-2 font-medium">Impressions</h3>
+                            <h3 className="mb-2 font-medium">Враження</h3>
                             <ul className="space-y-2">
                                 {impressions.map((impression) => (
                                     <li key={impression.id} className="text-sm space-y-0.5">
@@ -119,7 +119,7 @@ export default function ClientProgress({ params }: ClientProgressProps) {
                 setImpressions(res.data.impressions)
             })
             .catch(() => {
-                setError('Failed to load impressions.')
+                setError('Не вдалося завантажити враження.')
             })
             .finally(() => {
                 setIsLoading(false)
@@ -127,7 +127,7 @@ export default function ClientProgress({ params }: ClientProgressProps) {
     }, [params.clientId])
 
     if (isLoading) {
-        return <Loading text="Loading impressions..." />
+        return <Loading text="Завантаження вражень..." />
     }
 
     if (error) {
@@ -169,7 +169,7 @@ export default function ClientProgress({ params }: ClientProgressProps) {
         <div className="w-[450px]">
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-semibold">Client Progress</h3>
+                    <h3 className="text-lg font-semibold">Прогрес клієнта</h3>
                     <div className="flex items-center gap-2">
                         <Switch
                             id="appointment-order"
@@ -180,7 +180,7 @@ export default function ClientProgress({ params }: ClientProgressProps) {
                             htmlFor="appointment-order"
                             className="text-sm text-muted-foreground"
                         >
-                            {isAscending ? 'Oldest First' : 'Newest First'}
+                            {isAscending ? 'Спочатку старіші' : 'Спочатку новіші'}
                         </label>
                     </div>
                 </div>
@@ -234,8 +234,8 @@ export default function ClientProgress({ params }: ClientProgressProps) {
                 })}
                 {groups.length === 0 && (
                     <EmptyMessage
-                        title="No impressions yet"
-                        description="No impressions have been submitted for any appointment."
+                        title="Вражень поки немає"
+                        description="Жодна сесія ще не має вражень."
                     />
                 )}
             </div>

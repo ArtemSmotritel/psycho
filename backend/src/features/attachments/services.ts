@@ -6,7 +6,7 @@ import { AppointmentsService } from '../appointments/services'
 import { NotificationsService } from '../notifications/services'
 import { FilesService } from '../files/services'
 import { AttachmentCheck } from './attachment-check'
-import { ATTACHMENT_LIMITS } from './limits'
+import { ATTACHMENT_LIMITS, ATTACHMENT_TYPE_GENITIVE_PLURAL } from './limits'
 import type {
     Attachment,
     AttachmentType,
@@ -47,7 +47,7 @@ async function create(params: {
         )
         if (count >= max) {
             throw new BadRequestError(
-                `Maximum number of ${params.type}s for this appointment reached.`,
+                `Досягнуто максимальної кількості ${ATTACHMENT_TYPE_GENITIVE_PLURAL[params.type]} для цієї сесії.`,
                 'AttachmentLimitReached',
                 { type: params.type, max },
             )
@@ -98,7 +98,7 @@ async function createForPsychoView(input: {
         input.clientId,
     )
     if (appointment.status === 'upcoming') {
-        throw new BadRequestError('Appointment is not active or past.', 'AppointmentNotActive')
+        throw new BadRequestError('Сесія не є активною або минулою.', 'AppointmentNotActive')
     }
     const text = input.text?.trim() || null
     return create({
@@ -122,7 +122,7 @@ async function createForClientView(input: {
 }): Promise<Attachment> {
     const appointment = await AppointmentsService.getForClient(input.appointmentId, input.clientId)
     if (appointment.status === 'upcoming') {
-        throw new BadRequestError('Appointment has not started yet.', 'AppointmentNotStarted')
+        throw new BadRequestError('Сесія ще не розпочалася.', 'AppointmentNotStarted')
     }
     const text = input.text?.trim() || null
     return create({
@@ -173,7 +173,7 @@ async function updateForPsychoView(input: {
         input.clientId,
     )
     if (appointment.status === 'upcoming') {
-        throw new BadRequestError('Appointment is not active or past.', 'AppointmentNotActive')
+        throw new BadRequestError('Сесія не є активною або минулою.', 'AppointmentNotActive')
     }
 
     await AttachmentCheck.forPsycho({
@@ -210,7 +210,7 @@ async function replyToRecommendationForPsychoView(input: {
         .run()
 
     if (reaction !== null && reaction.psychologistReply !== null) {
-        throw new BadRequestError('Reply has already been set.', 'ReplyAlreadySet')
+        throw new BadRequestError('Відповідь уже надіслано.', 'ReplyAlreadySet')
     }
 
     return AttachmentsRepo.setReply(input.attachmentId, input.reply)
@@ -224,7 +224,7 @@ async function reactToRecommendationForClientView(input: {
     comment?: string
 }): Promise<RecommendationReaction> {
     if (input.done === undefined && input.comment === undefined) {
-        throw new BadRequestError('done or comment is required')
+        throw new BadRequestError('Потрібно вказати done або comment')
     }
 
     const { reaction } = await AttachmentCheck.forClient({
@@ -236,7 +236,7 @@ async function reactToRecommendationForClientView(input: {
         .run()
 
     if (input.comment !== undefined && reaction !== null && reaction.clientComment !== null) {
-        throw new BadRequestError('Comment has already been set.', 'CommentAlreadySet')
+        throw new BadRequestError('Коментар уже надіслано.', 'CommentAlreadySet')
     }
 
     return AttachmentsRepo.upsertReaction(input.attachmentId, {
@@ -309,7 +309,7 @@ async function deleteForPsychoView(input: {
 
     if (attachment.type === 'recommendation' && reaction !== null) {
         throw new ConflictError(
-            'Recommendation has a client reaction and cannot be deleted.',
+            'Рекомендація має реакцію клієнта, тому її не можна видалити.',
             'RecommendationHasReaction',
         )
     }

@@ -44,7 +44,7 @@ export function ContactItem({ icon, label, value, type, onCopy }: ContactItemPro
         }
         if (!value) return
         navigator.clipboard.writeText(value)
-        toast.success(`${label} copied to clipboard.`)
+        toast.success(`${label}: скопійовано в буфер обміну.`)
     }
 
     return (

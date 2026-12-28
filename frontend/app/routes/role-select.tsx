@@ -29,7 +29,7 @@ export default function RoleSelect() {
     if (isLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <p className="text-gray-600">Loading...</p>
+                <p className="text-gray-600">Завантаження...</p>
             </div>
         )
     }
@@ -37,7 +37,7 @@ export default function RoleSelect() {
     if (!user || activeRole !== null) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <p className="text-gray-600">Redirecting...</p>
+                <p className="text-gray-600">Перенаправлення...</p>
             </div>
         )
     }
@@ -55,7 +55,7 @@ export default function RoleSelect() {
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
             <div className="w-[480px] space-y-6">
                 <h1 className="text-3xl font-bold text-center text-gray-900">
-                    How will you use Helpsycho?
+                    Як ви будете користуватися Helpsycho?
                 </h1>
                 <div className="grid grid-cols-2 gap-4">
                     <Card
@@ -63,11 +63,11 @@ export default function RoleSelect() {
                         onClick={() => handleSelectRole('psycho')}
                     >
                         <CardHeader>
-                            <CardTitle className="text-lg text-center">Psychologist</CardTitle>
+                            <CardTitle className="text-lg text-center">Психолог</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <p className="text-sm text-gray-600 text-center">
-                                Manage your clients and appointment calendar.
+                                Керуйте клієнтами та календарем сесій.
                             </p>
                         </CardContent>
                     </Card>
@@ -76,11 +76,11 @@ export default function RoleSelect() {
                         onClick={() => handleSelectRole('client')}
                     >
                         <CardHeader>
-                            <CardTitle className="text-lg text-center">Client</CardTitle>
+                            <CardTitle className="text-lg text-center">Клієнт</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <p className="text-sm text-gray-600 text-center">
-                                View your appointments and connect with your psychologist.
+                                Переглядайте сесії та підтримуйте звʼязок зі своїм психологом.
                             </p>
                         </CardContent>
                     </Card>

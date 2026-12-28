@@ -53,7 +53,7 @@ export function useAssociativeImageBrowser({
                 setTotal(data.total)
             })
             .catch(() => {
-                toast.error('Failed to load images.')
+                toast.error('Не вдалося завантажити зображення.')
             })
             .finally(() => {
                 setLoading(false)
@@ -67,7 +67,7 @@ export function useAssociativeImageBrowser({
             setImages((prev) => [...prev, ...data.images])
             setTotal(data.total)
         } catch {
-            toast.error('Failed to load more images.')
+            toast.error('Не вдалося завантажити більше зображень.')
         } finally {
             setLoadingMore(false)
         }

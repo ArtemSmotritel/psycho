@@ -35,7 +35,7 @@ export function AppointmentRecommendationsPanel({
                 .listForPsycho(clientId, appointmentId, 'recommendation')
                 .then((res) => res.data.recommendations),
         [clientId, appointmentId],
-        { initial: [], errorMessage: 'Failed to load recommendations.' },
+        { initial: [], errorMessage: 'Не вдалося завантажити рекомендації.' },
     )
     const recommendations = data ?? []
 
@@ -47,7 +47,7 @@ export function AppointmentRecommendationsPanel({
             audioFileIds = res.audioFileIds
             imageFileIds = res.imageFileIds
         } catch {
-            toast.error('Failed to upload files. Please try again.')
+            toast.error('Не вдалося завантажити файли. Спробуйте ще раз.')
             return
         }
         try {
@@ -58,10 +58,10 @@ export function AppointmentRecommendationsPanel({
                 imageFileIds,
                 audioFileIds,
             })
-            toast.success('Recommendation created.')
+            toast.success('Рекомендацію створено.')
             await fetchRecommendations()
         } catch (err) {
-            toast.error(getCreateAttachmentErrorMessage(err, 'Failed to create recommendation.'))
+            toast.error(getCreateAttachmentErrorMessage(err, 'Не вдалося створити рекомендацію.'))
         }
     }
 
@@ -70,7 +70,7 @@ export function AppointmentRecommendationsPanel({
             await recommendationService.replyForPsycho(clientId, appointmentId, id, { reply })
             await fetchRecommendations()
         } catch {
-            toast.error('Failed to submit reply.')
+            toast.error('Не вдалося надіслати відповідь.')
         }
     }
 
@@ -83,7 +83,7 @@ export function AppointmentRecommendationsPanel({
     return (
         <div className="space-y-4">
             <AttachmentListHeader
-                title="Recommendations"
+                title="Рекомендації"
                 count={recommendations.length}
                 limit={recommendationLimit}
                 action={
@@ -94,8 +94,8 @@ export function AppointmentRecommendationsPanel({
                             <LimitedAddButton
                                 count={recommendations.length}
                                 limit={recommendationLimit}
-                                label="Add Recommendation"
-                                tooltipNoun="recommendations"
+                                label="Додати рекомендацію"
+                                tooltipNoun="рекомендацій"
                             />
                         }
                         showLibraryPicker
@@ -107,8 +107,8 @@ export function AppointmentRecommendationsPanel({
             <AttachmentList
                 items={recommendations}
                 isLoading={isLoading}
-                loadingText="Loading recommendations..."
-                emptyMessage="No recommendations yet."
+                loadingText="Завантаження рекомендацій..."
+                emptyMessage="Рекомендацій поки немає."
                 renderItem={(recommendation) => (
                     <AttachmentListItem
                         attachment={recommendation}

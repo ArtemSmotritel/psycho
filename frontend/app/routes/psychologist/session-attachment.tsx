@@ -15,7 +15,7 @@ export default function SessionAttachment() {
     if (isLoading) return <Loading />
 
     if (!attachment) {
-        return <NotFound title="Attachment not found." />
+        return <NotFound title="Вкладення не знайдено." />
     }
 
     return (
@@ -30,10 +30,13 @@ export default function SessionAttachment() {
             extraActions={
                 <>
                     <Link to={routes.psycho.client(clientId!)}>
-                        <ActionItem icon={<User className="h-6" />} label="Open Client Profile" />
+                        <ActionItem
+                            icon={<User className="h-6" />}
+                            label="Відкрити профіль клієнта"
+                        />
                     </Link>
                     <Link to={routes.psycho.appointment(clientId!, appointmentId!)}>
-                        <ActionItem icon={<ArrowRight className="h-6" />} label="Open Session" />
+                        <ActionItem icon={<ArrowRight className="h-6" />} label="Відкрити сесію" />
                     </Link>
                 </>
             }

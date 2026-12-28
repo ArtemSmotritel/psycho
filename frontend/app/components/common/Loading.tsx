@@ -6,7 +6,7 @@ interface LoadingProps {
     className?: string
 }
 
-export function Loading({ text = 'Loading...', className }: LoadingProps) {
+export function Loading({ text = 'Завантаження...', className }: LoadingProps) {
     return (
         <div
             data-testid="loading-spinner"

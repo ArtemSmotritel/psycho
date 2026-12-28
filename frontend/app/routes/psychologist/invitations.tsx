@@ -34,7 +34,7 @@ export default function InvitationsPage() {
             const res = await invitationService.listForPsycho()
             setInvitations(res.data.invitations)
         } catch {
-            setError('Failed to load invitations. Please try again.')
+            setError('Не вдалося завантажити запрошення. Спробуйте ще раз.')
         } finally {
             setLoading(false)
         }
@@ -54,13 +54,13 @@ export default function InvitationsPage() {
         try {
             await navigator.clipboard.writeText(invitation.inviteLink)
             setCopiedId(invitation.id)
-            toast.success('Invitation link copied')
+            toast.success('Посилання на запрошення скопійовано')
             setTimeout(
                 () => setCopiedId((current) => (current === invitation.id ? null : current)),
                 2000,
             )
         } catch {
-            toast.error('Failed to copy link')
+            toast.error('Не вдалося скопіювати посилання')
         }
     }
 
@@ -71,23 +71,23 @@ export default function InvitationsPage() {
         })
         try {
             await invitationService.deleteForPsycho(id)
-            toast.success('Invitation deleted')
+            toast.success('Запрошення видалено')
             await fetchInvitations()
         } catch {
-            setRowErrors((prev) => ({ ...prev, [id]: 'Failed to delete invitation.' }))
+            setRowErrors((prev) => ({ ...prev, [id]: 'Не вдалося видалити запрошення.' }))
         }
     }
 
     return (
         <ProtectedRoute allowedRoles={['psycho']}>
             <PageContainer>
-                <AppPageHeader text="Invitations" />
+                <AppPageHeader text="Запрошення" />
 
                 <div className="mb-4 flex items-center gap-2">
                     <div className="relative w-full max-w-sm">
                         <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Search by email..."
+                            placeholder="Пошук за електронною поштою..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="pl-8"
@@ -103,24 +103,24 @@ export default function InvitationsPage() {
 
                 {loading ? (
                     <div className="py-8 text-center text-sm text-muted-foreground">
-                        Loading invitations...
+                        Завантаження запрошень...
                     </div>
                 ) : invitations.length === 0 ? (
                     <div className="rounded-md border py-12 text-center text-sm text-muted-foreground">
-                        No pending invitations. Invite a client from the Clients page.
+                        Запрошень, що очікують, немає. Запросіть клієнта на сторінці «Клієнти».
                     </div>
                 ) : filtered.length === 0 ? (
                     <div className="rounded-md border py-12 text-center text-sm text-muted-foreground">
-                        No invitations match your search.
+                        За вашим запитом запрошень не знайдено.
                     </div>
                 ) : (
                     <div className="rounded-md border">
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Email</TableHead>
-                                    <TableHead>Sent</TableHead>
-                                    <TableHead className="text-right">Actions</TableHead>
+                                    <TableHead>Електронна пошта</TableHead>
+                                    <TableHead>Надіслано</TableHead>
+                                    <TableHead className="text-right">Дії</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -145,13 +145,13 @@ export default function InvitationsPage() {
                                                 >
                                                     <Copy className="mr-1 h-3.5 w-3.5" />
                                                     {copiedId === invitation.id
-                                                        ? 'Copied!'
-                                                        : 'Copy Link'}
+                                                        ? 'Скопійовано!'
+                                                        : 'Копіювати посилання'}
                                                 </Button>
                                                 <ConfirmDeleteButton
-                                                    itemLabel="invitation"
-                                                    title="Delete invitation?"
-                                                    description={`This will permanently delete the invitation sent to ${invitation.invitedEmail}. The link will stop working.`}
+                                                    itemLabel="запрошення"
+                                                    title="Видалити запрошення?"
+                                                    description={`Запрошення для ${invitation.invitedEmail} буде видалено назавжди. Посилання перестане працювати.`}
                                                     onConfirm={() => handleDelete(invitation.id)}
                                                 />
                                             </div>

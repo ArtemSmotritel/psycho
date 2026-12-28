@@ -76,7 +76,7 @@ describe('POST /api/files/upload', () => {
         expect(res.status).toBe(400)
         const body = await jsonBody(res)
         expect(body).toHaveProperty('error', 'BadRequest')
-        expect(body).toHaveProperty('message', 'file is required')
+        expect(body).toHaveProperty('message', 'Файл обовʼязковий')
     })
 
     it('returns 201 with metadata, inserts a DB row, and writes the file to disk', async () => {
