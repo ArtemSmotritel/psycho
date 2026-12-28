@@ -24,13 +24,13 @@ export default function ClientDashboard() {
     } = useResource<ClientDashboardData>(
         () => dashboardService.getDashboardForClient().then((res) => res.data),
         [],
-        { errorMessage: 'Не вдалося завантажити дані панелі керування.' },
+        { errorMessage: 'Не вдалося завантажити дані дашборду.' },
     )
 
     if (isLoading) {
         return (
             <PageContainer>
-                <AppPageHeader text="Панель керування" />
+                <AppPageHeader text="Дашборд" />
                 <Loading />
             </PageContainer>
         )
@@ -39,7 +39,7 @@ export default function ClientDashboard() {
     if (error) {
         return (
             <PageContainer>
-                <AppPageHeader text="Панель керування" />
+                <AppPageHeader text="Дашборд" />
                 <p className="text-destructive">{error}</p>
             </PageContainer>
         )
@@ -75,7 +75,7 @@ export default function ClientDashboard() {
 
     return (
         <PageContainer>
-            <AppPageHeader text="Панель керування" />
+            <AppPageHeader text="Дашборд" />
 
             {activeAppointment !== null && (
                 <div className="mb-6 rounded-lg border border-primary bg-primary/5 p-4">

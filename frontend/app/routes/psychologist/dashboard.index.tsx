@@ -17,13 +17,13 @@ export default function DashboardOverview() {
     } = useResource<PsychoDashboard>(
         () => dashboardService.getDashboardForPsycho().then((res) => res.data),
         [],
-        { errorMessage: 'Не вдалося завантажити панель керування. Спробуйте ще раз.' },
+        { errorMessage: 'Не вдалося завантажити дашборд. Спробуйте ще раз.' },
     )
 
     if (loading) {
         return (
             <PageContainer>
-                <AppPageHeader text="Панель керування" />
+                <AppPageHeader text="Дашборд" />
                 <Loading />
             </PageContainer>
         )
@@ -32,9 +32,9 @@ export default function DashboardOverview() {
     if (error || !data) {
         return (
             <PageContainer>
-                <AppPageHeader text="Панель керування" />
+                <AppPageHeader text="Дашборд" />
                 <div className="rounded-md border border-destructive p-3 text-sm text-destructive">
-                    {error ?? 'Не вдалося завантажити панель керування.'}
+                    {error ?? 'Не вдалося завантажити дашборд.'}
                 </div>
             </PageContainer>
         )
@@ -42,7 +42,7 @@ export default function DashboardOverview() {
 
     return (
         <PageContainer>
-            <AppPageHeader text="Панель керування" />
+            <AppPageHeader text="Дашборд" />
 
             {data.activeAppointment !== null && (
                 <div className="mb-6 rounded-lg border border-primary bg-primary/5 p-4">

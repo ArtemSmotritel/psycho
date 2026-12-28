@@ -22,13 +22,13 @@ export function useSidebarItems(): SidebarItem[] {
 
     const allItems: SidebarItem[] = [
         {
-            title: 'Панель керування',
+            title: 'Дашборд',
             icon: HomeIcon,
             href: routes.psycho.root,
             availableTo: 'psycho',
         },
         {
-            title: 'Панель керування',
+            title: 'Дашборд',
             icon: HomeIcon,
             href: routes.client.root,
             availableTo: 'client',
