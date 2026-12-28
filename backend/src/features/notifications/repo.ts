@@ -49,6 +49,25 @@ function recBand(executor: SQL, variant: Variant) {
     return executor`a.start_time <= NOW() + INTERVAL '2 days' AND a.start_time > NOW() + INTERVAL '1 day'`
 }
 
+/**
+ * True when the client of appointment `a` still has a not-done recommendation from a prior
+ * appointment with the same psycho.
+ */
+function hasUnfinishedRecommendation(executor: SQL) {
+    return executor`EXISTS (
+        SELECT 1
+        FROM attachments att
+        JOIN appointments pa ON pa.id = att.appointment_id
+        LEFT JOIN recommendation_reactions rr ON rr.attachment_id = att.id
+        WHERE att.type = 'recommendation'
+          AND pa.psycho_id = a.psycho_id
+          AND pa.client_id = a.client_id
+          AND pa.id <> a.id
+          AND pa.start_time < a.start_time
+          AND NOT (rr.done IS TRUE)
+    )`
+}
+
 export const NotificationsRepo = {
     async enqueue(params: EnqueueParams, executor: SQL = db): Promise<void> {
         await executor`
@@ -95,7 +114,8 @@ export const NotificationsRepo = {
                 o.appointment_id AS "appointmentId",
                 a.start_time AS "appointmentStartTime",
                 a.started_at AS "appointmentStartedAt",
-                a.google_meet_link AS "googleMeetLink"
+                a.google_meet_link AS "googleMeetLink",
+                ${hasUnfinishedRecommendation(executor)} AS "hasUnfinishedRecommendation"
             FROM email_outbox o
             JOIN "user" u ON u.id = o.recipient_user_id
             LEFT JOIN appointments a ON a.id = o.appointment_id
@@ -136,6 +156,10 @@ export const NotificationsRepo = {
             UPDATE email_outbox
             SET attempts = attempts + 1,
                 last_error = ${error},
+                scheduled_for = NOW() + CASE WHEN attempts = 0
+                    THEN INTERVAL '5 minutes'
+                    ELSE INTERVAL '30 minutes'
+                END,
                 status = CASE WHEN attempts + 1 >= ${MAX_ATTEMPTS} THEN 'failed' ELSE 'pending' END
             WHERE id = ${id}
         `
@@ -187,18 +211,7 @@ export const NotificationsRepo = {
             FROM appointments a
             WHERE a.started_at IS NULL
               AND ${recBand(executor, variant)}
-              AND EXISTS (
-                  SELECT 1
-                  FROM attachments att
-                  JOIN appointments pa ON pa.id = att.appointment_id
-                  LEFT JOIN recommendation_reactions rr ON rr.attachment_id = att.id
-                  WHERE att.type = 'recommendation'
-                    AND pa.psycho_id = a.psycho_id
-                    AND pa.client_id = a.client_id
-                    AND pa.id <> a.id
-                    AND pa.start_time < a.start_time
-                    AND NOT (rr.done IS TRUE)
-              )
+              AND ${hasUnfinishedRecommendation(executor)}
               AND NOT EXISTS (
                   SELECT 1 FROM email_outbox o
                   WHERE o.type = 'rec_reminder'

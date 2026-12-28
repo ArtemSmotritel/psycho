@@ -16,17 +16,13 @@ export const ClientsService = {
         return ClientsRepo.listForPsycho(psychoId)
     },
 
-    async updateProfile(
-        id: string,
-        params: ClientProfileUpdate,
-        psychoId?: string,
-    ): Promise<Client> {
+    async updateProfile(id: string, params: ClientProfileUpdate): Promise<Client> {
         const { name, ...contactFields } = params
         await ClientsRepo.updateProfileFields(id, contactFields)
         if (name !== undefined) {
             await ClientsRepo.updateUserName(id, name)
         }
-        const client = await ClientsRepo.findById(id, psychoId)
+        const client = await ClientsRepo.findById(id)
         if (!client) throw new NotFoundError()
         return client
     },

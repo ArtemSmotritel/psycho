@@ -62,7 +62,16 @@ export const FilesRepo = {
                   JOIN attachments a ON a.id = af.attachment_id
                   JOIN appointments ap ON ap.id = a.appointment_id
                   WHERE af.file_id = f.id
-                    AND (ap.psycho_id = ${userId} OR ap.client_id = ${userId})
+                    AND (
+                      ap.psycho_id = ${userId}
+                      OR (
+                        ap.client_id = ${userId}
+                        AND (
+                          a.type = 'recommendation'
+                          OR (a.type = 'impression' AND a.author_id = ${userId})
+                        )
+                      )
+                    )
                 )
               )
         `

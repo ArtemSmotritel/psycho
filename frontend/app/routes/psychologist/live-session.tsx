@@ -14,8 +14,6 @@ import { formatAppointmentTimeRange } from '~/utils/utils'
 import { routes } from '~/lib/routes'
 import '@excalidraw/excalidraw/index.css'
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
-// TODO: import exportToBlob lazily to reduce initial bundle size (EDG-47)
-import { exportToBlob } from '@excalidraw/excalidraw'
 import { Button } from '~/components/ui/button'
 import {
     Sheet,
@@ -39,6 +37,7 @@ import { PostSessionFollowUpDialog } from '~/components/PostSessionFollowUpDialo
 import type { Appointment } from '~/models/appointment'
 import { useCurrentClient } from '~/hooks/useCurrentClient'
 import { isPostSessionPromptDone } from '~/utils/post-session-prompt'
+import { boardHasContent, createSnapshotDataUrl } from '~/utils/whiteboard-snapshot'
 
 const Excalidraw = lazy(() =>
     import('@excalidraw/excalidraw').then((module) => ({ default: module.Excalidraw })),
@@ -99,27 +98,9 @@ export default function LiveSession() {
     const formattedDate = format(new Date(appointment.startTime), 'PPP')
     const timeRange = formatAppointmentTimeRange(appointment)
 
-    const handleEndAppointment = async () => {
+    const endAppointment = async (snapshotDataUrl: string | null) => {
         setIsEnding(true)
         try {
-            let snapshotDataUrl: string | null = null
-            if (excalidrawAPIInstance !== null) {
-                try {
-                    const blob = await exportToBlob({
-                        elements: excalidrawAPIInstance.getSceneElements(),
-                        files: excalidrawAPIInstance.getFiles(),
-                        mimeType: 'image/png',
-                    })
-                    snapshotDataUrl = await new Promise<string>((resolve, reject) => {
-                        const reader = new FileReader()
-                        reader.onloadend = () => resolve(reader.result as string)
-                        reader.onerror = reject
-                        reader.readAsDataURL(blob)
-                    })
-                } catch {
-                    snapshotDataUrl = null
-                }
-            }
             const { data } = await appointmentService.endForPsycho(
                 clientId!,
                 appointmentId!,
@@ -141,6 +122,21 @@ export default function LiveSession() {
         } finally {
             setIsEnding(false)
         }
+    }
+
+    const handleEndAppointment = async () => {
+        // An empty board has nothing to save, so it ends without a snapshot and without a message.
+        if (excalidrawAPIInstance === null || !boardHasContent(excalidrawAPIInstance)) {
+            await endAppointment(null)
+            return
+        }
+
+        setIsEnding(true)
+        const snapshotDataUrl = await createSnapshotDataUrl(excalidrawAPIInstance)
+        if (snapshotDataUrl === null) {
+            toast.warning('The whiteboard snapshot could not be saved.')
+        }
+        await endAppointment(snapshotDataUrl)
     }
 
     const handleFollowUpClose = () => {

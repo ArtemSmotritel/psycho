@@ -11,7 +11,6 @@ vi.mock('~/services/client.service', () => ({
         getListForPsycho: vi.fn(),
         getByIdForPsycho: vi.fn(),
         addByEmailForPsycho: vi.fn(),
-        updateForPsycho: vi.fn(),
     },
 }))
 

@@ -45,6 +45,7 @@ export interface AppointmentEmailContext {
     appointmentStartTime: string | null
     appointmentStartedAt: string | null
     googleMeetLink: string | null
+    hasUnfinishedRecommendation: boolean
 }
 
 /** Context for invitation_created — the recipient is a raw email with no user row. */

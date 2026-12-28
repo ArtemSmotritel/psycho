@@ -38,13 +38,22 @@ describe('GET /api/clients/:clientId/appointments/:appointmentId/attachments/:at
             text: 'Note text',
         })
 
-        const res = await app.request(
-            `/api/clients/${client.id}/appointments/${apt.id}/attachments/${note.id}`,
-            await asUser(psycho.id, {
-                method: 'GET',
-                headers: { ...PSYCHO_HEADER },
-            }),
-        )
+        const send = async () =>
+            app.request(
+                `/api/clients/${client.id}/appointments/${apt.id}/attachments/${note.id}`,
+                await asUser(psycho.id, {
+                    method: 'GET',
+                    headers: { ...PSYCHO_HEADER },
+                }),
+            )
+
+        await ClientsService.unlinkClientFromPsycho(client.id, psycho.id)
+        const unlinked = await send()
+        expect(unlinked.status).toBe(400)
+        expect(await jsonBody(unlinked)).toHaveProperty('error', 'ClientNotLinked')
+        await ClientsService.linkClientToPsycho(client.id, psycho.id)
+
+        const res = await send()
 
         expect(res.status).toBe(200)
         const body = await jsonBody(res)
@@ -197,6 +206,8 @@ describe('GET /api/clients/:clientId/appointments/:appointmentId/attachments/:at
         const psycho2 = await insertTestUser({ email: 'psycho2@test.com', activeRole: 'psycho' })
         const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
         await ClientsService.linkClientToPsycho(client.id, psycho2.id)
+        // Linked too, so this tests ownership, not the link check.
+        await ClientsService.linkClientToPsycho(client.id, psycho1.id)
 
         const apt = await createAppointment({
             psychoId: psycho2.id,
@@ -1729,10 +1740,20 @@ describe('DELETE /api/clients/:clientId/appointments/:appointmentId/attachments/
             name: 'To delete',
         })
 
-        const res = await app.request(
-            `/api/clients/${client.id}/appointments/${apt.id}/attachments/${note.id}`,
-            await asUser(psycho.id, { method: 'DELETE', headers: { ...PSYCHO_HEADER } }),
-        )
+        const send = async () =>
+            app.request(
+                `/api/clients/${client.id}/appointments/${apt.id}/attachments/${note.id}`,
+                await asUser(psycho.id, { method: 'DELETE', headers: { ...PSYCHO_HEADER } }),
+            )
+
+        await ClientsService.unlinkClientFromPsycho(client.id, psycho.id)
+        const unlinked = await send()
+        expect(unlinked.status).toBe(400)
+        expect(await jsonBody(unlinked)).toHaveProperty('error', 'ClientNotLinked')
+        expect(await attachmentExists(note.id)).toBe(true)
+        await ClientsService.linkClientToPsycho(client.id, psycho.id)
+
+        const res = await send()
 
         expect(res.status).toBe(204)
         expect(await attachmentExists(note.id)).toBe(false)

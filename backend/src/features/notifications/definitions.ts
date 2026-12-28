@@ -3,6 +3,7 @@ import type {
     InvitationEmailContext,
     NotificationType,
     OutboxRow,
+    Variant,
 } from './models'
 import { NotificationsRepo } from './repo'
 import { templates, type RenderedEmail } from './templates'
@@ -22,19 +23,26 @@ export interface NotificationDefinition<Ctx> {
 
 const define = <Ctx>(def: NotificationDefinition<Ctx>) => def
 
-const appointmentGone = (ctx: AppointmentEmailContext): boolean =>
-    !ctx.appointmentStartTime || Boolean(ctx.appointmentStartedAt)
+/** How long before the session start each reminder variant applies. */
+const WINDOW_HOURS: Record<Variant, number> = { '1h': 1, '24h': 24, '1d': 24, '2d': 48 }
+
+/** True if the session is gone, started, in the past, or moved beyond the reminder window. */
+const reminderOutdated = (ctx: AppointmentEmailContext): boolean => {
+    if (!ctx.appointmentStartTime || ctx.appointmentStartedAt) return true
+    const msToStart = new Date(ctx.appointmentStartTime).getTime() - Date.now()
+    return msToStart <= 0 || msToStart > WINDOW_HOURS[ctx.variant!] * 60 * 60 * 1000
+}
 
 export const DEFINITIONS: Record<NotificationType, NotificationDefinition<any>> = {
     session_reminder: define<AppointmentEmailContext>({
         getContext: (row) => NotificationsRepo.findAppointmentContext(row.id),
-        isStale: appointmentGone,
+        isStale: reminderOutdated,
         render: templates.session_reminder,
     }),
 
     rec_reminder: define<AppointmentEmailContext>({
         getContext: (row) => NotificationsRepo.findAppointmentContext(row.id),
-        isStale: appointmentGone,
+        isStale: (ctx) => reminderOutdated(ctx) || !ctx.hasUnfinishedRecommendation,
         render: templates.rec_reminder,
     }),
 

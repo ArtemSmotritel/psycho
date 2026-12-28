@@ -8,5 +8,7 @@ export default defineConfig({
         environment: 'jsdom',
         setupFiles: ['./app/test/setup.ts'],
         globals: true,
+        // Node's own `localStorage` global hides the jsdom one and is undefined without a file.
+        execArgv: ['--no-experimental-webstorage'],
     },
 })

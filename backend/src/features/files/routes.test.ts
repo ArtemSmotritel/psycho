@@ -276,7 +276,7 @@ describe('GET /api/files/:filename', () => {
         expect(bytes).toEqual(new Uint8Array(PNG_SIGNATURE))
     })
 
-    it('returns 200 to the client when the file is linked to their appointment attachment', async () => {
+    it('lets the client read a recommendation file of their appointment but not a note file', async () => {
         const psycho = await insertTestUser({ email: 'psycho@test.com', activeRole: 'psycho' })
         const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
         await ClientsService.linkClientToPsycho(client.id, psycho.id)
@@ -313,6 +313,25 @@ describe('GET /api/files/:filename', () => {
         expect(res.status).toBe(200)
         const bytes = new Uint8Array(await res.arrayBuffer())
         expect(bytes).toEqual(new Uint8Array(PNG_SIGNATURE))
+
+        const noteUpload = await uploadFileForUser(
+            psycho.id,
+            fileFrom('note.png', 'image/png', PNG_SIGNATURE),
+        )
+        await AttachmentsService.create({
+            appointmentId: apt.id,
+            authorId: psycho.id,
+            type: 'note',
+            name: 'Private note',
+            text: 'see attached',
+            imageFileIds: [noteUpload.body.id],
+        })
+
+        const noteRes = await app.request(
+            `/api/files/${noteUpload.body.url.split('/').pop()}`,
+            await asUser(client.id, { headers: { 'Helpsycho-User-Role': 'client' } }),
+        )
+        expect(noteRes.status).toBe(404)
     })
 
     it('returns 404 when the storedName does not exist in DB', async () => {

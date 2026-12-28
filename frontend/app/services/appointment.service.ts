@@ -29,7 +29,8 @@ export const appointmentService = {
         api.patch<{ appointment: Appointment }>(`${psychoAppt(clientId, appointmentId)}/start`),
     endForPsycho: (clientId: string, appointmentId: string, snapshotDataUrl?: string | null) =>
         api.patch<{ appointment: Appointment }>(`${psychoAppt(clientId, appointmentId)}/end`, {
-            snapshotDataUrl: snapshotDataUrl ?? null,
+            // The server accepts a missing field, but rejects `null`.
+            ...(snapshotDataUrl ? { snapshotDataUrl } : {}),
         }),
     getActiveForPsycho: () => api.get<{ appointment: Appointment | null }>('/psycho/appointments'),
     getAllForPsycho: () =>

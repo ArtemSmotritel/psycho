@@ -10,11 +10,11 @@ import {
 import { ClientsService } from './services'
 
 const updateClientSchema = z.object({
-    name: z.string().optional(),
-    username: z.string().optional(),
-    phone: z.string().optional(),
-    telegram: z.string().optional(),
-    instagram: z.string().optional(),
+    name: z.string().max(100).optional(),
+    username: z.string().max(50).optional(),
+    phone: z.string().max(30).optional(),
+    telegram: z.string().max(100).optional(),
+    instagram: z.string().max(100).optional(),
 })
 
 const addClientSchema = z.object({
@@ -57,21 +57,6 @@ clientRoutes.post('/', zValidator('json', addClientSchema), async (c) => {
     const client = await ClientsService.linkByEmailToPsycho(user.id, email)
     return c.json({ client }, 201)
 })
-
-// TODO: Ignore and delete in the future. A psychologist must not edit a client's profile.
-// The client edits their own profile through PUT /api/clients/me. The frontend no longer calls this route.
-clientRoutes.put(
-    '/:clientId',
-    onlyLinkedClient,
-    zValidator('json', updateClientSchema),
-    async (c) => {
-        const user = c.get('user')
-        const clientId = c.req.param('clientId')
-        const params = c.req.valid('json')
-        const client = await ClientsService.updateProfile(clientId, params, user.id)
-        return c.json({ client }, 200)
-    },
-)
 
 clientRoutes.delete('/:clientId', onlyLinkedClient, async (c) => {
     const user = c.get('user')

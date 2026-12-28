@@ -22,6 +22,16 @@ export function appLink(role: 'psycho' | 'client'): string {
     return `${base}/${role}`
 }
 
+const HTML_ESCAPES: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+}
+
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => HTML_ESCAPES[char]!)
+
 /** Builds matching html + text bodies from a heading and plain-text lines. */
 function render(
     subject: string,
@@ -32,15 +42,15 @@ function render(
 ): RenderedEmail {
     const html = `
         <div style="font-family: sans-serif; line-height: 1.5; color: #1a1a1a;">
-            <h2>${heading}</h2>
+            <h2>${escapeHtml(heading)}</h2>
             ${lines
                 .map((l) =>
                     l.href
-                        ? `<p>${l.text} <a href="${l.href}">${l.href}</a></p>`
-                        : `<p>${l.text}</p>`,
+                        ? `<p>${escapeHtml(l.text)} <a href="${escapeHtml(l.href)}">${escapeHtml(l.href)}</a></p>`
+                        : `<p>${escapeHtml(l.text)}</p>`,
                 )
                 .join('\n')}
-            <p><a href="${link}">${linkLabel}</a></p>
+            <p><a href="${escapeHtml(link)}">${escapeHtml(linkLabel)}</a></p>
         </div>
     `.trim()
     const text = [
