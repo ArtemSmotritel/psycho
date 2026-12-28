@@ -47,26 +47,26 @@ Reason: no screen lets a user add or see a completion. Only the backend route an
  **H** (package 10, line 374; also 2.6.4 and 3.3.2) The code sends a fourth e-mail type, `rec_created` ("Ваш психолог додав нову рекомендацію"), when a psychologist creates a recommendation (`attachments/services.ts:71` calls `NotificationsService.enqueueRecCreated`; template in `notifications/templates.ts`). The paper never mentions it, not in 2.5.1, 2.6.4, 3.3.2, FR 17 or appendix Л row 17. Add it, or remove the feature. - Remove)
 
 
-- **M** FR 22 (line 971) "Історія сесій … зберігається". After unlinking, the psychologist cannot read the history through the application: `ensureLinked` rejects the client, and the lists filter on `disconnected_at IS NULL`. The data stays in the database and returns after re-linking. State this.  disconnectedAt doesn't work as intended
+- [x] **Closed, no change.** The paper stays as it is. The code keeps the history, so it does not contradict FR 22.
+  **M** FR 22 (line 971) "Історія сесій … зберігається". After unlinking, the psychologist cannot read the history through the application: `ensureLinked` rejects the client, and the lists filter on `disconnected_at IS NULL`. The data stays in the database and returns after re-linking. State this.  disconnectedAt doesn't work as intended
 
-## 2. Make the email queue safe against duplicates and short outages
+## 2. Make the email queue survive short outages and skip outdated reminders
 
-Reason: the sender can send the same email twice, and three failed attempts in three minutes end the email for good. The paper presents the queue as a reliable outbox (section 3.3.2).
+Reason: three failed attempts in three minutes end an email for good. The sender also sends reminders that no longer apply. The paper (sections 2.6 and 3.3.2) says that the sender re-checks the current state. The paper cannot change, so the code follows it.
 
 ### Backend (`backend/src/features/notifications/`)
 
-- [ ] `cron.ts`: add a "tick is running" flag for the sender tick. A new tick skips itself when the last one has not finished. Single-instance deployment makes this enough. Reason: `claimPending` has no lock, so a slow tick (up to 50 sends, `SENDER_BATCH`) lets the next tick send the same rows again.
-- [ ] `repo.ts` `markFailed`: move `scheduled_for` to a later time on each failure. Reason: now the row retries on the next tick, so `MAX_ATTEMPTS = 3` ends in about 3 minutes.
-- [ ] `definitions.ts` `isStale`: also skip a reminder when the session start time has passed. Reason: `appointmentGone` checks only `started_at`, so a missed session still gets a late "1h" reminder.
-- [ ] Tests in `notifications/services.test.ts`: a failed send gets a later `scheduled_for`; a reminder for a session in the past is skipped.
+- [x] `repo.ts` `markFailed`: move `scheduled_for` 5 minutes ahead after the first failure and 30 minutes after the second.
+- [x] `definitions.ts` `isStale`: skip a reminder when the session started, passed, or moved beyond the reminder window.
+- [x] `definitions.ts` and `repo.ts`: skip `rec_reminder` when no unfinished recommendation remains.
+- [x] Tests in `notifications/services.test.ts`: extend the existing tests. The number of tests does not change.
 
-### Paper
-
-- [ ] Read the retry and skip sentences in section 3.3.2 and 2.6.4. Change them only if they contradict the new behavior.
+A "tick is running" flag is not needed. `Bun.cron` does not start a tick while the last one runs.
 
 ### Out of scope
 
-- The dedup key ignores the session time, so a moved session never gets a second "24h" reminder. This is a design change. Keep it as a known limitation.
+- The dedup key ignores the session time, so a moved session never gets the same reminder again. Keep it as a known limitation.
+- A crash between the send and `markSent` can send one email twice.
 
 ## 3. Stop orphan sessions after a client is unlinked
 
@@ -97,8 +97,8 @@ Reason: `FilesRepo.findAccessibleByStoredName` grants a file to both participant
 
 ### Backend (`backend/src/features/files/`)
 
-- [ ] `repo.ts` `findAccessibleByStoredName`: for the client, allow a file only if its attachment is a recommendation, or an impression that the client authored. For the psychologist, keep access to all attachments of the appointment.
-- [ ] Tests in `routes.test.ts`: a client gets 404 for a note file and 200 for a recommendation file and for the own impression file. The psychologist gets 200 for all three.
+- [x] `repo.ts` `findAccessibleByStoredName`: for the client, allow a file only if its attachment is a recommendation, or an impression that the client authored. For the psychologist, keep access to all attachments of the appointment.
+- [x] Tests in `routes.test.ts`: a client gets 404 for a note file and 200 for a recommendation file and for the own impression file. The psychologist gets 200 for all three.
 
 ### Out of scope
 
@@ -110,15 +110,15 @@ Reason: `PUT /api/clients/:clientId` lets a linked psychologist change the conta
 
 ### Backend (`backend/src/features/clients/`)
 
-- [ ] `routes.ts`: remove the `PUT /:clientId` route and its TODO comment.
-- [ ] `services.ts` `updateProfile`: remove the `psychoId` parameter. Only `PUT /me` uses the method after this change.
-- [ ] `repo.ts` `findById`: keep the `psychoId` parameter, because the `GET /:clientId` route needs it.
-- [ ] Tests in `clients/routes.test.ts`: remove the cases that edit a client as a psychologist. Add one case that expects 404 for `PUT /api/clients/:clientId`.
+- [x] `routes.ts`: remove the `PUT /:clientId` route and its TODO comment.
+- [x] `services.ts` `updateProfile`: remove the `psychoId` parameter. Only `PUT /me` uses the method after this change.
+- [x] `repo.ts` `findById`: keep the `psychoId` parameter, because the `GET /:clientId` route needs it.
+- [x] Tests in `clients/routes.test.ts`: remove the cases that edit a client as a psychologist. Add one case that expects 404 for `PUT /api/clients/:clientId`.
 
 ### Check
 
-- [ ] Search `frontend/` for a call to `PUT /clients/:id`. Expect no match.
-- [ ] Check the paper for a sentence that says a psychologist edits a client profile. Change it if it exists.
+- [x] Search `frontend/` for a call to `PUT /clients/:id`. Expect no match.
+- [x] Check the paper for a sentence that says a psychologist edits a client profile. Change it if it exists.
 
 ## 7. Stop the invitation email from carrying injected HTML, and limit invitations
 
@@ -126,8 +126,8 @@ Reason: `templates.ts` `invitation_created` puts `psychoName` into the HTML body
 
 ### Backend (`backend/src/features/`)
 
-- [ ] `notifications/templates.ts`: escape every dynamic value that goes into HTML (`psychoName`, links, and the Meet link in `session_reminder`). Do it once in `render`, so each template gets it.
-- [ ] `clients/routes.ts` `updateClientSchema`: add a maximum length to `name`, `username`, `phone`, `telegram` and `instagram`.
+- [x] `notifications/templates.ts`: escape every dynamic value that goes into HTML (`psychoName`, links, and the Meet link in `session_reminder`). Do it once in `render`, so each template gets it.
+- [x] `clients/routes.ts` `updateClientSchema`: add a maximum length to `name`, `username`, `phone`, `telegram` and `instagram`.
 - [ ] `invitations/services.ts` `createForPsycho`: limit the number of invitations that one psychologist can create in a day. Return a specific error code, for example `InvitationLimitReached`.
 - [ ] Tests: a name with `<a href="…">` is escaped in the rendered html. The invitation above the daily limit returns the error code.
 
@@ -141,9 +141,9 @@ Reason: the list, create and update paths call `AppointmentsService.getForPsycho
 
 ### Backend (`backend/src/features/attachments/`)
 
-- [ ] Add the link check in one place. Preferred: extend `AttachmentCheck.forPsycho` so that `run()` also confirms the active link. This covers get, delete, reply and any later route. Do not add a separate call in each service function.
-- [ ] Use the same error as the other paths: `BadRequestError` with code `ClientNotLinked`.
-- [ ] Tests in `tests/attachment-routes.test.ts` and `tests/reactions-routes.test.ts`: after `unlinkClientFromPsycho`, `GET`, `DELETE` and `PATCH .../reply` return 400 `ClientNotLinked`. After a re-link, they work again.
+- [x] Add the link check in one place. Preferred: extend `AttachmentCheck.forPsycho` so that `run()` also confirms the active link. This covers get, delete, reply and any later route. Do not add a separate call in each service function.
+- [x] Use the same error as the other paths: `BadRequestError` with code `ClientNotLinked`.
+- [x] Tests in `tests/attachment-routes.test.ts` and `tests/reactions-routes.test.ts`: after `unlinkClientFromPsycho`, `GET`, `DELETE` and `PATCH .../reply` return 400 `ClientNotLinked`. After a re-link, they work again.
 
 ### Out of scope
 
