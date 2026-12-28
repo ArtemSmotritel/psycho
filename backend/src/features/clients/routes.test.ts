@@ -642,35 +642,7 @@ describe('DELETE /api/clients/:clientId', () => {
 })
 
 describe('PUT /api/clients/:clientId', () => {
-    it('returns 200 and updates username, phone, telegram, instagram', async () => {
-        const psycho = await insertTestUser({ email: 'psycho@test.com', activeRole: 'psycho' })
-        const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
-        await ClientsService.linkClientToPsycho(client.id, psycho.id)
-
-        const res = await app.request(
-            `/api/clients/${client.id}`,
-            await asUser(psycho.id, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', ...PSYCHO_HEADER },
-                body: JSON.stringify({
-                    username: 'new_user',
-                    phone: '+1234',
-                    telegram: '@t',
-                    instagram: '@i',
-                }),
-            }),
-        )
-
-        expect(res.status).toBe(200)
-        const body = await jsonBody(res)
-        expect(body).toHaveProperty('client')
-        expect(body.client.username).toBe('new_user')
-        expect(body.client.phone).toBe('+1234')
-        expect(body.client.telegram).toBe('@t')
-        expect(body.client.instagram).toBe('@i')
-    })
-
-    it('updates name (in user table)', async () => {
+    it('returns 404 to a linked psychologist and leaves the profile unchanged', async () => {
         const psycho = await insertTestUser({ email: 'psycho@test.com', activeRole: 'psycho' })
         const client = await insertTestUser({
             email: 'client@test.com',
@@ -688,121 +660,8 @@ describe('PUT /api/clients/:clientId', () => {
             }),
         )
 
-        expect(res.status).toBe(200)
-        const body = await jsonBody(res)
-        expect(body.client.name).toBe('New Name')
-    })
-
-    it('does not update email even if sent in body', async () => {
-        const psycho = await insertTestUser({ email: 'psycho@test.com', activeRole: 'psycho' })
-        const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
-        await ClientsService.linkClientToPsycho(client.id, psycho.id)
-
-        const res = await app.request(
-            `/api/clients/${client.id}`,
-            await asUser(psycho.id, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', ...PSYCHO_HEADER },
-                body: JSON.stringify({ email: 'hacker@evil.com' }),
-            }),
-        )
-
-        expect(res.status).toBe(200)
-        const body = await jsonBody(res)
-        expect(body.client.email).toBe('client@test.com')
-    })
-
-    it('returns full enriched client object after update', async () => {
-        const psycho = await insertTestUser({ email: 'psycho@test.com', activeRole: 'psycho' })
-        const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
-        await ClientsService.linkClientToPsycho(client.id, psycho.id)
-
-        const res = await app.request(
-            `/api/clients/${client.id}`,
-            await asUser(psycho.id, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', ...PSYCHO_HEADER },
-                body: JSON.stringify({ username: 'test_user' }),
-            }),
-        )
-
-        expect(res.status).toBe(200)
-        const body = await jsonBody(res)
-        expect(body.client).toHaveProperty('registrationDate')
-        expect(body.client).toHaveProperty('sessionsCount')
-        expect(body.client).toHaveProperty('impressionsCount')
-        expect(body.client).toHaveProperty('recommendationsCount')
-        expect(body.client).toHaveProperty('lastAppointment')
-        expect(body.client).toHaveProperty('nextAppointment')
-    })
-
-    it('scopes aggregates in the update response to the requesting psycho', async () => {
-        const psychoA = await insertTestUser({ email: 'psychoA@test.com', activeRole: 'psycho' })
-        const psychoB = await insertTestUser({ email: 'psychoB@test.com', activeRole: 'psycho' })
-        const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
-        await ClientsService.linkClientToPsycho(client.id, psychoA.id)
-        await ClientsService.linkClientToPsycho(client.id, psychoB.id)
-        await createAppointment({
-            psychoId: psychoB.id,
-            clientId: client.id,
-            startTime: new Date(Date.now() + 2 * 3600 * 1000).toISOString(),
-            endTime: new Date(Date.now() + 3 * 3600 * 1000).toISOString(),
-        })
-
-        const res = await app.request(
-            `/api/clients/${client.id}`,
-            await asUser(psychoA.id, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', ...PSYCHO_HEADER },
-                body: JSON.stringify({ username: 'scoped_user' }),
-            }),
-        )
-
-        expect(res.status).toBe(200)
-        const body = await jsonBody(res)
-        expect(body.client.username).toBe('scoped_user')
-        // psychoB's appointment must not appear in psychoA's view
-        expect(body.client).toHaveProperty('sessionsCount', 0)
-        expect(body.client.nextAppointment).toBeNull()
-    })
-
-    it('returns 404 for unknown clientId', async () => {
-        const psycho = await insertTestUser({ activeRole: 'psycho' })
-
-        const res = await app.request(
-            '/api/clients/nonexistent-id',
-            await asUser(psycho.id, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', ...PSYCHO_HEADER },
-                body: JSON.stringify({ username: 'test' }),
-            }),
-        )
-
         expect(res.status).toBe(404)
-    })
-
-    it('returns 401 for unauthenticated request', async () => {
-        const res = await app.request('/api/clients/some-id', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: 'test' }),
-        })
-        expect(res.status).toBe(401)
-    })
-
-    it('returns 403 for client-role request', async () => {
-        const user = await insertTestUser({ activeRole: 'client' })
-
-        const res = await app.request(
-            '/api/clients/some-id',
-            await asUser(user.id, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', ...CLIENT_HEADER },
-                body: JSON.stringify({ username: 'test' }),
-            }),
-        )
-
-        expect(res.status).toBe(403)
+        expect((await ClientsService.getById(client.id)).name).toBe('Old Name')
     })
 })
 
@@ -870,7 +729,105 @@ describe('GET /api/clients/me', () => {
     })
 })
 
+const putMe = async (userId: string, body: object) =>
+    app.request(
+        '/api/clients/me',
+        await asUser(userId, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', ...CLIENT_HEADER },
+            body: JSON.stringify(body),
+        }),
+    )
+
 describe('PUT /api/clients/me', () => {
+    it('updates username, phone, telegram, instagram', async () => {
+        const client = await insertTestUser({ activeRole: 'client' })
+        const fields = { username: 'new_user', phone: '+1234', telegram: '@t', instagram: '@i' }
+
+        const res = await putMe(client.id, fields)
+
+        expect(res.status).toBe(200)
+        expect((await jsonBody(res)).client).toMatchObject(fields)
+    })
+
+    it('updates name (in user table)', async () => {
+        const client = await insertTestUser({ name: 'Old Name', activeRole: 'client' })
+
+        const res = await putMe(client.id, { name: 'New Name' })
+
+        expect(res.status).toBe(200)
+        expect((await jsonBody(res)).client.name).toBe('New Name')
+
+        const tooLong = await putMe(client.id, { name: 'x'.repeat(101) })
+
+        expect(tooLong.status).toBe(400)
+    })
+
+    it('does not update email even if sent in body', async () => {
+        const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
+
+        const res = await putMe(client.id, { email: 'hacker@evil.com' })
+
+        expect(res.status).toBe(200)
+        expect((await jsonBody(res)).client.email).toBe('client@test.com')
+    })
+
+    it('returns full enriched client object after update', async () => {
+        const client = await insertTestUser({ activeRole: 'client' })
+
+        const res = await putMe(client.id, { username: 'test_user' })
+
+        expect(res.status).toBe(200)
+        const body = await jsonBody(res)
+        expect(body.client).toHaveProperty('registrationDate')
+        expect(body.client).toHaveProperty('sessionsCount')
+        expect(body.client).toHaveProperty('impressionsCount')
+        expect(body.client).toHaveProperty('recommendationsCount')
+        expect(body.client).toHaveProperty('lastAppointment')
+        expect(body.client).toHaveProperty('nextAppointment')
+    })
+
+    it('counts sessions of all psychologists in the update response', async () => {
+        const psychoA = await insertTestUser({ email: 'psychoA@test.com', activeRole: 'psycho' })
+        const psychoB = await insertTestUser({ email: 'psychoB@test.com', activeRole: 'psycho' })
+        const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
+        for (const [psycho, hours] of [
+            [psychoA, 2],
+            [psychoB, 4],
+        ] as const) {
+            await createAppointment({
+                psychoId: psycho.id,
+                clientId: client.id,
+                startTime: new Date(Date.now() + hours * 3600 * 1000).toISOString(),
+                endTime: new Date(Date.now() + (hours + 1) * 3600 * 1000).toISOString(),
+            })
+        }
+
+        const res = await putMe(client.id, { username: 'scoped_user' })
+
+        expect(res.status).toBe(200)
+        expect((await jsonBody(res)).client).toHaveProperty('sessionsCount', 2)
+    })
+
+    it('keeps the fields that the body omits', async () => {
+        const client = await insertTestUser({ activeRole: 'client' })
+        await putMe(client.id, { phone: '+1234', telegram: '@t' })
+
+        const res = await putMe(client.id, { telegram: '@new' })
+
+        expect(res.status).toBe(200)
+        expect((await jsonBody(res)).client).toMatchObject({ phone: '+1234', telegram: '@new' })
+    })
+
+    it('returns 401 for unauthenticated request', async () => {
+        const res = await app.request('/api/clients/me', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: 'test' }),
+        })
+        expect(res.status).toBe(401)
+    })
+
     it('returns 200 with updated client when called with client role', async () => {
         const client = await insertTestUser({ activeRole: 'client' })
 

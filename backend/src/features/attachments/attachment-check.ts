@@ -1,5 +1,6 @@
 import { BadRequestError, NotFoundError } from 'errors/index'
 import type { User } from 'utils/types'
+import { ClientsRepo } from '../clients/repo'
 import type { Attachment, AttachmentType, RecommendationReaction } from './models'
 import { AttachmentsRepo, type AppointmentStatus, type AttachmentChain } from './repo'
 
@@ -31,16 +32,17 @@ export class AttachmentCheck {
     ) {}
 
     static forPsycho(input: PsychoInput): AttachmentCheck {
-        return new AttachmentCheck(
-            () =>
-                AttachmentsRepo.findAttachmentForPsycho(
-                    input.user.id,
-                    input.clientId,
-                    input.appointmentId,
-                    input.attachmentId,
-                ),
-            input.user.id,
-        )
+        return new AttachmentCheck(async () => {
+            if (!(await ClientsRepo.isLinkedToPsycho(input.clientId, input.user.id))) {
+                throw new BadRequestError('This client is not in your list.', 'ClientNotLinked')
+            }
+            return AttachmentsRepo.findAttachmentForPsycho(
+                input.user.id,
+                input.clientId,
+                input.appointmentId,
+                input.attachmentId,
+            )
+        }, input.user.id)
     }
 
     static forClient(input: ClientInput): AttachmentCheck {

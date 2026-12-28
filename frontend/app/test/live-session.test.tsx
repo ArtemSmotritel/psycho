@@ -17,6 +17,7 @@ vi.mock('sonner', () => ({
     toast: {
         success: vi.fn(),
         error: vi.fn(),
+        warning: vi.fn(),
     },
 }))
 
@@ -371,6 +372,75 @@ describe('LiveSession page', () => {
 
         await waitFor(() => {
             expect(mockEnd).toHaveBeenCalledWith('client-456', 'apt-001', null)
+        })
+    })
+    describe('snapshot of a board with content', () => {
+        const boardWithContent = () => {
+            mockUseCurrentAppointment = () => ({
+                appointment: activeAppointment,
+                isLoading: false,
+            })
+            mockEnd.mockResolvedValue({
+                data: { appointment: { ...activeAppointment, status: 'past' } },
+            })
+            mockExcalidrawAPI = {
+                getSceneElements: () => [{ id: 'el1', isDeleted: false }],
+                getFiles: () => ({}),
+                getAppState: () => ({ scrollX: 0, scrollY: 0 }),
+            }
+        }
+
+        it('exports again at a smaller size when the first image is too large', async () => {
+            boardWithContent()
+            const tooLarge = new Blob([new Uint8Array(2_200_000)], { type: 'image/png' })
+            const small = new Blob(['small-png'], { type: 'image/png' })
+            mockExportToBlob.mockResolvedValueOnce(tooLarge).mockResolvedValueOnce(small)
+
+            renderLiveSession()
+            await act(async () => {
+                screen.getByTestId('confirm-end').click()
+            })
+
+            await waitFor(() => {
+                expect(mockExportToBlob).toHaveBeenCalledTimes(2)
+                expect(mockExportToBlob.mock.calls[0][0]).not.toHaveProperty('maxWidthOrHeight')
+                expect(mockExportToBlob.mock.calls[1][0]).toHaveProperty('maxWidthOrHeight', 2000)
+                expect(mockEnd.mock.calls[0][2]).toMatch(/^data:/)
+            })
+        })
+
+        it('ends without a snapshot and shows a warning when no size fits', async () => {
+            boardWithContent()
+            mockExportToBlob.mockResolvedValue(
+                new Blob([new Uint8Array(2_200_000)], { type: 'image/png' }),
+            )
+
+            renderLiveSession()
+            await act(async () => {
+                screen.getByTestId('confirm-end').click()
+            })
+
+            await waitFor(() => {
+                expect(toast.warning).toHaveBeenCalledWith(
+                    'The whiteboard snapshot could not be saved.',
+                )
+                expect(mockEnd).toHaveBeenCalledWith('client-456', 'apt-001', null)
+            })
+        })
+
+        it('ends without a snapshot and shows a warning when the export throws', async () => {
+            boardWithContent()
+            mockExportToBlob.mockRejectedValue(new Error('Export failed'))
+
+            renderLiveSession()
+            await act(async () => {
+                screen.getByTestId('confirm-end').click()
+            })
+
+            await waitFor(() => {
+                expect(toast.warning).toHaveBeenCalled()
+                expect(mockEnd).toHaveBeenCalledWith('client-456', 'apt-001', null)
+            })
         })
     })
 })

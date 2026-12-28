@@ -89,7 +89,7 @@ describe('NotificationsService.runDecisionTick — session reminders', () => {
         expect(rows.every((r) => r.variant === '1h')).toBe(true)
     })
 
-    it('does not enqueue for an already-started appointment', async () => {
+    it('never reminds about a session that moved away, passed or already started', async () => {
         const { psycho, client } = await linkedPair()
         const apt = await createAppointment({
             psychoId: psycho.id,
@@ -97,12 +97,30 @@ describe('NotificationsService.runDecisionTick — session reminders', () => {
             startTime: fromNow(12 * HOUR),
             endTime: fromNow(13 * HOUR),
         })
-        await testDb`UPDATE appointments SET started_at = NOW() WHERE id = ${apt.id}`
+        await NotificationsService.runDecisionTick()
+
+        const spy = spyOn(emailService, 'send')
+        try {
+            // Queued reminders are re-checked at send time.
+            for (const movedTo of [fromNow(48 * HOUR), fromNow(-1 * HOUR)]) {
+                await testDb`UPDATE appointments SET start_time = ${movedTo}, end_time = ${fromNow(49 * HOUR)} WHERE id = ${apt.id}`
+                await testDb`UPDATE email_outbox SET status = 'pending'`
+
+                await NotificationsService.runSenderTick()
+
+                expect((await outbox()).map((r) => r.status)).toEqual(['skipped', 'skipped'])
+            }
+            expect(spy).not.toHaveBeenCalled()
+        } finally {
+            spy.mockRestore()
+        }
+
+        await testDb`DELETE FROM email_outbox`
+        await testDb`UPDATE appointments SET start_time = ${fromNow(12 * HOUR)}, started_at = NOW() WHERE id = ${apt.id}`
 
         await NotificationsService.runDecisionTick()
 
-        const rows = (await outbox()).filter((r) => r.type === 'session_reminder')
-        expect(rows).toHaveLength(0)
+        expect(await outbox()).toHaveLength(0)
     })
 })
 
@@ -145,11 +163,23 @@ describe('NotificationsService.runDecisionTick — rec reminders', () => {
             recipient_user_id: client.id,
             status: 'pending',
         })
+
+        await NotificationsService.runSenderTick()
+
+        const sent = (await outbox()).filter((r) => r.type === 'rec_reminder')
+        expect(sent[0].status).toBe('sent')
     })
 
     it('enqueues no rec_reminder once the recommendation is marked done', async () => {
         const { rec } = await scenarioWithRecommendation()
+        await NotificationsService.runDecisionTick()
         await AttachmentsRepo.upsertReaction(rec.id, { done: true })
+
+        // A reminder queued before the client finished is skipped at send time.
+        await NotificationsService.runSenderTick()
+        const queued = (await outbox()).filter((r) => r.type === 'rec_reminder')
+        expect(queued.map((r) => r.status)).toEqual(['skipped'])
+        await testDb`DELETE FROM email_outbox`
 
         await NotificationsService.runDecisionTick()
 
@@ -239,7 +269,11 @@ describe('invitation_created transactional hook', () => {
     })
 
     it('sender tick sends the invite email and marks the row sent', async () => {
-        const psycho = await insertTestUser({ email: 'psycho@test.com', activeRole: 'psycho' })
+        const psycho = await insertTestUser({
+            email: 'psycho@test.com',
+            name: '<a href="https://evil.test">Click</a>',
+            activeRole: 'psycho',
+        })
         const invitation = await InvitationsService.createForPsycho(
             psycho.id,
             'invited@example.com',
@@ -253,6 +287,9 @@ describe('invitation_created transactional hook', () => {
             const message = spy.mock.calls[0][0]
             expect(message.to).toBe('invited@example.com')
             expect(message.text).toContain(invitation.token)
+            // A user-controlled name must not become markup.
+            expect(message.html).toContain('&lt;a href=&quot;https://evil.test&quot;&gt;')
+            expect(message.html).not.toContain('<a href="https://evil.test">')
         } finally {
             spy.mockRestore()
         }
@@ -324,12 +361,20 @@ describe('NotificationsService.runSenderTick', () => {
             let rows = await outbox()
             expect(rows.every((r) => r.attempts === 1 && r.status === 'pending')).toBe(true)
 
+            // The retry waits for its delay.
             await NotificationsService.runSenderTick()
-            await NotificationsService.runSenderTick()
+            rows = await outbox()
+            expect(rows.every((r) => r.attempts === 1)).toBe(true)
+
+            for (let retry = 0; retry < 2; retry++) {
+                await testDb`UPDATE email_outbox SET scheduled_for = NOW()`
+                await NotificationsService.runSenderTick()
+            }
             rows = await outbox()
             expect(rows.every((r) => r.attempts === 3 && r.status === 'failed')).toBe(true)
 
             // No longer claimed once failed.
+            await testDb`UPDATE email_outbox SET scheduled_for = NOW()`
             await NotificationsService.runSenderTick()
             rows = await outbox()
             expect(rows.every((r) => r.attempts === 3)).toBe(true)

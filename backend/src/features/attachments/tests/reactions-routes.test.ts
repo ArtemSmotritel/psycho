@@ -360,14 +360,23 @@ describe('PATCH /api/clients/:clientId/appointments/:appointmentId/attachments/:
             name: 'My Recommendation',
         })
 
-        const res = await app.request(
-            `/api/clients/${client.id}/appointments/${apt.id}/attachments/${recommendation.id}/reply`,
-            await asUser(psycho.id, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json', ...PSYCHO_HEADER },
-                body: JSON.stringify({ reply: 'Keep it up!' }),
-            }),
-        )
+        const send = async () =>
+            app.request(
+                `/api/clients/${client.id}/appointments/${apt.id}/attachments/${recommendation.id}/reply`,
+                await asUser(psycho.id, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json', ...PSYCHO_HEADER },
+                    body: JSON.stringify({ reply: 'Keep it up!' }),
+                }),
+            )
+
+        await ClientsService.unlinkClientFromPsycho(client.id, psycho.id)
+        const unlinked = await send()
+        expect(unlinked.status).toBe(400)
+        expect(await jsonBody(unlinked)).toHaveProperty('error', 'ClientNotLinked')
+        await ClientsService.linkClientToPsycho(client.id, psycho.id)
+
+        const res = await send()
 
         expect(res.status).toBe(200)
         const body = await jsonBody(res)
@@ -485,6 +494,8 @@ describe('PATCH /api/clients/:clientId/appointments/:appointmentId/attachments/:
         const psycho2 = await insertTestUser({ email: 'psycho2@test.com', activeRole: 'psycho' })
         const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
         await ClientsService.linkClientToPsycho(client.id, psycho2.id)
+        // Linked too, so this tests ownership, not the link check.
+        await ClientsService.linkClientToPsycho(client.id, psycho.id)
         const apt = await createAppointment({
             psychoId: psycho2.id,
             clientId: client.id,
@@ -517,6 +528,8 @@ describe('PATCH /api/clients/:clientId/appointments/:appointmentId/attachments/:
         const client = await insertTestUser({ email: 'client@test.com', activeRole: 'client' })
         const otherClient = await insertTestUser({ email: 'other@test.com', activeRole: 'client' })
         await ClientsService.linkClientToPsycho(client.id, psycho.id)
+        // Linked too, so this tests ownership, not the link check.
+        await ClientsService.linkClientToPsycho(otherClient.id, psycho.id)
         const apt = await createAppointment({
             psychoId: psycho.id,
             clientId: client.id,
