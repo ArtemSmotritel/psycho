@@ -53,10 +53,19 @@ export function SessionDateTimePicker({
                             <div className="flex flex-col space-y-4 p-4">
                                 <Calendar
                                     mode="single"
+                                    required
                                     selected={field.value}
-                                    onSelect={(date) => {
-                                        field.onChange(date)
-                                        if (date) onValueChange?.(date)
+                                    onSelect={(date: Date) => {
+                                        // The calendar returns midnight, so keep the chosen time.
+                                        const newDate = new Date(date)
+                                        if (field.value) {
+                                            newDate.setHours(
+                                                field.value.getHours(),
+                                                field.value.getMinutes(),
+                                            )
+                                        }
+                                        field.onChange(newDate)
+                                        onValueChange?.(newDate)
                                     }}
                                     initialFocus
                                 />
